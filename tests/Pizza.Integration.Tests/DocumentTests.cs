@@ -271,14 +271,32 @@ public sealed class DocumentTests : IDisposable
     }
 
     /// <summary>ODT com uma macro Basic ligada ao evento de abertura, que grava <paramref name="marker"/>.</summary>
-    private static byte[] OdtWithOpenMacro(string marker) =>
-        Zip(
+    // DIAG (não entra no PR): DIAG_MACRO_VARIANT escolhe o que o ODT leva, para isolar o gatilho do C0000005.
+    private static byte[] OdtWithOpenMacro(string marker)
+    {
+        var variant = Environment.GetEnvironmentVariable("DIAG_MACRO_VARIANT") ?? "original";
+        var basicManifest = """<manifest:file-entry manifest:full-path="Basic/script-lc.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="Basic/Standard/script-lb.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="Basic/Standard/Module1.xml" manifest:media-type="text/xml"/>""";
+        var events = """<office:scripts><office:event-listeners><script:event-listener script:language="ooo:script" script:event-name="dom:load" xlink:href="vnd.sun.star.script:Standard.Module1.Main?language=Basic&amp;location=document" xlink:type="simple"/></office:event-listeners></office:scripts>""";
+        var entries = new List<(string Name, string Content, bool Stored)>
+        {
             ("mimetype", "application/vnd.oasis.opendocument.text", true),
-            ("META-INF/manifest.xml", """<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="Basic/script-lc.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="Basic/Standard/script-lb.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="Basic/Standard/Module1.xml" manifest:media-type="text/xml"/></manifest:manifest>""", false),
-            ("content.xml", """<?xml version="1.0" encoding="UTF-8"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:script="urn:oasis:names:tc:opendocument:xmlns:script:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" office:version="1.3"><office:scripts><office:event-listeners><script:event-listener script:language="ooo:script" script:event-name="dom:load" xlink:href="vnd.sun.star.script:Standard.Module1.Main?language=Basic&amp;location=document" xlink:type="simple"/></office:event-listeners></office:scripts><office:body><office:text><text:p>Documento com macro ao abrir.</text:p></office:text></office:body></office:document-content>""", false),
+            ("META-INF/manifest.xml", $"""<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>{(variant == "sem-basic" ? "" : basicManifest)}</manifest:manifest>""", false),
+            ("content.xml", $"""<?xml version="1.0" encoding="UTF-8"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:script="urn:oasis:names:tc:opendocument:xmlns:script:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" office:version="1.3">{(variant == "sem-evento" ? "" : events)}<office:body><office:text><text:p>Documento com macro ao abrir.</text:p></office:text></office:body></office:document-content>""", false),
+        };
+        if (variant != "sem-basic")
+        {
+            entries.AddRange(OdtBasic(marker));
+        }
+
+        return Zip([.. entries]);
+    }
+
+    private static (string, string, bool)[] OdtBasic(string marker) =>
+        [
             ("Basic/script-lc.xml", """<?xml version="1.0" encoding="UTF-8"?><library:libraries xmlns:library="http://openoffice.org/2000/library" xmlns:xlink="http://www.w3.org/1999/xlink"><library:library library:name="Standard" xlink:href="Basic/Standard/script-lb.xml/" xlink:type="simple" library:link="false"/></library:libraries>""", false),
             ("Basic/Standard/script-lb.xml", """<?xml version="1.0" encoding="UTF-8"?><library:library xmlns:library="http://openoffice.org/2000/library" library:name="Standard" library:readonly="false" library:passwordprotected="false"><library:element library:name="Module1"/></library:library>""", false),
-            ("Basic/Standard/Module1.xml", $"""<?xml version="1.0" encoding="UTF-8"?><script:module xmlns:script="http://openoffice.org/2000/script" script:name="Module1" script:language="StarBasic">Sub Main&#10;Open "{marker}" For Output As #1&#10;Print #1, "rodou"&#10;Close #1&#10;End Sub</script:module>""", false));
+            ("Basic/Standard/Module1.xml", $"""<?xml version="1.0" encoding="UTF-8"?><script:module xmlns:script="http://openoffice.org/2000/script" script:name="Module1" script:language="StarBasic">Sub Main&#10;Open "{marker}" For Output As #1&#10;Print #1, "rodou"&#10;Close #1&#10;End Sub</script:module>""", false),
+        ];
 
     private static byte[] Zip(params (string Name, string Content, bool Stored)[] entries)
     {

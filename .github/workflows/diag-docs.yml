@@ -8,7 +8,7 @@ on:
       rounds:
         default: '10'
   push:
-    branches: [diag/docs-crash]
+    branches: [diag/docs-crash-macro]
 
 permissions:
   contents: read
@@ -45,6 +45,10 @@ jobs:
           $fails = 0
           $out = Join-Path $env:RUNNER_TEMP 'diag-out'
           $env:DIAG_OUT = $out
+          # Experimento A/B: shards 1-4 controle, 5-7 sem a biblioteca Basic, 8-10 sem o evento de abertura.
+          $shard = ${{ matrix.shard }}
+          $env:DIAG_MACRO_VARIANT = if ($shard -le 4) { 'original' } elseif ($shard -le 7) { 'sem-basic' } else { 'sem-evento' }
+          Write-Host "variante=$env:DIAG_MACRO_VARIANT"
           for ($i = 1; $i -le $rounds; $i++) {
             if (Test-Path $out) { Remove-Item $out -Recurse -Force }
             $log = Join-Path $env:RUNNER_TEMP "round-$i.txt"
@@ -64,6 +68,6 @@ jobs:
               Write-Host '::endgroup::'
             }
           }
-          Write-Host "RESULTADO shard=${{ matrix.shard }} falhas=$fails de $rounds"
+          Write-Host "RESULTADO shard=${{ matrix.shard }} variante=$env:DIAG_MACRO_VARIANT falhas=$fails de $rounds"
           "falhas=$fails de $rounds" | Out-File -Append $env:GITHUB_STEP_SUMMARY
           if ($fails -gt 0) { exit 1 }
