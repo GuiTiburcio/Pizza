@@ -50,7 +50,7 @@ Correções ao rascunho do Antigravity: "122 PRs" (são 119); `Pizza.App.exe` e 
 
 ## 3. Decisões consolidadas
 
-Decisões aprovadas e vigentes, registradas no Dossiê sem alteração: gesto Ctrl + arrastar (001), processos separados (002, hoje três), NativeAOT no residente (003, com GDI+ pelo 023), libvips (004), sem AGPL (005), saída ao lado (009), instalação por usuário (010), .NET 10 (011), GPL-3.0 (014), animações (015), sem hook de teclado (016), lote na v1.x (017), avisos próprios (018), simplificações do v1 (019), pipe sem nome (021), gerador de PDF próprio (022), AVIF e voltas (024), escolha por clique (025), Vídeo em aba própria (026), faixa de níveis e bolha (027), progresso real e pausa (029), régua (030), prévia pelo CI (031), sem dump (032), PDFium e QPDF (033), Brotinho e Jumbo (034), Áudio com Media Foundation (035), limites e metadados (036), menus móveis (037), pacote de saídas (038), formatos por pacote (039), JPEG XL (040), ALAC Apple (041).
+Decisões aprovadas e vigentes, registradas no Dossiê sem alteração: gesto Ctrl + arrastar (001), processos separados (002, hoje três), NativeAOT no residente (003, com GDI+ pelo 023), libvips (004), sem AGPL (005), saída ao lado (009), instalação por usuário (010), .NET 10 (011), GPL-3.0 (014), animações (015), sem hook de teclado (016), lote na v1.x (017), avisos próprios (018), simplificações do v1 (019), pipe sem nome (021), gerador de PDF próprio (022), AVIF e voltas (024), escolha por clique (025), Vídeo em aba própria (026), faixa de níveis e bolha (027), progresso real e pausa (029), régua (030), prévia pelo CI (031), sem dump (032), PDFium e QPDF (033), Brotinho e Jumbo (034), Áudio com Media Foundation (035), limites e metadados (036), menus móveis (037), pacote de saídas (038), formatos por pacote (039), JPEG XL (040), ALAC Apple (041). Nova nesta onda: Worker e Docs em NativeAOT (043), aceita em 28/11/2026, implementação pendente.
 
 Consolidação editorial sem efeito de decisão: o Dossiê fica em `docs/DOSSIE.md` como porta de entrada, citado no mapa da documentação; o registro de lacunas fica em `docs/handoffs/`.
 
@@ -60,7 +60,7 @@ Treze itens no [registro](W00-REGISTRO-LACUNAS-DECISOES.md), §1. Os que bloquei
 
 1. **D-01** Migrar ou só estudar. **Decidido pelo mantenedor em 28/11/2026: a Onda 01 é só estudo** ("Sim, só estudo"). A migração continua não aprovada, e o início da Onda 01 precisa de autorização própria.
 2. **D-02** Brotinho 1.0 no legado antes da migração. Recomendação: sim.
-3. **D-03** Runtime .NET 10 no Worker e no Docs. Bloqueia o piloto. **Proposta medida no [ADR-043](../2-decisoes/043-worker-e-docs-nativeaot.md):** publicar os dois em NativeAOT (+7,1 MiB; integração 116/116 e `DocumentTests` 9/9 com os binários AOT). Aguarda o mantenedor. Correção: o pré-requisito já estava declarado como limitação da prévia em INSTALACAO e USO.
+3. **D-03** Runtime .NET 10 no Worker e no Docs. Bloqueia o piloto. **Decidido pelo mantenedor em 28/11/2026: [ADR-043](../2-decisoes/043-worker-e-docs-nativeaot.md) aceito**, com Worker e Docs em NativeAOT e o self-contained como retorno previsto. As evidências: +7,1 MiB; integração 116/116 e `DocumentTests` 9/9 com os binários AOT; 11/11 conversões no Windows Sandbox sem .NET. A implementação fica para um PR próprio. Correção: o pré-requisito já estava declarado como limitação da prévia em INSTALACAO e USO.
 4. **D-04** Orçamento de memória (NFR-01 × 150 MB da WebView2).
 5. **D-06** Número e local do ADR de migração.
 6. **D-07** Publicar e proteger as refs de preservação.

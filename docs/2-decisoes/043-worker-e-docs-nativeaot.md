@@ -1,6 +1,6 @@
 # ADR-043 — Worker e Docs em NativeAOT, sem pré-requisito do .NET
 
-- **Estado:** Proposta. Os três critérios de escolha definidos pelo mantenedor foram atendidos com binários locais (ver "Critérios do mantenedor"). Aguarda a aprovação final.
+- **Estado:** **Aceita pelo mantenedor em 28/11/2026** ("Aprovo o ADR-043"), com o self-contained sem trimming como retorno previsto. Implementação ainda não feita: a decisão vale a partir do PR que mudar o build, e o aceite da implementação depende dos itens de "O que falta verificar antes de aceitar".
 - **Data:** 28/11/2026
 - **Origem:** revisão de encerramento da Onda 00, [registro W00](../handoffs/W00-REGISTRO-LACUNAS-DECISOES.md).
 - **Relação:** completa o ADR-003 (NativeAOT no residente) e o ADR-011 (.NET 10). Não muda nenhum requisito `SEC-` ou `PRIV-`.
@@ -44,7 +44,7 @@ O mantenedor definiu a regra de escolha: NativeAOT se (1) o Worker ou o Docs abr
 
 Evidências em `3-validacao/d03-runtime-4457c4c-20261128/`.
 
-## Decisão proposta
+## Decisão
 
 Publicar o `Pizza.Worker` e o `Pizza.Docs` com `PublishAot=true` no CI, como o residente, e retirar o pré-requisito do .NET 10 Runtime da instalação.
 
@@ -58,7 +58,7 @@ Publicar o `Pizza.Worker` e o `Pizza.Docs` com `PublishAot=true` no CI, como o r
 - **Documentação:** INSTALACAO e USO deixam de pedir o runtime só quando a mudança estiver integrada e conferida no pacote do CI.
 - **Testes:** os testes de integração passam a usar o binário publicado em AOT, para que o CI prove o mesmo binário que vai no pacote.
 
-## O que falta verificar antes de aceitar
+## O que a implementação precisa provar antes de integrar
 
 1. O pacote gerado pelo CI, e não a publicação local, roda numa estação sem o .NET 10 Runtime. O roteiro do Windows Sandbox está nas evidências e pode ser repetido com o artefato.
 2. O fluxo no app com o Worker AOT: gesto, conversão de cada aba, cancelamento, pausa e Desfazer.

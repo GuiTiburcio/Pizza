@@ -6,4 +6,4 @@ Modelo: Status · Data · Contexto · Decisão · Consequências · Alternativas
 
 [ADR-041 — Codificação ALAC pela referência Apple](041-alac-referencia-apple.md): decisão de 22/11/2026 para #101; implementação e validação em andamento.
 
-[ADR-043 — Worker e Docs em NativeAOT](043-worker-e-docs-nativeaot.md): proposta de 28/11/2026 (D-03 da Onda 00), aguarda o mantenedor. O número 042 está reservado para a proposta do vidro líquido (#105).
+[ADR-043 — Worker e Docs em NativeAOT](043-worker-e-docs-nativeaot.md): aceita pelo mantenedor em 28/11/2026 (D-03 da Onda 00); implementação pendente. O número 042 está reservado para a proposta do vidro líquido (#105).

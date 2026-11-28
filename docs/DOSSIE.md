@@ -47,7 +47,7 @@ Regras de rastreabilidade adotadas: evidência sempre com SHA; resultados de SHA
 | 12–14/11/2026 | Rota das quatro abas; Brotinho/Jumbo (ADR-034); Áudio com Media Foundation (ADR-035) | `[VERIFIED]` |
 | 20/11/2026 | Desfazer, JPEG XL (ADR-040), fatias por arquivo (ADR-039), menus móveis (ADR-037), DOCX → MD, PDF → Imagens e Texto | `[VERIFIED]` |
 | 22–23/11/2026 | ALAC Apple (ADR-041, #109/#119), privacidade PDF/DOCX (#111), cascata (#108/#110); `main` em `4457c4c` | `[VERIFIED]` |
-| 28/11/2026 | Onda 00: tag anotada `legado/dotnet-baseline-4457c4c` e branch `archive/dotnet-legado`, ambas locais; rascunhos do Antigravity; revisão do Codex; este dossiê (PR #126) | `[VERIFIED]` |
+| 28/11/2026 | Onda 00: tag anotada `legado/dotnet-baseline-4457c4c` e branch `archive/dotnet-legado`, ambas locais; rascunhos do Antigravity; revisão do Codex; este dossiê (PR #126); decisões D-01 (Onda 01 só como estudo) e D-03 (ADR-043, Worker e Docs em NativeAOT) | `[VERIFIED]` |
 
 O maior PR integrado é o #119; o rascunho anterior dizia "122 PRs integrados" (corrigido).
 
@@ -58,7 +58,7 @@ O maior PR integrado é o #119; o rascunho anterior dizia "122 PRs integrados" (
 - `[VERIFIED]` **Definição:** edição leve que faz tudo com código próprio, libvips, libjxl, QPDF, PDFium e Media Foundation; não traz o motor de documentos (ADR-034, ADR-039).
 - `[VERIFIED]` **Abas:** Imagem, PDF, Docs (conversões sem diagramação) e Áudio. Fatias que só existem no Jumbo não aparecem (decisão A1 do plano de formatos).
 - `[VERIFIED]` **Pacote medido:** 28 arquivos, 41,01 MiB extraído, 18,19 MiB em ZIP (QA local de 23/11/2026 sobre o artefato do PR #121).
-- `[VERIFIED]` **Pré-requisito da prévia:** `Pizza.Worker` é framework-dependent e o pacote não traz o runtime; exige .NET 10 na estação. A INSTALACAO e o USO já o declaram como limitação "só nesta prévia"; a PIZZA-PROJETO §10.2 promete instalação sem pré-requisitos. Proposta de solução no [ADR-043](2-decisoes/043-worker-e-docs-nativeaot.md) (ver §18 e D-03).
+- `[VERIFIED]` **Pré-requisito da prévia:** `Pizza.Worker` é framework-dependent e o pacote não traz o runtime; exige .NET 10 na estação. A INSTALACAO e o USO já o declaram como limitação "só nesta prévia"; a PIZZA-PROJETO §10.2 promete instalação sem pré-requisitos. Solução aceita pelo mantenedor em 28/11/2026 no [ADR-043](2-decisoes/043-worker-e-docs-nativeaot.md): Worker e Docs em NativeAOT, implementação pendente (ver §18 e D-03).
 - `[BLOCKED]` **Lançamento:** marco de 14/11/2026 com critérios em [BROTINHO-LANCAMENTO](4-entrega/BROTINHO-LANCAMENTO.md); piloto previsto para dezembro, condicionado à matriz manual (#118), ao candidato (#121) e à auditoria TST-28.
 
 ## 4. Pizza Jumbo
@@ -334,7 +334,7 @@ Fonte das medições: [FASE-5](4-entrega/FASE-5.md). As medições com fotos rea
 | Dois ZIPs do mesmo commit (Brotinho e Jumbo) | #112 e #122 | `[BLOCKED]` |
 | Manifestos `packaging/*.json` | Só no #122 | `[BLOCKED]` |
 | Runtime .NET 10 exigido pelo Worker e pelo Docs | `Pizza.Worker.runtimeconfig.json` no pacote `1a86765`, sem `coreclr.dll` e `hostfxr.dll`; declarado como limitação da prévia em INSTALACAO e USO | `[VERIFIED]` |
-| Worker e Docs em NativeAOT | Medido em 28/11/2026: Worker AOT com 17 arquivos e 45,0 MiB sem `.pdb` (+7,1 MiB), contra 114,6 MiB no self-contained; integração 116/116 fora do Docs e `DocumentTests` 9/9 com os binários AOT; no Windows Sandbox sem .NET e sem rede, 11/11 conversões em AOT e em self-contained, e o framework-dependent não abre | `[PROPOSED]` no [ADR-043](2-decisoes/043-worker-e-docs-nativeaot.md); medição `[VERIFIED]` localmente, pacote do CI pendente |
+| Worker e Docs em NativeAOT | Medido em 28/11/2026: Worker AOT com 17 arquivos e 45,0 MiB sem `.pdb` (+7,1 MiB), contra 114,6 MiB no self-contained; integração 116/116 fora do Docs e `DocumentTests` 9/9 com os binários AOT; no Windows Sandbox sem .NET e sem rede, 11/11 conversões em AOT e em self-contained, e o framework-dependent não abre | Decisão `[VERIFIED]`: [ADR-043](2-decisoes/043-worker-e-docs-nativeaot.md) aceito pelo mantenedor em 28/11/2026. Implementação `[BLOCKED]` até o PR do build; pacote do CI pendente |
 | Instalador por usuário, MSI por máquina com ADMX, Run do usuário, desinstalação limpa | FR-70 a 73 | `[PROPOSED]` |
 | Assinatura Authenticode (SignPath) | SPECS §11 | `[BLOCKED]` |
 | Canais Estável e Beta; atualizador | Escolhidos; não implementados | `[PROPOSED]` |
@@ -415,7 +415,7 @@ Nenhuma destas foi resolvida nesta onda. A decisão vigente vale até o mantened
 | R-03 | `Pizza.Docs` copia a entrada antes de conferir o tamanho | Alta | `[BLOCKED]` (#113) |
 | R-04 | Sem limite global de trabalhos pendentes no residente | Média | `[ASSUMPTION]` |
 | R-05 | Binários de atualização, minidump e Python no motor do Jumbo | Média | `[VERIFIED]` |
-| R-06 | Runtime .NET 10 exigido na estação | Alta | `[VERIFIED]`; mitigação proposta no ADR-043 |
+| R-06 | Runtime .NET 10 exigido na estação | Alta | `[VERIFIED]`; mitigação aceita no ADR-043, a implementar |
 | R-07 | `WORKER_CRASHED` intermitente sem causa | Média | `[BLOCKED]` |
 | R-08 | Refs de preservação só locais e sem assinatura | Média | `[VERIFIED]` |
 | R-09 | Duas bases de código em paralelo (legado até o Brotinho 1.0 e a nova) dobram correções de segurança | Alta | `[ASSUMPTION]` |
