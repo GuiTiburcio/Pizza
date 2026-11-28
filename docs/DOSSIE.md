@@ -162,7 +162,7 @@ Correções em relação ao rascunho anterior: o executável é `Pizza.exe`, nã
 
 ## 9. Arquitetura pretendida (Masterplan V2.0)
 
-Tudo `[PROPOSED]`. A decisão de migrar está `[BLOCKED]` até aprovação (D-01).
+Tudo `[PROPOSED]`. **Decisão do mantenedor em 28/11/2026 (D-01):** a Onda 01 é aprovada só como estudo medido, sem compromisso de migrar. `[VERIFIED]` no registro W00. A migração em si continua `[BLOCKED]` até um ADR com o resultado do estudo, e nenhum ADR vigente muda antes disso.
 
 | Peça | Papel |
 | --- | --- |
@@ -349,7 +349,7 @@ Fonte: `STATUS.md` do Antigravity (não rastreado), de 28/11/2026. Todas as onda
 | Onda | Título | Portão citado | Relação com o planejamento vigente |
 | --- | --- | --- | --- |
 | 00 | Arqueologia, baseline e preservação | Tag, Dossiê e ADR | Em revisão. Tag e branch só locais; ADR sem número válido |
-| 01 | Viabilidade e provas de conceito | Ctrl + arraste, janela Tauri, RAM, WASM | Equivale à etapa 1a da PIZZA-PROJETO e às provas da PORTABILIDADE. Não aprovada |
+| 01 | Viabilidade e provas de conceito | Ctrl + arraste, janela Tauri, RAM, WASM | Equivale à etapa 1a da PIZZA-PROJETO e às provas da PORTABILIDADE. **Aprovada só como estudo em 28/11/2026 (D-01)**; início ainda não autorizado |
 | 02 | Fundação, contratos e DevSecOps | Cargo workspace, CI, clippy/audit | O CI atual (CodeQL, análise estática, SBOM) é o patamar mínimo |
 | 03 | Núcleo e pipeline de trabalhos | Planner, Job Manager, Registry, CLI | Paridade com `ConverterCatalog` e `ConversionRunner` |
 | 04 | Motores de conversão do Brotinho | Conversores em Rust | Conflita com ADR-004, 033, 035 e 041 se trocar libvips, QPDF, PDFium, Media Foundation e ALAC (M-04) |
@@ -391,7 +391,7 @@ Nenhuma destas foi resolvida nesta onda. A decisão vigente vale até o mantened
 
 | ID | Decisão vigente | Masterplan | Gravidade | Encaminhamento |
 | --- | --- | --- | --- | --- |
-| M-01 | Reescrita em Rust não decidida; Windows primeiro; macOS e Linux depois do Brotinho (PORTABILIDADE). ADR-026 descartou Rust nos motores de vídeo | Rust + Tauri no núcleo inteiro, multiplataforma | Alta | D-01 |
+| M-01 | Reescrita em Rust não decidida; Windows primeiro; macOS e Linux depois do Brotinho (PORTABILIDADE). ADR-026 descartou Rust nos motores de vídeo | Rust + Tauri no núcleo inteiro, multiplataforma | Alta | D-01 decidido: só estudo. A contradição fica aberta até o ADR com o resultado da Onda 01 |
 | M-02 | NFR-01: residente < 20 MB de memória privada; medido 7,8 a 11,2 MB | Até 150 MB com WebView2 em repouso | Alta | D-04 |
 | M-03 | ADR-003 (NativeAOT + Win32) e ADR-023 (GDI+ e desfoque próprio, cópia da tela só em memória) | Tauri v2, Svelte 5, SVG, shaders | Alta | D-01; o vidro na WebView precisa repetir a garantia de privacidade da cópia da tela |
 | M-04 | ADR-004 libvips, ADR-033 QPDF/PDFium, ADR-035 Media Foundation, ADR-041 ALAC Apple; ADR-005 sem AGPL | Conversores nativos em Rust (`image`, `lopdf`, `symphonia` citados no plano) | Alta | Matriz de capacidade, paridade e licença por formato antes de qualquer troca |

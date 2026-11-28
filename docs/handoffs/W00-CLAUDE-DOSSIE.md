@@ -58,7 +58,7 @@ Consolidação editorial sem efeito de decisão: o Dossiê fica em `docs/DOSSIE.
 
 Treze itens no [registro](W00-REGISTRO-LACUNAS-DECISOES.md), §1. Os que bloqueiam o próximo passo:
 
-1. **D-01** Migrar ou só estudar. Recomendação: aprovar só a Onda 01 como estudo.
+1. **D-01** Migrar ou só estudar. **Decidido pelo mantenedor em 28/11/2026: a Onda 01 é só estudo** ("Sim, só estudo"). A migração continua não aprovada, e o início da Onda 01 precisa de autorização própria.
 2. **D-02** Brotinho 1.0 no legado antes da migração. Recomendação: sim.
 3. **D-03** Runtime .NET 10 no Worker e no Docs. Bloqueia o piloto.
 4. **D-04** Orçamento de memória (NFR-01 × 150 MB da WebView2).
@@ -84,7 +84,7 @@ As 13 contradições com o Masterplan estão na §21 (M-01 a M-13). As mais grav
 
 ## 6. Recomendações para a Onda 01
 
-Só valem se o mantenedor aprovar D-01. Nada disso foi iniciado.
+O mantenedor aprovou a Onda 01 como estudo em 28/11/2026 (D-01). Estas recomendações são o escopo proposto para esse estudo. Nada disso foi iniciado.
 
 1. **Uma fatia vertical, não a estrutura inteira.** Ctrl + arraste do Explorer, disco com seis fatias, uma conversão de imagem num processo isolado e a saída ao lado do original. Sem Cargo workspace completo, CLI ou WASM nesta onda.
 2. **Critérios de aceite herdados do legado**, medidos no mesmo host e com o mesmo método da FASE-5: NFR-01 (memória privada da árvore de processos), NFR-02, NFR-03 (mediana e pior caso, incluindo o primeiro gesto), NFR-04 na mesma imagem de 12 MP.
