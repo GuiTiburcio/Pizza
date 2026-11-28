@@ -25,7 +25,10 @@ public sealed class SandboxFixture : IDisposable
         }
 
         Assert.NotNull(repository);
-        var binaries = Path.Combine(repository.FullName, "src", "Pizza.Worker", "bin", Configuration, "net10.0-windows", "win-x64");
+        // ADR-043: PIZZA_WORKER_DIR aponta para o Worker publicado em NativeAOT, o mesmo binário do pacote.
+        var binaries = Environment.GetEnvironmentVariable("PIZZA_WORKER_DIR") is { Length: > 0 } published
+            ? published
+            : Path.Combine(repository.FullName, "src", "Pizza.Worker", "bin", Configuration, "net10.0-windows", "win-x64");
         var probeBinaries = Path.Combine(repository.FullName, "tests", "Pizza.Sandbox.Probe", "bin", Configuration, "net10.0-windows");
 
         Copy(binaries, Path.Combine(_root, "worker"));
