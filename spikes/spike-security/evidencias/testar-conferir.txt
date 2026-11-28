@@ -1,0 +1,31 @@
+ok   referência passa
+ok   padrões seguros omitidos passam
+ok   CSP removida -> R01
+ok   script remoto (CDN) -> R04
+ok   connect-src para servidor -> R06
+ok   script inline -> R05
+ok   CSP sem ponto e vírgula (caso do SPIKE-02) -> R05
+ok   capabilities ausentes -> R14
+ok   eval -> R05
+ok   curinga -> R04
+ok   devCsp frouxa -> R04
+ok   injeção de CSP desligada -> R08
+ok   protótipo mutável -> R09
+ok   asset protocol -> R10
+ok   API global -> R11
+ok   drop na WebView -> R12
+ok   janela remota -> R04
+ok   plugin configurado -> R13
+ok   capabilities implícitas -> R14
+ok   capability remota -> R15
+ok   core:default -> R16
+ok   webview devtools -> R16
+ok   emitir evento ao núcleo -> R16
+ok   shell -> R17
+ok   fs -> R16
+ok   área de transferência -> R17
+ok   atalho global -> R17
+ok   permissão de app inexistente -> R18
+ok   sem AppManifest -> R19
+ok   comando fora do AppManifest -> R19
+Casos: 30, falhas: 0

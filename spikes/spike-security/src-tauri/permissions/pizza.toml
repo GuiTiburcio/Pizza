@@ -1,0 +1,16 @@
+# Comandos do núcleo que a interface pode chamar. Nenhum recebe ou devolve caminho de arquivo (SEC-15).
+
+[[permission]]
+identifier = "allow-estado-do-menu"
+description = "Lê o estado da sessão do gesto: ID opaco da sessão, nome curto para o miolo e IDs das fatias disponíveis."
+commands.allow = ["estado_do_menu"]
+
+[[permission]]
+identifier = "allow-escolher"
+description = "Escolhe uma conversão da sessão por ID do catálogo e, se houver, o nível. O núcleo valida tudo contra o catálogo."
+commands.allow = ["escolher"]
+
+[[permission]]
+identifier = "allow-cancelar"
+description = "Cancela a sessão do gesto ou a conversão em andamento."
+commands.allow = ["cancelar"]

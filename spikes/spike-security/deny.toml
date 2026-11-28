@@ -1,0 +1,52 @@
+# SPIKE-07: política proposta do cargo-deny para o futuro workspace Rust (Onda 02).
+# Ainda não executada: o host não tem toolchain Rust. Comando previsto: cargo deny check
+
+[graph]
+targets = ["x86_64-pc-windows-msvc"]
+all-features = true
+
+[advisories]
+# Qualquer aviso do RustSec com correção disponível reprova; exceções só por PR com justificativa e prazo.
+version = 2
+yanked = "deny"
+ignore = []
+
+[licenses]
+version = 2
+# Compatíveis com GPL-3.0 (ADR-014) e sem AGPL (ADR-005). MPL-2.0 entra por arquivo, como o motor do Jumbo.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "MPL-2.0",
+    "CC0-1.0",
+]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Plugins que abririam superfície proibida pelo threat model (§4 do handoff W01-CLAUDE-SECURITY-THREAT).
+deny = [
+    { crate = "tauri-plugin-shell", reason = "execução de processos a partir da interface" },
+    { crate = "tauri-plugin-fs", reason = "acesso a arquivos pela interface (SEC-15, SEC-20)" },
+    { crate = "tauri-plugin-http", reason = "rede a partir da interface (SEC-50)" },
+    { crate = "tauri-plugin-websocket", reason = "rede a partir da interface (SEC-50)" },
+    { crate = "tauri-plugin-upload", reason = "rede a partir da interface (SEC-50)" },
+    { crate = "tauri-plugin-clipboard-manager", reason = "área de transferência fora do inventário LGPD (SPECS §3)" },
+    { crate = "tauri-plugin-global-shortcut", reason = "atalho global de teclado (SEC-01)" },
+    { crate = "tauri-plugin-log", reason = "encaminha o console da WebView para log (PRIV-16)" },
+    { crate = "tauri-plugin-opener", reason = "abre URL e caminho a partir da interface" },
+    { crate = "tauri-plugin-updater", reason = "a atualização tem cadeia própria (SEC-50 a SEC-57)" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
