@@ -1,6 +1,6 @@
 # ADR-043 — Worker e Docs em NativeAOT, sem pré-requisito do .NET
 
-- **Estado:** Proposta, aguarda o mantenedor (decisão D-03 do registro da Onda 00).
+- **Estado:** Proposta. Os três critérios de escolha definidos pelo mantenedor foram atendidos com binários locais (ver "Critérios do mantenedor"). Aguarda a aprovação final.
 - **Data:** 28/11/2026
 - **Origem:** revisão de encerramento da Onda 00, [registro W00](../handoffs/W00-REGISTRO-LACUNAS-DECISOES.md).
 - **Relação:** completa o ADR-003 (NativeAOT no residente) e o ADR-011 (.NET 10). Não muda nenhum requisito `SEC-` ou `PRIV-`.
@@ -32,9 +32,23 @@ Prova funcional: troquei os binários de `src/Pizza.Worker/bin/Release/…` e `s
 
 Na primeira rodada, 8 `DocumentTests` falharam com "arquivo não encontrado", porque o build da integração não gera o `Pizza.Docs`. Depois de compilar o Docs, a rodada dirigida passou. A falha não tinha relação com o AOT.
 
+## Critérios do mantenedor (28/11/2026)
+
+O mantenedor definiu a regra de escolha: NativeAOT se (1) o Worker ou o Docs abrirem muitas vezes, de modo que a abertura pese, ou a banda for limitada; (2) nenhuma dependência usar reflexão dinâmica; e (3) houver teste de fumaça numa máquina sem .NET. Caso contrário, self-contained sem trimming, como opção de menor risco.
+
+| Critério | Evidência | Situação |
+| --- | --- | --- |
+| 1. Abertura frequente | O Pizza abre um Worker por arquivo (ADR-019, SEC-29), então a abertura entra em toda conversão. Abertura sem argumentos, mediana de 30 execuções no host: AOT 87 ms, framework-dependent 105 ms, self-contained 130 ms. Por conversão, no Windows Sandbox: AOT de 62 a 214 ms, self-contained de 220 a 1.087 ms nos mesmos 10 casos | Atendido |
+| 2. Sem reflexão dinâmica | A única dependência gerenciada externa é o NetVips 3.2.0. O IPC usa `Utf8JsonReader` e `Utf8JsonWriter` à mão, sem serializador. Os conversores de DOCX, XLSX e Markdown são código do projeto. A publicação AOT do Worker e do Docs não emite nenhum aviso IL de trim ou AOT | Atendido |
+| 3. Máquina sem .NET | Windows Sandbox sem `C:\Program Files\dotnet` e sem rede. O Worker framework-dependent não abre (`0x80008083`). Com o AOT e com o self-contained, 11 de 11 conversões (PNG, WEBP, AVIF, JXL, PDF, MP3, FLAC, M4A, TXT, MD e Girar PDF) passaram pelo Worker em AppContainer, com a origem intacta | Atendido com **binários publicados localmente**. O pacote do CI ainda é framework-dependent; repetir com o artefato do CI depois que o workflow mudar |
+
+Evidências em `3-validacao/d03-runtime-4457c4c-20261128/`.
+
 ## Decisão proposta
 
 Publicar o `Pizza.Worker` e o `Pizza.Docs` com `PublishAot=true` no CI, como o residente, e retirar o pré-requisito do .NET 10 Runtime da instalação.
+
+**Retorno previsto:** se o artefato do CI em AOT falhar no teste de fumaça em máquina limpa, ou se surgir regressão de reflexão que não se corrija na mesma rodada, o projeto publica self-contained sem trimming. Essa variante também passou 11 de 11 no Windows Sandbox.
 
 ## Consequências
 
@@ -46,9 +60,9 @@ Publicar o `Pizza.Worker` e o `Pizza.Docs` com `PublishAot=true` no CI, como o r
 
 ## O que falta verificar antes de aceitar
 
-1. O pacote gerado pelo CI, e não a publicação local, roda numa estação sem o .NET 10 Runtime.
+1. O pacote gerado pelo CI, e não a publicação local, roda numa estação sem o .NET 10 Runtime. O roteiro do Windows Sandbox está nas evidências e pode ser repetido com o artefato.
 2. O fluxo no app com o Worker AOT: gesto, conversão de cada aba, cancelamento, pausa e Desfazer.
-3. O tempo de abertura do Worker (cerca de 0,3 s hoje, FASE-5) e a memória do Worker, comparados com o framework-dependent.
+3. A memória do Worker comparada com o framework-dependent. A abertura já foi medida (critério 1).
 4. A política MicrosoftSignedOnly do Worker de Áudio continua aplicada e continua permitindo só a exceção do `Pizza.Alac.dll` (ADR-041).
 5. O CodeQL e a análise estática continuam cobrindo o mesmo código.
 

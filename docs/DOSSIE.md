@@ -334,7 +334,7 @@ Fonte das medições: [FASE-5](4-entrega/FASE-5.md). As medições com fotos rea
 | Dois ZIPs do mesmo commit (Brotinho e Jumbo) | #112 e #122 | `[BLOCKED]` |
 | Manifestos `packaging/*.json` | Só no #122 | `[BLOCKED]` |
 | Runtime .NET 10 exigido pelo Worker e pelo Docs | `Pizza.Worker.runtimeconfig.json` no pacote `1a86765`, sem `coreclr.dll` e `hostfxr.dll`; declarado como limitação da prévia em INSTALACAO e USO | `[VERIFIED]` |
-| Worker e Docs em NativeAOT | Medido em 28/11/2026: Worker AOT com 17 arquivos e 45,0 MiB sem `.pdb` (+7,1 MiB), contra 114,6 MiB no self-contained; integração 116/116 fora do Docs e `DocumentTests` 9/9 com os binários AOT | `[PROPOSED]` no [ADR-043](2-decisoes/043-worker-e-docs-nativeaot.md); medição `[VERIFIED]` localmente, pacote do CI pendente |
+| Worker e Docs em NativeAOT | Medido em 28/11/2026: Worker AOT com 17 arquivos e 45,0 MiB sem `.pdb` (+7,1 MiB), contra 114,6 MiB no self-contained; integração 116/116 fora do Docs e `DocumentTests` 9/9 com os binários AOT; no Windows Sandbox sem .NET e sem rede, 11/11 conversões em AOT e em self-contained, e o framework-dependent não abre | `[PROPOSED]` no [ADR-043](2-decisoes/043-worker-e-docs-nativeaot.md); medição `[VERIFIED]` localmente, pacote do CI pendente |
 | Instalador por usuário, MSI por máquina com ADMX, Run do usuário, desinstalação limpa | FR-70 a 73 | `[PROPOSED]` |
 | Assinatura Authenticode (SignPath) | SPECS §11 | `[BLOCKED]` |
 | Canais Estável e Beta; atualizador | Escolhidos; não implementados | `[PROPOSED]` |
