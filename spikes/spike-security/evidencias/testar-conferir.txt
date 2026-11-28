@@ -7,6 +7,7 @@ ok   script inline -> R05
 ok   CSP sem ponto e vírgula (caso do SPIKE-02) -> R05
 ok   capabilities ausentes -> R14
 ok   eval -> R05
+ok   servidor local sem esquema -> R04
 ok   curinga -> R04
 ok   devCsp frouxa -> R04
 ok   injeção de CSP desligada -> R08
@@ -28,4 +29,4 @@ ok   atalho global -> R17
 ok   permissão de app inexistente -> R18
 ok   sem AppManifest -> R19
 ok   comando fora do AppManifest -> R19
-Casos: 30, falhas: 0
+Casos: 31, falhas: 0

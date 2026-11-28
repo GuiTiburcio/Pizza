@@ -35,7 +35,7 @@ function ConferirCsp($csp, [string] $nome) {
     foreach ($k in $d.Keys) {
         foreach ($fonte in ($d[$k] -split '\s+' | Where-Object { $_ })) {
             $ipc = $k -eq 'connect-src' -and $fonte -in 'ipc:', 'http://ipc.localhost'
-            if (-not $ipc -and ($fonte -match '^(https?|wss?|ftp):' -or $fonte -match '^\*' -or $fonte -match '^[a-z0-9.-]+\.[a-z]{2,}' -or $fonte -eq 'https:' -or $fonte -eq 'http:')) {
+            if (-not $ipc -and ($fonte -match '^(https?|wss?|ftp):' -or $fonte -match '^\*' -or $fonte -match '^[a-z0-9.-]+\.[a-z]{2,}' -or $fonte -match '^[a-z0-9.-]+:(\d+|\*)' -or $fonte -eq 'https:' -or $fonte -eq 'http:')) {
                 Violar 'R04' "$nome $k permite origem remota: $fonte (SEC-50)"
             }
         }

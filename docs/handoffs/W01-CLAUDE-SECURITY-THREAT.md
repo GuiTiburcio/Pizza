@@ -13,7 +13,7 @@ Classes de evidência como no Dossiê: `[VERIFIED]`, `[PROPOSED]`, `[ASSUMPTION]
 
 1. A casca Tauri v2 pode respeitar SEC-15, SEC-20, SEC-50 e PRIV-16 **se a WebView for tratada como a parte menos confiável do residente**: ela só recebe um ID opaco de sessão, o nome curto para o miolo e IDs do catálogo, e só devolve IDs. Arquivo, caminho, handle e conteúdo nunca chegam a ela. `[PROPOSED]`
 2. A configuração de referência fecha os padrões perigosos do Tauri que a documentação oficial confirma: todos os comandos registrados ficam liberados para todas as janelas sem `AppManifest::commands`, `core:default` é amplo, a CSP só vale se declarada e `freezePrototype` vem desligado. `[VERIFIED]` na documentação de 28/11/2026
-3. O verificador estático aplica 19 regras e pega 28 ataques de configuração, sem falso positivo nos padrões seguros (30 de 30 casos). `[VERIFIED]` em `spikes/spike-security/evidencias/`
+3. O verificador estático aplica 19 regras e pega 29 ataques de configuração, sem falso positivo nos padrões seguros (31 de 31 casos). `[VERIFIED]` em `spikes/spike-security/evidencias/`
 4. Nada foi compilado nem atacado em tempo de execução: o host não tem `rustc`, `cargo` nem o Tauri CLI. Os três critérios de sucesso do SPIKE-07 ficam aprovados só no nível de configuração. `[BLOCKED]`
 5. Quatro ameaças vêm do runtime WebView2, e não do Tauri: rede própria (SmartScreen e diagnósticos), dumps do Crashpad, pasta de dados persistente e o runtime fora do SBOM. Elas podem conflitar com SEC-50 e PRIV-05 e precisam de medição antes da Onda 02. `[ASSUMPTION]`
 6. Revisão cruzada: **bloqueio** do SPIKE-01 (leitura contínua do teclado, coordenadas no log, sem OLE) e do SPIKE-02 (CSP malformada que libera script inline e evidência de memória inválida). Bloqueio de desenho no SPIKE-03 (Shift move arquivos; área de transferência fora do inventário LGPD). SPIKE-04, 05 e 06 com condições. `[VERIFIED]` no código dos ramos lido em 28/11/2026
@@ -139,7 +139,7 @@ Desligar a verificação de reputação, o menu de contexto, os atalhos do naveg
 | --- | --- |
 | 1. O frontend não consegue pedir shell nem ler arquivo arbitrário | Garantido pela configuração (R10, R12, R16 a R19). Ataque real pelo IPC `[BLOCKED]` sem toolchain |
 | 2. CSP bloqueia script remoto | Garantido pela configuração (R04 a R06). Teste no navegador da WebView `[BLOCKED]` |
-| 3. `security-audit` sem achado alto ou crítico | A skill não existe nesta sessão. Substituída pelo verificador estático (30/30) e pela `security-review` do diff (§8) |
+| 3. `security-audit` sem achado alto ou crítico | A skill não existe nesta sessão. A `security-review` falhou ao iniciar neste ambiente (erro do shell interno da skill). Substituída pelo verificador estático (31/31) e por revisão manual do diff (§8). `[BLOCKED]` até uma auditoria real |
 
 ## 7. Revisão cruzada dos spikes
 
@@ -160,11 +160,11 @@ Observação de governança: a ONDA-01 manda consolidar em `docs/adr/002-*` a `0
 
 | Evidência | Resultado |
 | --- | --- |
-| `spikes/spike-security/evidencias/testar-conferir.txt` | 30 casos: a referência passa, os padrões seguros omitidos passam e 28 ataques de configuração são pegos pela regra esperada |
+| `spikes/spike-security/evidencias/testar-conferir.txt` | 31 casos: a referência passa, os padrões seguros omitidos passam e 29 ataques de configuração são pegos pela regra esperada |
 | `spikes/spike-security/evidencias/referencia.txt` | "Configuração conforme: R01 a R19" |
 | `spikes/spike-security/evidencias/spike-02-95784dd.txt` | 12 violações na configuração do SPIKE-02 |
 | Documentação oficial do Tauri v2 (security, capabilities, permissions, csp, isolation, core-permissions e config), lida em 28/11/2026 | Fatos citados nas §4 e §5 |
-| Skill `security-review` sobre o diff deste ramo | Resultado registrado no PR |
+| Skill `security-review` sobre o diff deste ramo | Falhou ao iniciar (erro do shell interno da skill, `claude-*-cwd` inexistente). Revisão manual do diff no lugar: os scripts não acessam rede, só removem as próprias pastas temporárias por caminho literal e não executam conteúdo lido. Ela achou uma lacuna no verificador (origem sem esquema, como `localhost:1420`), corrigida com caso de teste |
 
 **Não executado:** compilação, ataque XSS ou de injeção no IPC em tempo de execução, `cargo deny`, `cargo audit`, `npm audit`, medição de rede e de dumps da WebView2. Todos dependem do toolchain Rust e do Tauri CLI no host.
 

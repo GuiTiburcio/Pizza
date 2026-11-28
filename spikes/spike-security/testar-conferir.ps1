@@ -30,6 +30,7 @@ $casos = @(
     @{ Nome = 'CSP sem ponto e vírgula (caso do SPIKE-02)'; Regra = 'R05'; Mutar = { param($p) Json "$p/tauri.conf.json" { param($o) $o.app.security.csp = "default-src 'self' 'unsafe-inline' style-src 'self' 'unsafe-inline'" } } },
     @{ Nome = 'capabilities ausentes'; Regra = 'R14'; Mutar = { param($p) Json "$p/tauri.conf.json" { param($o) $o.app.security.Remove('capabilities') } } },
     @{ Nome = 'eval'; Regra = 'R05'; Mutar = { param($p) Json "$p/tauri.conf.json" { param($o) $o.app.security.csp['script-src'] = "'self' 'unsafe-eval'" } } },
+    @{ Nome = 'servidor local sem esquema'; Regra = 'R04'; Mutar = { param($p) Json "$p/tauri.conf.json" { param($o) $o.app.security.csp['script-src'] = "'self' localhost:1420" } } },
     @{ Nome = 'curinga'; Regra = 'R04'; Mutar = { param($p) Json "$p/tauri.conf.json" { param($o) $o.app.security.csp['img-src'] = '*' } } },
     @{ Nome = 'devCsp frouxa'; Regra = 'R04'; Mutar = { param($p) Json "$p/tauri.conf.json" { param($o) $o.app.security.devCsp = "default-src 'self'; script-src 'self'; connect-src ipc: http://ipc.localhost ws://localhost:1420; object-src 'none'; base-uri 'none'; frame-ancestors 'none'" } } },
     @{ Nome = 'injeção de CSP desligada'; Regra = 'R08'; Mutar = { param($p) Json "$p/tauri.conf.json" { param($o) $o.app.security.dangerousDisableAssetCspModification = $true } } },
