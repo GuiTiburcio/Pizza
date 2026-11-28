@@ -45,9 +45,9 @@ jobs:
           $fails = 0
           $out = Join-Path $env:RUNNER_TEMP 'diag-out'
           $env:DIAG_OUT = $out
-          # Experimento A/B: shards 1-4 controle, 5-7 sem a biblioteca Basic, 8-10 sem o evento de abertura.
+          # Experimento 2: shards 1-3 controle, 4-7 ODT sem nenhum script, 8-10 DOCX na mesma posição.
           $shard = ${{ matrix.shard }}
-          $env:DIAG_MACRO_VARIANT = if ($shard -le 4) { 'original' } elseif ($shard -le 7) { 'sem-basic' } else { 'sem-evento' }
+          $env:DIAG_MACRO_VARIANT = if ($shard -le 3) { 'original' } elseif ($shard -le 7) { 'sem-ambos' } else { 'docx' }
           Write-Host "variante=$env:DIAG_MACRO_VARIANT"
           for ($i = 1; $i -le $rounds; $i++) {
             if (Test-Path $out) { Remove-Item $out -Recurse -Force }
