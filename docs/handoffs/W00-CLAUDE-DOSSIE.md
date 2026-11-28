@@ -44,7 +44,7 @@ Cobertura dos 19 temas pedidos, com a seção do Dossiê:
 | Roadmap de 14 ondas | §19 | Proposto; relação com o vigente anotada |
 | Governança multiagente | §20 | Verificada em AGENTS.md e GEMINI.md; papel do Codex ausente |
 
-Fatos recuperados que não estavam em nenhum documento: o Worker e o Docs exigem o runtime .NET 10 (`Pizza.Worker.runtimeconfig.json` no pacote `1a86765`, sem `coreclr.dll` e `hostfxr.dll`); o motor do Jumbo leva `minidump_upload.exe`, `updater.exe`, `update_service.exe` e um Python; 16 pranchas do canvas original nunca foram exportadas; a geometria do disco no código (`RadialMenu.cs:10-13`); as entradas do motor incluem formatos binários antigos (`.doc`, `.xls`, `.ppt`); os rascunhos da Onda 00 foram escritos fora de um worktree.
+Fatos recuperados que estavam ausentes dos documentos de produto e de arquitetura: o Worker e o Docs exigem o runtime .NET 10 (`Pizza.Worker.runtimeconfig.json` no pacote `1a86765`, sem `coreclr.dll` e `hostfxr.dll`; só a INSTALACAO e o USO o citam, como limitação da prévia); o motor do Jumbo leva `minidump_upload.exe`, `updater.exe`, `update_service.exe` e um Python; 16 pranchas do canvas original nunca foram exportadas; a geometria do disco no código (`RadialMenu.cs:10-13`); as entradas do motor incluem formatos binários antigos (`.doc`, `.xls`, `.ppt`); os rascunhos da Onda 00 foram escritos fora de um worktree.
 
 Correções ao rascunho do Antigravity: "122 PRs" (são 119); `Pizza.App.exe` e Direct2D (são `Pizza.exe` e GDI+); "sem runtimes externos"; temporários em pastas com GUID; teto "por arquivo"; paletas com hexadecimais sem fonte; alto contraste, teclado e manifestos dados como verificados; ADR "aprovado".
 
@@ -60,7 +60,7 @@ Treze itens no [registro](W00-REGISTRO-LACUNAS-DECISOES.md), §1. Os que bloquei
 
 1. **D-01** Migrar ou só estudar. **Decidido pelo mantenedor em 28/11/2026: a Onda 01 é só estudo** ("Sim, só estudo"). A migração continua não aprovada, e o início da Onda 01 precisa de autorização própria.
 2. **D-02** Brotinho 1.0 no legado antes da migração. Recomendação: sim.
-3. **D-03** Runtime .NET 10 no Worker e no Docs. Bloqueia o piloto.
+3. **D-03** Runtime .NET 10 no Worker e no Docs. Bloqueia o piloto. **Proposta medida no [ADR-043](../2-decisoes/043-worker-e-docs-nativeaot.md):** publicar os dois em NativeAOT (+7,1 MiB; integração 116/116 e `DocumentTests` 9/9 com os binários AOT). Aguarda o mantenedor. Correção: o pré-requisito já estava declarado como limitação da prévia em INSTALACAO e USO.
 4. **D-04** Orçamento de memória (NFR-01 × 150 MB da WebView2).
 5. **D-06** Número e local do ADR de migração.
 6. **D-07** Publicar e proteger as refs de preservação.
