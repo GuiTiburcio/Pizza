@@ -1,6 +1,6 @@
 <div align="center">
 
-![Pizza: menu de vidro aberto sobre fachada.jpg, com as abas Imagem, PDF, Docs e Áudio, a faixa de qualidade do WEBP e a fatia WEBP em destaque](docs/3-design/imagens/pizza-capa.png)
+![Pizza: menu de vidro aberto sobre fachada.jpg, com as abas Imagem, PDF, Docs e Áudio, a faixa de qualidade do WEBP e a fatia WEBP em destaque; o arquivo vira fachada.webp](docs/3-design/imagens/pizza-capa.svg)
 
 [![CI](https://github.com/GuiTiburcio/Pizza/actions/workflows/ci.yml/badge.svg)](https://github.com/GuiTiburcio/Pizza/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/GuiTiburcio/Pizza/actions/workflows/codeql.yml/badge.svg)](https://github.com/GuiTiburcio/Pizza/actions/workflows/codeql.yml)
