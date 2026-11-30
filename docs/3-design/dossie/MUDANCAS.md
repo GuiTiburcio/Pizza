@@ -29,6 +29,7 @@ Artefato: [Pizza — Dossiê do Projeto](https://claude.ai/artifact/LMrbTPnaY6Eb
 - **Isologo:** "P I Z Z A" gravado na borda da pizza, com a fatia levantada atrás.
 - **Símbolo:** monta fatia por fatia, sem girar.
 - **Emblema:** com cores e tradicional (1 cor), lado a lado.
+- **Emblema (v114):** a pizza fica centralizada no selo, com uma fatia sendo puxada do buraco e fios de queijo esticando. A versão de uma cor usa só papel e tinta, sem contorno vazado. O texto do anel foi afastado das linhas pontilhadas.
 - **Pendente:** escolher o tipo de marca. Sugestão: Imagótipo (símbolo + logotipo).
 
 ### 4D-1 · Pino da fatia
