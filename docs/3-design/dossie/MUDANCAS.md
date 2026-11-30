@@ -30,6 +30,14 @@ Artefato: [Pizza — Dossiê do Projeto](https://claude.ai/artifact/LMrbTPnaY6Eb
 - **Símbolo:** monta fatia por fatia, sem girar.
 - **Emblema:** com cores e tradicional (1 cor), lado a lado.
 - **Emblema (v114):** a pizza fica centralizada no selo, com uma fatia sendo puxada do buraco e fios de queijo esticando. A versão de uma cor usa só papel e tinta, sem contorno vazado. O texto do anel foi afastado das linhas pontilhadas.
+- **BRD-1 v3 (v115):** o símbolo virou uma pizza "ícone cartoon", seguindo as referências de pizza de lado com uma fatia levantada:
+  - borda gorda, queijo ondulado, calabresa, azeitona e orégano;
+  - corte mostrando as camadas (massa, molho e queijo);
+  - a fatia sendo puxada para fora, com fios de queijo esticando até o miolo e queijo pingando.
+  - Ele aparece em vidro azul no Logo, Marca, Isologo, Imagótipo e Símbolo; no emblema, em cores de pizza e em uma cor.
+- **Logotipo refeito:** "pizza" em minúsculas, em letra redonda e gorda (Fredoka 700), com uma cobertura de queijo de vidro azul derretendo por cima das letras. O pingo do i fica azul.
+- **Nominativa refeita:** "Pizza" em Fredoka, a mesma letra do logotipo sem o desenho, com a linha "CONVERSOR OFFLINE" em Space Grotesk.
+- Aprovado o símbolo v3, ele substitui o ícone-mestre nas outras pranchas e em `propostas/icone-mestre/`.
 - **Pendente:** escolher o tipo de marca. Sugestão: Imagótipo (símbolo + logotipo).
 
 ### 4D-1 · Pino da fatia
