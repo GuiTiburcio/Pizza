@@ -314,3 +314,23 @@ Apontamentos para **auditar no código**. Não foram auditados aqui; cada um dev
 - Ponto mais valioso do relatório: separar teto de privacidade de piso de auditoria e a lápide `CHAIN_CHECKPOINT_PRUNE`.
 - Ponto mais perigoso: padrões que criam histórico, auditoria e relatórios de falha por padrão, e perfis de país que impõem pisos automaticamente. Os dois contrariam as restrições do pedido e PRIV-02/05.
 - Prioridade inalterada: pendências NativeAOT do #127 primeiro.
+
+## 11. Conciliação com a aprovação estratégica D-14 (30/11/2026)
+
+O proprietário aprovou a direção (D-14, só planejamento). Onde a decisão difere da recomendação deste parecer, **prevalece a decisão**. Abaixo, como cada recomendação se ajusta. Nada aqui autoriza implementação.
+
+| Item D-14 | Recomendação anterior | Ajuste |
+|---|---|---|
+| 2 · ≥ 15 idiomas | REQUIRES_EVIDENCE de demanda (§2.10) | **Resolvido** como meta de planejamento. Continuam abertos a ordem de entrega, os revisores nativos e a revisão jurídica dos avisos traduzidos (J-07) |
+| 3 · Pacotes assinados offline | Dependem de infraestrutura de assinatura | Mantido: ADR-048 é pré-requisito; não há Ed25519 em `src/` |
+| 4 · Quatro eixos independentes | ACCEPT + locale fixo do motor | Coerente. "Parâmetros técnicos de conversão" = locale fixo do motor |
+| 6 · Histórico, telemetria e envio de falhas desligados por padrão | Histórico ausente por padrão; PRIV-02/05 | Coerente. **PRIV-05 continua mais restritivo** (nenhum dump, nenhum relatório, nem opt-in). "Desligado por padrão" não reabre o relatório de falha como opção |
+| 7 · Retenção personalizada nas duas edições | No modo pessoal só encurtar (§2.4, P4) | **Ajustado:** personalização disponível no Brotinho e no Jumbo, dentro de teto e piso definidos no ADR-045. Proposta: no Brotinho, o usuário escolhe de 0 até o teto do produto; estender o teto atual do log (PRIV-14, 30 dias) continua exigindo ADR |
+| 8 · Suspensão local da limpeza no Brotinho | Legal Hold só no modo gerenciado (§2.5, RF-08, P1) | **Ajustado:** a suspensão do Brotinho é um recurso **do próprio usuário sobre os próprios dados**, distinto da preservação legal do Jumbo (sem autoridade, sem justificativa, sem assinatura). Propostas para o ADR-045: (a) não cobre temporários, que continuam sendo apagados ao fim do trabalho; (b) indicador visível enquanto estiver ativa; (c) data de revisão escolhida pelo usuário, com lembrete; (d) "Limpar dados" (PRIV-23) continua funcionando e encerra a suspensão; (e) evento no log técnico sem nome de arquivo. O relógio não interfere na suspensão |
+| 9 · Governança avançada só no Jumbo | "Modo gerenciado" | Coerente: "modo gerenciado" = Jumbo. Políticas e preservação legal assinadas pela chave do cliente (ADR-048/049) |
+| 10 · Contratos independentes de Rust | Contrato primeiro; Rota A rejeitada | Coerente |
+| 11 · Gates de lançamento | Critérios §5 | Coerente. Proposta: critérios 1–7 e 14 da §5 entram como `TST-` obrigatórios na SPECS §12/§15 quando os ADRs forem aprovados |
+
+**Evitar duplicação:** o inventário de dados do ADR-047 estende a SPECS §3 (Inventário de dados), sem criar outro. A rastreabilidade item → ADR fica no "Registro de aprovação" do `W00-GLOBAL-E-PRIVACIDADE.md`, e o texto da decisão fica em D-14 no registro do #126.
+
+**Insumo divergente:** D-14 cita o Gemini Pro Desktop **V3**; esta revisão cobriu o **V2.0** (G-19).

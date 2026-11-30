@@ -1,6 +1,6 @@
 # Extensão proposta ao Masterplan V2.0 · Pizza Global e Privacidade
 
-30/11/2026 · Brotinho e Jumbo · aprovação do mantenedor pendente. Base de produto 299c6682, checkpoint de integração 47eaffb. O cronograma usa os nomes das ondas do STATUS de trabalho. Conferir a correspondência com o Masterplan original no portão da Onda 00.
+30/11/2026 · Brotinho e Jumbo · **direção estratégica aprovada pelo proprietário em 30/11/2026 (D-14), só para planejamento**; as minutas ADR-045 e ADR-046 continuam propostas. Ver "Registro de aprovação" no fim. Base de produto 299c6682, checkpoint de integração 47eaffb. O cronograma usa os nomes das ondas do STATUS de trabalho. Conferir a correspondência com o Masterplan original no portão da Onda 00.
 
 ## Auditoria e diferença para a proposta
 
@@ -57,3 +57,52 @@ Numeração provisória na cascata docs/2-decisoes: 042 e 043 já aparecem em tr
 ## Checkpoint e ordem de trabalho
 
 Codex conserva a rastreabilidade neste handoff e continua com DocumentTests. Claude, após sua validação NativeAOT, pode anexar evidência do impacto da globalização no executável publicado. Antigravity pode referenciar o handoff em seu estudo do Hub e, em seguida, revisar a jornada pt-PT/RTL. Gemini pode revisar em leitura as matrizes de retenção e cobertura linguística. O parecer jurídico cabe ao especialista designado pelo mantenedor. Registrar cada devolução no mecanismo existente com SHA, edição, resultado e pendência. Próxima ação do mantenedor: decidir as duas minutas, público do piloto e revisores. A incorporação ao índice de ADRs, às SPECS e ao Masterplan sucede a aprovação.
+
+## Registro de aprovação (D-14) e formalização no planejamento
+
+30/11/2026 · proprietário do projeto · **APPROVED — STRATEGIC PLANNING ONLY**. O texto da decisão e os limites estão em D-14, no `W00-REGISTRO-LACUNAS-DECISOES.md` (ramo `projeto/dossie-v2`, PR #126). Esta seção é o **único** lugar do planejamento que detalha D-14: identificadores, ondas, dependências e critérios. Não abrir outro documento para o mesmo fim.
+
+**Legenda.** **APROVADO** = requisito estratégico de D-14 (direção decidida). **PROPOSTO** = forma técnica de cumprir, ainda sujeita a ADR e aprovação. **ABERTO** = decisão técnica que ninguém tomou ainda (lista no fim).
+
+### Requisitos estratégicos aprovados
+
+| ID | Requisito APROVADO | Forma PROPOSTA (onde se formaliza) | Ondas (tabela acima) | Depende de | Critério de aceitação do planejamento |
+|---|---|---|---|---|---|
+| D-14.01 | Camada Pizza Global comum a Brotinho e Jumbo | ADR-046 | 00 (decisão) → 02–03 (contrato) → 08 e 09–11 (por edição) | ADR-046 aprovado | Uma só definição de catálogo e de chaves, usada pelas duas edições; nenhuma edição com texto fora do catálogo |
+| D-14.02 | No mínimo 15 idiomas planejados; pt-BR e pt-PT obrigatórios | ADR-046; NFR-07 da SPECS estendido | 01 (viabilidade pt-PT, árabe e CJK) → 06–07 → 08 | D-14.01; ordem dos idiomas e revisores (ABERTO A-05); J-07 | Lista dos 15 idiomas, ordem de entrega e revisor por variante registrados; pt-BR e pt-PT com jornada completa revisada por nativo antes de anunciar |
+| D-14.03 | Pacotes de idioma declarativos, assinados e usáveis offline | ADR-046 (pacote só de dados) + ADR-048 (assinatura) | 02–03 → 08 | Infraestrutura de assinatura (ABERTO A-03); hoje não há Ed25519 em `src/` | Pacote alterado, incompatível ou de versão antiga é recusado e o anterior continua válido; nenhum pacote carrega código, link ou marcação |
+| D-14.04 | Idioma da interface, formato regional, jurisdição e parâmetros técnicos de conversão independentes | ADR-046 (quatro eixos; locale do motor fixo) | 02–03 → 04–05 | D-14.01 | Mesma entrada gera a mesma saída com pt-BR, pt-PT e árabe; trocar a jurisdição não altera idioma nem formato, e vice-versa |
+| D-14.05 | Camada Privacy & Compliance comum às duas edições | ADR-045 (núcleo de decisão) + ADR-047 (zonas, inventário, exclusão por handle); inventário estende a SPECS §3 | 00 → 02–03 → 04–05 | ADRs 045 e 047 aprovados | Mesmo núcleo e mesma decisão nas duas edições e na CLI, para os mesmos vetores de teste |
+| D-14.06 | Histórico de conversões, telemetria e envio automático de relatórios de falha desligados por padrão | PRIV-02 e PRIV-05 já vigentes (mais restritivos: nenhum dump nem relatório, nem por opção); histórico como categoria desligada no ADR-045 + requisito `PRIV-` novo | 02–03 | Novo `PRIV-` para o histórico (ABERTO A-02) | Instalação nova: sem histórico, sem telemetria, sem dump; captura de tráfego mostra só a consulta de atualização |
+| D-14.07 | Retenção personalizada nas duas edições | ADR-045 (teto e piso por categoria; piso > teto recusado) | 02–03 → 06–07 | Limites numéricos (ABERTO A-01); mudança do prazo de PRIV-14 exige ADR | Usuário altera o prazo dentro dos limites nas duas edições; valor fora dos limites é recusado; reduzir mostra prévia; aumentar não recupera dado apagado |
+| D-14.08 | Suspensão local da limpeza no Brotinho | ADR-045: suspensão do próprio usuário sobre os próprios dados, distinta da preservação legal do Jumbo | 02–03 → 06–07 → 08 | Regras de escopo (ABERTO A-04) | Temporários continuam sendo apagados ao fim do trabalho; indicador visível enquanto ativa; "Limpar dados" encerra a suspensão; log sem nome de arquivo |
+| D-14.09 | Governança corporativa avançada reservada ao Jumbo | ADR-048 (políticas assinadas pela chave do cliente) + ADR-049 (preservação legal, adiado) | 09–11 | ADR-048; parecer J-01 a J-10; demanda de cliente | Política assinada pela chave do fabricante é recusada; recurso ausente no Brotinho |
+| D-14.10 | Contratos independentes da decisão de migração para Rust | ADR-045/046: esquema + vetores de teste neutros de linguagem | 00 → 02–03 | Nenhuma (coerente com D-01) | Os contratos não citam .NET nem Rust; os vetores rodam sem depender da linguagem |
+| D-14.11 | Testes de segurança e de preservação dos originais como gates obrigatórios de lançamento | SPECS §11 (release), §12 (testes) e §15 (rastreabilidade); critérios 1–7 e 14 da revisão `W00-CLAUDE-REVISAO-PRIVACIDADE-COMPLIANCE.md` §5 | Vale **já para o piloto .NET** e para toda release seguinte | Lista de `TST-` obrigatórios (ABERTO A-08) | Release só sai com os `TST-` da lista verdes no artefato publicado pelo CI; hash dos originais igual antes e depois |
+
+### Prioridade preservada
+
+D-14 **não muda a fila do produto atual**. Antes de qualquer item acima vêm: integração do #127 (NativeAOT) com #112/#122, correção do DOCX, R-07 (DocumentTests), SBOM da próxima prévia e VC++ do Jumbo (`W00-CODEX-INTEGRACAO.md`). D-14.11 é o único item que já se aplica ao piloto, e só como gate, sem funcionalidade nova.
+
+### Decisões técnicas ainda ABERTAS (exigem aprovação)
+
+| ID | Decisão | Opções ou proposta | Quem decide |
+|---|---|---|---|
+| A-01 | Limites de retenção por categoria e se o teto do log técnico muda (hoje 30 dias, PRIV-14) | Proposta: manter 30 dias; personalização de 0 ao teto | Mantenedor, por ADR-045 |
+| A-02 | Requisito `PRIV-` do histórico de conversões (existir, o que guarda, onde) | Proposta: categoria ausente até ser ligada; sem nomes no log | Mantenedor |
+| A-03 | Algoritmo de assinatura, custódia das chaves e hierarquia | D-14 veda escolha definitiva agora; ADR-048 apresenta opções | Mantenedor, por ADR-048 |
+| A-04 | Regras da suspensão local do Brotinho | Proposta na §11 da revisão | Mantenedor |
+| A-05 | Lista e ordem dos 15 idiomas, revisores nativos | Proposta: pt-BR completo → pt-PT → en → demais por demanda | Mantenedor |
+| A-06 | `InvariantGlobalization` e origem dos dados regionais (CLDR no pacote ou runtime) | Medir no executável AOT publicado, depois do #127 | Mantenedor, com medida |
+| A-07 | Catálogo persistente: SQLite ou diário em arquivo | Medir necessidade; dependência nova exige SBOM | Mantenedor |
+| A-08 | Lista de `TST-` obrigatórios por release (D-14.11) | Proposta: TST-09, TST-20, TST-28 e os critérios 1–7 e 14 da revisão | Mantenedor |
+| A-09 | Números definitivos dos ADRs 045–049 | Conferir o índice no momento da aprovação (042–044 ocupados ou reservados) | Mantenedor |
+| A-10 | Se o piloto .NET (D-02) promete algum item de D-14 ao público | Proposta: não, exceto D-14.11 como gate | Mantenedor |
+
+### Insumos e correções da coordenação
+
+- **Gemini Pro Desktop:** revisado o texto **V2.0** (seções A–L), na §10 da revisão. O **V3** citado em D-14 não está no repositório (G-19). Itens rejeitados na revisão continuam rejeitados até nova decisão: categoria `crash_reports`, pisos automáticos por perfil de país, padrões com histórico ou auditoria ligados, Rota A em Rust e isenção do fabricante.
+- **DeepSeek:** o texto não está no repositório (G-19). Requisitos de i18n considerados: os do ADR-046 proposto.
+- **CANAL.md, Antigravity, 30/11:** a mensagem diz "Onda 00 consolidada" e "Ondas 01+ em andamento". **Incorreto:** a Onda 00 depende de aceite humano registrado, e D-01 autoriza a Onda 01 só como estudo, cujo início ainda depende de autorização própria.
+
+Nenhum item autoriza implementação, migração, escolha definitiva de biblioteca ou algoritmo, merge, mudança de onda ou declaração de conformidade jurídica.
