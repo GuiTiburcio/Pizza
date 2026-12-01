@@ -1,6 +1,6 @@
 # Revisão arquitetural · Privacy & Compliance V2.0
 
-30/11/2026 · Claude Code (revisor) · ramo `revisao/onda-00-integracao`, base `62c8134` · estado: **parecer, sem implementação, sem merge**. Aprovação do mantenedor pendente.
+30/11/2026 · Claude Code (revisor) · ramo `revisao/onda-00-integracao`, base `62c8134` · estado: **parecer, sem implementação, sem merge**. Aprovação do mantenedor pendente. Em 01/12/2026, este documento e o `W00-GLOBAL-E-PRIVACIDADE.md` foram trazidos para o ramo `projeto/dossie-v2` (#126) por cherry-pick, para que o registro de decisões aponte para um texto publicado.
 
 ## 0. Escopo, fontes e limites desta revisão
 
