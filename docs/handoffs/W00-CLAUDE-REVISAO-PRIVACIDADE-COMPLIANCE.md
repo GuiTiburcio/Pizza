@@ -212,6 +212,7 @@ Para o especialista designado pelo mantenedor. **Nenhuma destas questões vira r
 | J-08 | Obrigações do fabricante ao distribuir na UE: aplicabilidade do Cyber Resilience Act a software gratuito GPL (ADR-014), da Lei Europeia de Acessibilidade e do direito do consumidor |
 | J-09 | Prazos citados por jurisdição (7/30/90 dias): existe fundamento normativo ou são só escolha de produto? |
 | J-10 | A redação "sem rastros" ou "exclusão segura" em marketing ou interface pode ser publicidade enganosa diante da Zona D? |
+| J-11 | Distribuição do Jumbo na China (estatais e infraestrutura): exigências locais de comercialização de software mesmo offline; e se dados CAD ou geoespaciais de clientes podem ser "Important Data" pela DSL (pergunta do Gemini V3, §12.2) |
 
 ## 7. O que não muda
 
@@ -334,3 +335,60 @@ O proprietário aprovou a direção (D-14, só planejamento). Onde a decisão di
 **Evitar duplicação:** o inventário de dados do ADR-047 estende a SPECS §3 (Inventário de dados), sem criar outro. A rastreabilidade item → ADR fica no "Registro de aprovação" do `W00-GLOBAL-E-PRIVACIDADE.md`, e o texto da decisão fica em D-14 no registro do #126.
 
 **Insumo divergente:** D-14 cita o Gemini Pro Desktop **V3**; esta revisão cobriu o **V2.0** (G-19).
+
+## 12. G-19 · Diferenças do DeepSeek (vetores) e do Gemini V3 em relação às §§10–11
+
+01/12/2026 · textos colados pelo mantenedor nesta data. **Só diferenças.** O que repete a §10 ou a §11 não foi reclassificado. Os 11 requisitos de D-14 não mudam. Decisões novas foram para a lista ABERTA do `W00-GLOBAL-E-PRIVACIDADE.md` (A-11 a A-16).
+
+### 12.1 DeepSeek · Shared Contracts & Test Vectors (20 vetores + códigos de erro)
+
+| Proposta | Classificação | Parecer |
+|---|---|---|
+| Formato do vetor (contrato, entrada, esperado, código, invariante, criticidade, edição, **tipo de igualdade**) e registro único de códigos estáveis | **ACCEPT** | É o contrato neutro de linguagem de D-14.10. Declarar o tipo de igualdade em cada vetor fecha o falso positivo "semântico onde devia ser binário". Os códigos seguem a convenção dos códigos de erro já usados no IPC |
+| MAN-01, MAN-02, CONV-01, SIG-01, SIG-02, IDM-01, DWN-01, SIZE-01 (regra), UNI-01, PH-01, UPD-01 | **ACCEPT** | Coerentes com as §§2.7, 2.8 e 2.10. CONV-01: o aviso ao usuário segue o fluxo do Dossiê |
+| DWN-02 · par (`keyId`, `securityVersion`) → conteúdo único | **REVISE** | Depois de uma rotação de chave, o mesmo conteúdo reassinado com a chave nova é legítimo. A regra passa a ser `securityVersion` → **hash do conteúdo**, independente da chave: mesmo hash = idempotente (IDM-01), hash diferente = `ERR_PACKAGE_REPLAY` |
+| JSON-01 · chaves duplicadas | **ACCEPT** (vetor) · **REVISE** (premissa) | O vetor vale mesmo sem canonicalização: duplicata muda o significado do manifesto. Conferir no .NET 10 se o leitor JSON tem opção nativa de recusar duplicatas antes de escrever verificação própria |
+| JCS (RFC 8785) e assinatura sobre bytes canônicos | **REVISE** → A-11 | Assinar **os bytes exatos do arquivo** (assinatura destacada) dispensa a canonicalização inteira e o risco de duas implementações divergirem bit a bit. É mais simples e é independente de linguagem. JCS fica só se houver motivo medido. A escolha é decisão aberta: D-14 veda escolher algoritmo agora |
+| PATH-01 · vetor | **ACCEPT** | Classe crítica |
+| PATH-01 · implementação sugerida (`GetFullPath` + `ResolveLinkTarget` + `StartsWith`) | **REVISE** → A-13 | (1) Conferir e depois abrir é TOCTOU (§2.2). (2) `StartsWith` sem separador final aceita `C:\pacote-mal` como dentro de `C:\pacote`. Proposta: o manifesto só aceita **nomes planos** de catálogo (`^[a-z0-9-]{1,64}\.json$`, sem subpastas). A classe inteira deixa de existir, e a abertura é feita por handle sem seguir reparse |
+| SIZE-01 · limites (manifesto 1 MiB, catálogo 50 MiB, mensagem 64 KiB) | **REQUIRES_EVIDENCE** | 50 MiB por catálogo é desproporcional para strings de interface. Medir o maior catálogo real em pt-BR e fixar o limite como múltiplo pequeno dele |
+| PL-01 · categorias de plural | **ACCEPT** · **REVISE** → A-14 | Fixar a **versão do CLDR** no contrato: as categorias de um idioma mudam entre versões do CLDR, e os vetores precisam de uma referência estável |
+| PH-01 · em execução, "cair para o neutro" | **REVISE** | Definir o neutro como o **catálogo pt-BR embutido** no executável (o único que nunca falta) |
+| CULT-01 · determinismo com `LANG` em três locales | **REVISE** | `LANG` é Unix. No Windows, variar a região do usuário e a cultura da thread, e rodar a conversão no Worker em AppContainer. O núcleo .NET já publica com `InvariantGlobalization`; o risco real é o **motor** (LibreOffice usa o locale do perfil). Usar um formato que o produto converte de fato (XLSX → CSV no Jumbo, por exemplo) |
+| Analisador Roslyn próprio para `Parse`/`ToString` sem cultura | **REVISE** | Já existem regras nativas do .NET para isso (CA1304, CA1305, CA1307 e CA1310). Ativá-las como erro no núcleo, sem escrever analisador novo |
+| COORD-01 (coordenadas) e TECH-01 (RouterOS, dialetos CAD) | **REJECT** como vetores ativos | Não há conversor de coordenadas, RouterOS nem CAD nas SPECS. D-05 deixou os sabores profissionais fora do v1.x. Os dois ficam no backlog dos sabores, condicionados a D-05 |
+| POL-01 · premissa "7 dias é mais permissivo que 30" | **REVISE** (premissa invertida) | Reter **7 dias é mais restritivo** que 30. PRIV-14 define 30 dias como **teto**, e encurtar é permitido (D-14.07). Regra correta: política de versão desconhecida é recusada, a **política efetiva atual** é mantida e nenhum valor fora do teto ou do piso vigentes é aplicado. Além disso, `PolicyReference.uri` **não deve existir**: o app não resolve endereços. A política é um arquivo assinado local (§2.7) |
+| CLK-01 · "maior entre o relógio local e `trustedTime`" | **REVISE** → A-12 | Como está, um relógio adiantado em anos expira pacotes legítimos, e o próprio DeepSeek aponta isso. Proposta: o **tempo confiável para assinaturas** avança só com o `issuedAt` dos artefatos assinados já aceitos. Nunca pelo relógio local, que o usuário controla. Validade: recusar se `notAfter < trustedTime`; o relógio local só gera aviso. Atrasar o relógio não reabre pacote vencido, e adiantá-lo não derruba pacote válido. A retenção de dados (§2.8) continua usando o relógio local com high-water mark, porque a finalidade é outra |
+| UPD-01 · máquina de estados | **ACCEPT** + complemento | Estados: `STAGING` → `VERIFIED` → `ACTIVE` (troca do ponteiro, a última escrita atômica) → `SV_PERSISTED`. No início do app: staging incompleto é descartado; se o pacote ativo tiver `securityVersion` maior que o persistido, ele é **revalidado** e o persistido sobe para o maior dos dois; se a revalidação falhar, volta para o anterior ou para o catálogo embutido. Cada transição interrompida vira um caso de teste |
+| Gate "nenhuma release se qualquer dos 20 vetores falhar" | **REVISE** → A-15 | Vale para os vetores das **funcionalidades presentes na release**. Pacotes de idioma ainda não existem: bloquear o piloto .NET com eles inverteria a prioridade P0. Encaixe em D-14.11 e A-08 |
+| RTL · "a coordenação determinou não espelhar automaticamente a interface radial" | **ACCEPT** (ADR separado, pelo fluxo do Dossiê) · **REQUIRES_EVIDENCE** (origem) | Não há registro dessa determinação no CANAL nem nos handoffs. Tratar como proposta até o mantenedor confirmar. Espelhar a geometria sem espelhar ícones de formato e logotipos, com revisores nativos, em ADR próprio |
+| Antigravity · `ed25519-dalek`, `serde_json` | **REVISE** | Escolha de biblioteca não está autorizada (limites de D-14) |
+
+**Vetores complementares propostos** (resposta ao pedido do DeepSeek, para a próxima rodada de vetores, sem limite de 20): `fallbackChain` com ciclo (`ERR_MANIFEST_FALLBACK_CYCLE`); `notBefore` no futuro em relação ao `trustedTime` (`ERR_SIGNATURE_NOT_YET_VALID`); qualquer campo de URI ou caminho absoluto no manifesto (`ERR_MANIFEST_FIELD_FORBIDDEN`); compressão ou contêiner não previsto (`ERR_PACKAGE_FORMAT_UNSUPPORTED`); chave de mensagem fora de `^[a-z0-9._-]+$`, o que cobre homoglifos (`ERR_CATALOG_KEY_INVALID`); nome de arquivo do usuário com U+202E exibido escapado na interface (T-44; vetor de UI, não de catálogo); célula CSV iniciada por `=`, `+`, `-` ou `@` no relatório exportado.
+
+### 12.2 Gemini Pro Desktop · Privacy & Compliance V3
+
+| Proposta ou mudança em relação ao V2.0 | Classificação | Parecer |
+|---|---|---|
+| "Pesquisa online ativa; normas e datas verificadas" (Lei 15.352/2026, Res. ANPD 30/2025 e 32/2026, cronograma do DUAA, DPDP Rules de 13/11/2025, reforma da HIPAA Privacy Rule de 19/11/2026, Bill C-8, emenda da DPO suíça de 01/12/2025, reforma da APPI de 07/04/2026, piso de 5 anos da Res. ANPD 15/2024) | **REQUIRES_EVIDENCE** | Nenhuma citação veio com link e data de acesso, e esta revisão não consulta fontes. Cada uma vai ao jurídico (A-16, J-09) antes de aparecer em documento público ou embasar requisito. Mesmo verdadeiras, são obrigações **do controlador**, não regras automáticas do Pizza |
+| HIPAA: 6 anos = documentação de políticas (§164.316(b)(2)), não logs | **ACCEPT** | Corrige o V2.0 no ponto apontado na §10.2 |
+| Coreia (PIPC) e Suíça (DPO art. 4): pisos só para sistemas de banco de dados e tratamento de larga escala | **ACCEPT** | Confirma o REJECT do P3 (§10.2): nenhum piso automático por perfil de país |
+| Perfis opt-in IN/KR com `audit_logs.min_days = 365` e conflito travado até aprovação assinada | **REVISE** | Piso só por **política assinada pelo cliente** no Jumbo (ADR-048), nunca carregado pelo perfil de país. O código `CONFLICT_HALT_REQUIRES_AUTH` é **ACCEPT** |
+| Fabricante "não atua como Controlador no uso 100% offline" | **REJECT** (de novo) | A consulta de atualização (SEC-50) e o download opcional (SEC-58) continuam sendo conexões do fabricante. J-01 segue aberta |
+| Obrigações do fabricante por CDC, FTC Act §5 e EU CRA (relato de vulnerabilidade em 24h/72h desde 11/09/2026; SBOM e security by default até 11/12/2027) | **ACCEPT** (direção) · **REQUIRES_EVIDENCE** (aplicabilidade) | Coerente com J-08. Se o CRA alcança software gratuito GPL (ADR-014) com edição Jumbo é questão jurídica. A SPECS §13 (vulnerabilidades e incidentes) é o lugar do processo, sem documento novo |
+| Gate Europa · SBOM "no pipeline Cargo/NPM" e `cargo audit`/`cargo-cyclonedx` | **REVISE** | O produto é .NET e já gera SBOM no CI (syft, #106). O defeito real é o NetVips omitido com AOT (P0, Codex). Ferramentas Rust só se a migração for aprovada (D-01) |
+| `job_uuid` aleatório, sem vínculo reverso, em vez de hash ou HMAC na auditoria | **ACCEPT** | Melhor que o HMAC truncado do V2.0 e coerente com T-40. O `fileId` do log técnico (PRIV-11) não muda |
+| `policy_audit_history` separado dos logs, com retenção longa (ex.: 6 anos) | **REVISE** | Só no Jumbo, opt-in por política do cliente, guardando referências em vez de texto de justificativa. Prazo e acesso dependem de J-06 |
+| Suspensão local da limpeza e exclusão manual imediata nas duas edições | **ACCEPT** | Coerente com D-14.08 (Brotinho) e D-14.07; o Jumbo tem o mesmo recurso. A frase "atende ao prazo de 5 dias da Coreia/Argentina" sai da interface: seria afirmação de conformidade |
+| Gate Global Base 1–5 | **ACCEPT** com ressalva | Os itens 1, 3 e 5 já estão nos critérios da §5. Item 3: WebView continua condicional (não existe no v1) |
+| Gate APAC · zero sockets nos pacotes CAD, Topografia e IEC 61131-3 | **REJECT** (escopo) | Esses pacotes não existem (D-05). O controle real e vigente é o Worker em AppContainer sem rede (SEC-20), já testado |
+| Jumbo/Suíça · trilha de auditoria exportada para caminho separado com ACL de administrador | **REVISE** | Opt-in por política do cliente (ADR-048). A ACL é conferida pelo app, como na correção de `%ProgramData%` (§10.2, RF-10) |
+| `pizza-compliance-core` e `pizza-compliance-enterprise` como crates | **REVISE** | Nomes de contrato neutros de linguagem. Crates só depois de D-01 mudar |
+| Premissas repetidas do V2.0 (`Shift + Clique`, WebView2 `EBWebView`, Pandoc, workspace Rust/Tauri) | **REJECT** (premissa) | Já corrigidas na §10.1 e ainda não existem no produto |
+| Novas questões jurídicas: licença de FFmpeg (LGPL × GPL) sob demanda no Jumbo; distribuição na China | **ACCEPT** | FFmpeg já tem a análise de licença pendente no ADR-026. China vira J-11. Pandoc não está no projeto |
+
+### 12.3 Resultado
+
+- **DeepSeek:** ACCEPT 7 · REVISE 12 · REJECT 1 (COORD-01/TECH-01) · REQUIRES_EVIDENCE 2 (SIZE-01 limites, origem da decisão de RTL), contando por linha (linha com duas classificações conta nas duas). O valor principal está nos vetores e nos códigos estáveis; as correções principais são POL-01 (premissa invertida), CLK-01 (modelo de tempo) e PATH-01 (prefixo e TOCTOU).
+- **Gemini V3:** ACCEPT 7 · REVISE 5 · REJECT 3 · REQUIRES_EVIDENCE 2. O V3 corrige dois pontos do V2.0 (HIPAA e o escopo dos pisos de Coreia e Suíça) e confirma os defaults de D-14.06. Continua sem rastrear as citações legais e repete premissas já corrigidas.
+- **G-19 fechada** pela análise. Ficam abertas as decisões A-11 a A-16 e a verificação jurídica das citações.

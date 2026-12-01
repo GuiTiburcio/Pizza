@@ -98,6 +98,12 @@ D-14 **não muda a fila do produto atual**. Antes de qualquer item acima vêm: i
 | A-08 | Lista de `TST-` obrigatórios por release (D-14.11) | Proposta: TST-09, TST-20, TST-28 e os critérios 1–7 e 14 da revisão | Mantenedor |
 | A-09 | Números definitivos dos ADRs 045–049 | Conferir o índice no momento da aprovação (042–044 ocupados ou reservados) | Mantenedor |
 | A-10 | Se o piloto .NET (D-02) promete algum item de D-14 ao público | Proposta: não, exceto D-14.11 como gate | Mantenedor |
+| A-11 | Assinatura sobre os bytes exatos do arquivo (destacada) ou sobre JSON canonicalizado (JCS) | Proposta: bytes exatos; JCS só com motivo medido (revisão §12.1) | Mantenedor, por ADR-048 |
+| A-12 | Modelo de tempo confiável para assinaturas | Proposta: `trustedTime` avança só com o `issuedAt` de artefatos assinados aceitos; o relógio local só gera aviso (revisão §12.1, CLK-01) | Mantenedor, por ADR-048 |
+| A-13 | Catálogos de idioma só com nomes planos, sem subpastas | Proposta: `^[a-z0-9-]{1,64}\.json$`, aberto por handle (revisão §12.1, PATH-01) | Mantenedor, por ADR-046 |
+| A-14 | Versão do CLDR fixada no contrato de plural | Proposta: fixar a versão e só trocá-la por ADR | Mantenedor, por ADR-046 |
+| A-15 | Quais vetores do DeepSeek viram gate de release | Proposta: só os das funcionalidades presentes na release (D-14.11, A-08) | Mantenedor |
+| A-16 | Verificação jurídica das citações legais do Gemini V3 | Cada citação com fonte oficial e data de acesso antes de uso público | Jurídico designado (J-09, J-11) |
 
 ### Insumos e correções da coordenação
 
