@@ -107,9 +107,16 @@ D-14 **não muda a fila do produto atual**. Antes de qualquer item acima vêm: i
 | A-17 | Adotar o Pizza Security Shield (revisão §13) | Proposta: só como emendas aos lugares existentes (SPECS §4.3 e §12, `AGENTS.md`, `CONTRIBUTING.md`), sem documento novo | Mantenedor |
 | A-18 | Invariantes I-9 a I-12 (dado não é instrução; pacote só declarativo; agente sem segredo; falha fecha o componente) | Proposta: entrar no `CLAUDE.md` §5 como itens 9–12, sem mudar os 8 atuais | Mantenedor |
 | A-19 | Níveis de revisão R0–R3 e a lista de caminhos que define cada nível | Proposta: CODEOWNERS ou lista equivalente; o autor não rebaixa o nível | Mantenedor |
-| A-20 | Papel do Hermes Agent | Proposta: só operador isolado (revisão §13.7); nunca revisor, aprovador, integrador ou dono de chave | Mantenedor |
-| A-21 | Merge na `main` pelo Claude em mudanças R2 e R3 | Proposta: o Claude executa o merge só depois da aprovação humana registrada no PR (ajuste do `AGENTS.md`) | Mantenedor |
+| A-20 | Papel do Hermes Agent | **Revista por PSS-10 (01/12):** adiado; nenhum papel até validação em VM isolada; mesmo depois, nunca revisor, aprovador, integrador ou dono de chave (revisão §13.7, §14.9) | Mantenedor |
+| A-21 | Merge na `main` por agentes | **Revista por PSS-11 (01/12):** nenhum agente tem autorização autônoma de merge nem pode contornar gate; um agente só executa o merge de um PR específico por ordem do mantenedor, com todos os gates verdes, sem `--admin` nem bypass. Exige ajuste do `AGENTS.md` (revisão §14.9) | Mantenedor |
 | A-22 | Itens que dependem de medida (job object e handles herdáveis no Jumbo, TST-05 e TST-06 no artefato AOT, custo de cada controle) | Proposta: medir no candidato do P0 antes de virar requisito | Mantenedor, com medida do Codex |
+| A-23 | Identidade separada para agentes (GitHub App ou conta de bot com permissão mínima) | Proposta: pré-requisito de PSS-05 e PSS-11; hoje os agentes usam a conta admin do mantenedor (revisão §14.3, M-20) | Mantenedor |
+| A-24 | Proteção da `main`: aprovação obrigatória e CODEOWNERS nos caminhos R2/R3 | Proposta: `required_approving_review_count ≥ 1` depois de A-23 (hoje 0) | Mantenedor |
+| A-25 | Ambiente isolado para código e corpus não confiáveis | Proposta: CI, Windows Sandbox ou VM; worktree não é sandbox (M-04) | Mantenedor |
+| A-26 | LibreOffice e o limite de 1 processo do SEC-21 | Medir no Jumbo (`soffice` cria `soffice.bin`) e decidir o limite do processo do Docs | Mantenedor, com medida do Codex |
+| A-27 | Chaves de assinatura por finalidade (aplicativo, idioma, pacote opcional, política do cliente) | Proposta: finalidade dentro do conteúdo assinado e anti-rollback por finalidade (M-10, ADR-048) | Mantenedor, por ADR-048 |
+| A-28 | Backup e teste de restauração | Proposta: `git bundle` diário dos ramos só locais, `.coordenacao/` versionada, cópia offline das chaves, restauração testada a cada 30 dias (M-16) | Mantenedor |
+| A-29 | Política formal de exceções | Proposta: emenda à SPECS §13; só o mantenedor concede, com validade de 7 dias (crítica) ou 30 dias (alta) (M-19) | Mantenedor |
 
 ### Insumos e correções da coordenação
 
