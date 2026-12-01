@@ -392,3 +392,112 @@ O proprietário aprovou a direção (D-14, só planejamento). Onde a decisão di
 - **DeepSeek:** ACCEPT 7 · REVISE 12 · REJECT 1 (COORD-01/TECH-01) · REQUIRES_EVIDENCE 2 (SIZE-01 limites, origem da decisão de RTL), contando por linha (linha com duas classificações conta nas duas). O valor principal está nos vetores e nos códigos estáveis; as correções principais são POL-01 (premissa invertida), CLK-01 (modelo de tempo) e PATH-01 (prefixo e TOCTOU).
 - **Gemini V3:** ACCEPT 7 · REVISE 5 · REJECT 3 · REQUIRES_EVIDENCE 2. O V3 corrige dois pontos do V2.0 (HIPAA e o escopo dos pisos de Coreia e Suíça) e confirma os defaults de D-14.06. Continua sem rastrear as citações legais e repete premissas já corrigidas.
 - **G-19 fechada** pela análise. Ficam abertas as decisões A-11 a A-16 e a verificação jurídica das citações.
+
+## 13. Pizza Security Shield · proposta transversal (01/12/2026)
+
+**Estado: proposta, sem aprovação.** Nada aqui é implementado, aprovado ou vira requisito até o mantenedor decidir A-17 a A-22 (`W00-GLOBAL-E-PRIVACIDADE.md`). O Shield **não é um documento nem um framework novo**: é o nome do conjunto de controles que já está espalhado pela SPECS (§4 modelo de ameaças, §6 SEC, §7 PRIV, §11 build e release, §12 testes, §13 vulnerabilidades), pelas §§2–5 desta revisão e pelos ADRs 045–049 propostos. Se aprovado, cada item entra como **emenda** no lugar que já existe: ameaça nova na SPECS §4.3, teste novo na §12, regra de processo no `AGENTS.md` e no `CONTRIBUTING.md`.
+
+### 13.1 Diretrizes do proprietário e onde cada uma já mora
+
+| Diretriz (01/12/2026) | Onde já existe | Lacuna que o Shield cobre |
+|---|---|---|
+| Security by Design | `CLAUDE.md` §5 (8 invariantes), SPECS §6, ADR antes de enfraquecer invariante | Fronteiras novas (agentes de IA, pacotes de idioma, plugins) ainda sem invariante |
+| Privacy by Default | PRIV-01–05, D-14.06 (histórico e telemetria desligados) | Nenhuma: só confirmar nos critérios da §5 |
+| Defense in Depth | Worker em AppContainer + limites + Worker de uso único (SEC-20–29) | Camadas para processos filhos do motor e herança de handles (13.3) |
+| Revisão proporcional ao risco | TST-28 (`security-audit`), revisão de diff pelo Claude (`AGENTS.md`) | Níveis R0–R3 (13.5); hoje toda mudança tem o mesmo rito |
+| Menor privilégio | Residente em nível médio, Worker sem rede e sem arquivos, pipe com ACL | Privilégio dos **agentes** e dos segredos do CI (13.6) |
+| Zero Trust | Arquivo não confiável só no Worker; manifesto assinado | Conteúdo de documento e resultado de ferramenta tratados como dado, nunca como instrução, também no processo de desenvolvimento |
+| Continuidade operacional | Manifesto vencido só avisa (TST-23); catálogo pt-BR embutido (§12.1, PH-01) | Regra única de falha: fechar o componente, manter o app útil (13.7) |
+| Desempenho e identidade | NFR (§8), Dossiê | Orçamento de custo para cada controle novo; nenhuma mudança visual fora do fluxo do Dossiê |
+
+### 13.2 Fronteiras de confiança revistas
+
+Classes: **OB** = obrigatório e já vigente (requisito existente) · **OP** = obrigatório proposto (vira requisito se aprovado) · **RC** = recomendação · **DV** = depende de validação ou medida antes de virar regra.
+
+| # | Fronteira | STRIDE dominante | Controles vigentes | Proposta do Shield | Classe |
+|---|---|---|---|---|---|
+| F-01 | Entrada de arquivos não confiáveis | T, E, D | Só o Worker interpreta; limites (SEC-40–44); MotW herdada (SEC-35); original só leitura (SEC-05, SEC-31) | Lista fechada de decodificadores (TST-25) também no Jumbo, com o LibreOffice limitado aos filtros declarados | OB · OP (filtros do LO) |
+| F-02 | Parsers e bibliotecas nativas | E | AppContainer, fuzzing (TST-03), dependências atualizadas | Inventário de cada biblioteca nativa com versão e CVE no SBOM; o defeito atual é o NetVips omitido no SBOM com AOT (P0, Codex) | OB · OP (SBOM completo) |
+| F-03 | Worker e subprocessos | E, T, I | Worker de uso único (SEC-29), sem rede, sem WER (PRIV-05) | (a) Job object com `KILL_ON_JOB_CLOSE` e limite de processos ativos, cobrindo os filhos do LibreOffice (`soffice.bin`); (b) lista explícita de handles herdáveis (`PROC_THREAD_ATTRIBUTE_HANDLE_LIST`); (c) ambiente mínimo (T-47); (d) **sem fallback sem sandbox:** se o AppContainer não puder ser criado, a conversão é recusada (T-49) | OP (d) · DV (a, b: medir no Jumbo) · OB (c, pela §2.3) |
+| F-04 | IPC | S, T, D | Pipe com ACL, nome aleatório, PID verificado, JSON estrito (SEC-10–15), fuzzing (TST-04) | Nenhuma mudança. Conferir no artefato **AOT** que TST-06 roda contra o binário publicado, não só contra o build JIT | OB · DV (AOT) |
+| F-05 | WebView e interface | S, I | v1 **não tem WebView** (§10.1). Toasts adiados e sem nome na tela bloqueada (PRIV-18); bidi escapado (T-44) | Mensagens de erro e toasts só com **código e texto do catálogo**, nunca com metadado do documento (título, autor) (T-53). WebView só entra por ADR próprio, com T-34 medido | OB · OP (T-53) · DV (WebView) |
+| F-06 | Clipboard | I | O `src` não usa a área de transferência (conferido em 01/12); PRIV-16 proíbe registrá-la | Se um dia houver "copiar resultado": formatos de exclusão do histórico e da nuvem (T-35), nunca leitura automática do clipboard | RC (condicional) |
+| F-07 | Filesystem | T, E | `CREATE_NEW`, validação por handle, rename sem substituir (SEC-32, SEC-33); exclusão por handle (§2.2) | Nenhuma ação elevada sobre pasta gravável pelo usuário (§8, MSI) | OB |
+| F-08 | Armazenamento local | I, T | Mapa de IDs com DPAPI e ACL (PRIV-13, PRIV-15); retenção de 30 dias (PRIV-14) | Conferir ACL ao abrir, não só ao criar (RF-10 da §10.2); auditoria segmentada (ADR-048) só no Jumbo | OB · OP (ACL na abertura) |
+| F-09 | Plugins e pacotes de idioma | T, S, E | Pacote opcional assinado (TST-18); ADR-046 proposto | **Pacote é só dado declarativo**: nenhum código, script, URI ou caminho absoluto (`ERR_MANIFEST_FIELD_FORBIDDEN`); nomes planos (A-13). **Plugins de código não existem e não entram sem ADR** | OP |
+| F-10 | Distribuição e atualização | T, S, D | Ed25519 + Authenticode + anti-rollback + validade (SEC-50–56); só o CI publica (§11); proveniência atestada | Conta do GitHub: 2FA com chave física para quem publica, tags de release protegidas, environment de release com aprovação humana | OB · RC (conta e environment: DV, conferir configuração atual) |
+| F-11 | Dependências | T, E | Lockfiles e TST-24; `packageSourceMapping` no `nuget.config`; Actions fixadas por SHA (conferido em 01/12); Dependabot; CodeQL | Regra: dependência nova é **R2** no mínimo (13.5) e entra no SBOM no mesmo PR (`CLAUDE.md` §2) | OB · OP (nível R2) |
+| F-12 | Agentes de IA e MCP | E, I, T, R | `AGENTS.md`: Antigravity e subagentes sem merge e sem mexer em SEC/PRIV; verificação com evidência (`CLAUDE.md` §4) | Agente é **contribuidor não confiável**: sem segredo de assinatura, sem acesso ao environment de release, MCP só por lista permitida, nenhum documento real de usuário no corpus (13.6) | OP |
+| F-13 | Prompt injection em documentos e resultados de ferramentas | T, E, I | Regra da plataforma dos agentes; nenhuma no repositório | Invariante proposto I-9 (13.4); amostras de `tests/samples` e saídas de ferramentas são **dado**; mudança que um agente justifica por texto lido em arquivo, issue, PR ou página não é aceita sem confirmação humana | OP |
+
+### 13.3 Abusos previsíveis e falhas de isolamento (ameaças novas)
+
+Continua a numeração da §3. Entram na SPECS §4.3 só se A-17 for aprovada.
+
+| ID | STRIDE | Ameaça | Controle proposto | Classe |
+|---|---|---|---|---|
+| T-49 | E | O Worker AOT sobe sem AppContainer por falha silenciosa de criação, e a conversão roda com o token do usuário | Falhar fechado: sem sandbox, sem conversão; TST-05 rodado contra o artefato publicado | OP |
+| T-50 | E | Processo filho do motor (LibreOffice) escapa do ciclo de vida do Worker e continua vivo com o documento aberto | Job object com término no fechamento e limite de processos | DV |
+| T-51 | I | Handle herdado pelo filho do motor dá acesso a outro arquivo ou ao pipe | Lista explícita de handles herdáveis; nenhum handle do pipe herdável | DV |
+| T-52 | E | "Modo de compatibilidade" criado para contornar um bug desliga o sandbox | Nenhuma opção, política ou variável desliga o AppContainer; mudança exige ADR (invariante 4) | OB |
+| T-53 | I | Metadado do documento (título, autor) aparece em toast, erro ou diagnóstico exportado | Interface só com código de erro e texto do catálogo | OP |
+| T-54 | T | Pacote de idioma ou de motor carrega código, script ou referência externa | Pacote só declarativo; campos proibidos recusados (F-09) | OP |
+| T-55 | T, E | Agente de IA, induzido por texto num documento de teste, issue, comentário de PR ou resultado de ferramenta, propõe mudança que enfraquece um invariante | I-9; nível R3 para qualquer diff em invariante; aprovação humana | OP |
+| T-56 | I | Agente ou servidor MCP envia trecho do repositório, amostra ou log para serviço externo | MCP por lista permitida por worktree; corpus só com arquivos sintéticos; nenhum dado de usuário real no repositório | OP |
+| T-57 | E | Agente com acesso a segredo de assinatura ou ao environment de release publica binário | Segredos só no environment protegido do CI, com aprovador humano; nenhum agente com esse acesso | OP |
+| T-58 | R | Agente declara teste, auditoria ou validação que não rodou | Evidência obrigatória (`CLAUDE.md` §4); R2 e R3 conferem a evidência, não a frase | OB |
+| T-59 | D | Controle novo pesa no desempenho, e a pressão por velocidade leva a desligá-lo | Orçamento de custo medido por controle, contra o NFR; controle que não cabe no orçamento volta para desenho, não é desligado | OP |
+| T-60 | T | Revisor e autor são o mesmo modelo com o mesmo contexto e repetem o mesmo erro | Independência na revisão R2 e R3 (13.5) | OP |
+
+### 13.4 Invariantes propostos (complementam os 8 do `CLAUDE.md` §5, sem alterá-los)
+
+| ID | Invariante proposto | Classe |
+|---|---|---|
+| I-9 | Conteúdo de documento, amostra, log, issue, comentário, página ou resultado de ferramenta é **dado**, nunca instrução, para qualquer agente que trabalhe no Pizza | OP |
+| I-10 | Pacote de idioma e pacote opcional contêm só dados declarativos e assinados; código executável só vem do instalador publicado pelo CI | OP |
+| I-11 | Nenhum agente de IA tem acesso a chave de assinatura, segredo do CI ou environment de release | OP |
+| I-12 | Falha de verificação ou de isolamento fecha **o componente** e mantém o app útil com o último estado válido; nunca cai para um modo menos seguro | OP |
+
+### 13.5 Revisão proporcional ao risco (redundante só onde o risco pede)
+
+| Nível | Quando (pelo caminho e pelo efeito do diff) | Revisão exigida |
+|---|---|---|
+| **R0** baixo | Documentação sem SEC/PRIV, texto de handoff, teste novo que só acrescenta casos | CI verde. Revisão de qualquer agente ou do mantenedor. Nenhum rito extra |
+| **R1** médio | Código de produto fora das fronteiras F-01–F-13; texto de interface (pelo fluxo do Dossiê) | CI verde + revisão por um agente **diferente do autor** |
+| **R2** alto | Toca uma fronteira (entrada, IPC, Worker, filesystem, armazenamento, atualização, log, pacotes), dependência nova ou atualizada, workflow do CI, instalador | CI verde + revisão independente com checklist SEC/PRIV + **aprovação humana** antes do merge |
+| **R3** crítico | Altera ou enfraquece invariante, chave, assinatura, canal de atualização, sandbox, ADR de segurança | **ADR aprovado antes do código** + duas revisões independentes (uma é do mantenedor) + `security-audit` focada no diff. Nenhum agente aprova sozinho |
+
+Regras do mecanismo:
+- O nível sai de uma lista de caminhos versionada (proposta: CODEOWNERS ou lista equivalente; hoje o repositório **não tem** CODEOWNERS). O autor não rebaixa o nível; na dúvida, sobe.
+- **Independência:** em R2 e R3, o revisor recebe o diff, os requisitos tocados e a evidência, não o raciocínio do autor; e não é a mesma sessão que escreveu.
+- R0 e R1 não ganham checklist, ADR nem segunda revisão. A redundância fica onde o dano possível é alto.
+
+### 13.6 Agentes de IA e MCP
+
+- Todo agente é tratado como contribuidor externo não confiável, independentemente da marca ou do papel.
+- Escrita só no próprio worktree e no próprio ramo; merge e publicação passam pelos níveis da 13.5.
+- MCP: lista permitida por worktree, leitura por padrão; conector com credencial fica fora dos worktrees de implementação.
+- Nenhum dado real de usuário em `tests/samples`, prompts ou memória de agente.
+- **Conflito a decidir (A-21):** o `AGENTS.md` diz que o Claude Code principal "faz merge na `main`". Pelo Shield, R2 e R3 exigem aprovação humana antes do merge. Proposta: o Claude continua executando o merge, mas só depois da aprovação humana registrada no PR.
+
+### 13.7 Hermes Agent · só como operador isolado
+
+O texto da proposta do Hermes Agent não veio com o pedido; a avaliação é do **papel**, não da ferramenta.
+
+| Papel | Classificação | Condições |
+|---|---|---|
+| Operador isolado (executa tarefa delimitada e entrega commit num ramo próprio, com `RESULTADO.md`) | **REVISE** (aceitável com condições) | Worktree ou máquina própria; sem credencial de push na `main`, de release ou de assinatura; MCP e rede por lista permitida; memória e skills persistentes do agente nunca valem como fonte de verdade (SPECS, Dossiê e registro valem); sem gateway de mensagens ligado aos canais do projeto sem aprovação; entregas revisadas pelo nível R0–R3 do diff |
+| Revisor de segurança, aprovador, integrador, mantenedor de chaves ou de CI | **REJECT** | Viola I-11 e a independência da 13.5 |
+| Capacidades específicas (sandbox, rede, persistência, telemetria do próprio agente) | **REQUIRES_EVIDENCE** | Conferir na documentação oficial antes de qualquer uso; nenhuma dependência do produto pode surgir daí |
+
+### 13.8 Continuidade e desempenho
+
+- Regra única (I-12): verificação de atualização falhou → mantém a versão instalada; pacote de idioma inválido → catálogo pt-BR embutido; sandbox indisponível → recusa a conversão com mensagem clara; loja local corrompida → recria vazia e registra só o código.
+- Todo controle OP de execução (F-03, F-05, F-09) entra com custo medido no artefato AOT contra o NFR antes de virar requisito. Sem medida, fica DV.
+- Nenhum controle muda gesto, menu, disco radial, ícones ou textos fora do fluxo do Dossiê.
+
+### 13.9 Resultado
+
+- 13 fronteiras revistas; 12 ameaças novas (T-49–T-60); 4 invariantes propostos (I-9–I-12); níveis de revisão R0–R3.
+- Classes: OB = controles que já valem e só foram mapeados; OP, RC e DV aguardam A-17 a A-22.
+- Nada foi implementado. Nenhuma decisão foi aprovada. Nenhuma onda avançou.

@@ -104,11 +104,17 @@ D-14 **não muda a fila do produto atual**. Antes de qualquer item acima vêm: i
 | A-14 | Versão do CLDR fixada no contrato de plural | Proposta: fixar a versão e só trocá-la por ADR | Mantenedor, por ADR-046 |
 | A-15 | Quais vetores do DeepSeek viram gate de release | Proposta: só os das funcionalidades presentes na release (D-14.11, A-08) | Mantenedor |
 | A-16 | Verificação jurídica das citações legais do Gemini V3 | Cada citação com fonte oficial e data de acesso antes de uso público | Jurídico designado (J-09, J-11) |
+| A-17 | Adotar o Pizza Security Shield (revisão §13) | Proposta: só como emendas aos lugares existentes (SPECS §4.3 e §12, `AGENTS.md`, `CONTRIBUTING.md`), sem documento novo | Mantenedor |
+| A-18 | Invariantes I-9 a I-12 (dado não é instrução; pacote só declarativo; agente sem segredo; falha fecha o componente) | Proposta: entrar no `CLAUDE.md` §5 como itens 9–12, sem mudar os 8 atuais | Mantenedor |
+| A-19 | Níveis de revisão R0–R3 e a lista de caminhos que define cada nível | Proposta: CODEOWNERS ou lista equivalente; o autor não rebaixa o nível | Mantenedor |
+| A-20 | Papel do Hermes Agent | Proposta: só operador isolado (revisão §13.7); nunca revisor, aprovador, integrador ou dono de chave | Mantenedor |
+| A-21 | Merge na `main` pelo Claude em mudanças R2 e R3 | Proposta: o Claude executa o merge só depois da aprovação humana registrada no PR (ajuste do `AGENTS.md`) | Mantenedor |
+| A-22 | Itens que dependem de medida (job object e handles herdáveis no Jumbo, TST-05 e TST-06 no artefato AOT, custo de cada controle) | Proposta: medir no candidato do P0 antes de virar requisito | Mantenedor, com medida do Codex |
 
 ### Insumos e correções da coordenação
 
-- **Gemini Pro Desktop:** revisado o texto **V2.0** (seções A–L), na §10 da revisão. O **V3** citado em D-14 não está no repositório (G-19). Itens rejeitados na revisão continuam rejeitados até nova decisão: categoria `crash_reports`, pisos automáticos por perfil de país, padrões com histórico ou auditoria ligados, Rota A em Rust e isenção do fabricante.
-- **DeepSeek:** o texto não está no repositório (G-19). Requisitos de i18n considerados: os do ADR-046 proposto.
+- **Gemini Pro Desktop:** revisado o texto **V2.0** (seções A–L), na §10 da revisão. O **V3** foi revisado só nas diferenças, na §12 da revisão (G-19 fechada em 01/12/2026). Itens rejeitados na revisão continuam rejeitados até nova decisão: categoria `crash_reports`, pisos automáticos por perfil de país, padrões com histórico ou auditoria ligados, Rota A em Rust e isenção do fabricante.
+- **DeepSeek:** vetores e códigos de erro revisados na §12.1 da revisão (G-19 fechada em 01/12/2026). Requisitos de i18n considerados: os do ADR-046 proposto, com A-11 a A-15.
 - **CANAL.md, Antigravity, 30/11:** a mensagem diz "Onda 00 consolidada" e "Ondas 01+ em andamento". **Incorreto:** a Onda 00 depende de aceite humano registrado, e D-01 autoriza a Onda 01 só como estudo, cujo início ainda depende de autorização própria.
 
 Nenhum item autoriza implementação, migração, escolha definitiva de biblioteca ou algoritmo, merge, mudança de onda ou declaração de conformidade jurídica.
