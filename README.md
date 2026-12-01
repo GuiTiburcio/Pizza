@@ -4,9 +4,12 @@
 
 [![CI](https://github.com/GuiTiburcio/Pizza/actions/workflows/ci.yml/badge.svg)](https://github.com/GuiTiburcio/Pizza/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/GuiTiburcio/Pizza/actions/workflows/codeql.yml/badge.svg)](https://github.com/GuiTiburcio/Pizza/actions/workflows/codeql.yml)
-![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
-![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
-[![GPL-3.0](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue)](LICENSE)
+![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20%7C%2011-1A2140?style=flat-square&logo=windows&logoColor=white)
+![.NET 10 NativeAOT](https://img.shields.io/badge/.NET_10-NativeAOT-2F6BFF?style=flat-square&logo=dotnet&logoColor=white)
+![Status: prévia de desenvolvimento](https://img.shields.io/badge/status-pr%C3%A9via_de_desenvolvimento-1A2140?style=flat-square)
+[![GPL-3.0](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-2F6BFF?style=flat-square)](LICENSE)
+
+<samp>CONVERSOR DE ARQUIVOS &nbsp; / &nbsp; WINDOWS 10 E 11 &nbsp; / &nbsp; PROCESSAMENTO LOCAL</samp>
 
 **Ctrl + arrastar. Solte onde estiver. Clique no formato.**
 
@@ -52,7 +55,25 @@ O cartão de resultado permite abrir a saída ou mostrá-la na pasta. O menu do 
 
 O catálogo omite conversões para o mesmo formato quando não há operação correspondente. GIFs são tratados como imagem estática nesta etapa. HEIC, BMP e vídeo ficam fora desta prévia. Juntar PDFs aceita várias entradas; isso não representa conversão genérica em lote. DOCX → Markdown continua planejado. DOCX/XLSX/PPTX → PDF depende do motor opcional do Pizza Jumbo, separado do Brotinho.
 
-**Validação de Áudio:** os [testes do PR #84](https://github.com/GuiTiburcio/Pizza/pull/84) preservam integralmente o PCM ALAC nos casos de pacote completo/parcial, silêncio final, 16/24 bits e mono/estéreo/seis canais. Uma hora de áudio converteu em 94,77 s na CI, com hash do PCM preservado na releitura. O [PR #95](https://github.com/GuiTiburcio/Pizza/pull/95) exige confirmação antes de usar bitrate menor. Isso não substitui a matriz manual do candidato de lançamento nem valida todas as combinações de efeitos e conversões com perda; ver [critérios do Brotinho](docs/4-entrega/BROTINHO-LANCAMENTO.md).
+<details>
+<summary><b>Validação de Áudio</b></summary>
+
+<br>
+
+Os [testes do PR #84](https://github.com/GuiTiburcio/Pizza/pull/84) preservam integralmente o PCM ALAC nos casos de pacote completo/parcial, silêncio final, 16/24 bits e mono/estéreo/seis canais. Uma hora de áudio converteu em 94,77 s na CI, com hash do PCM preservado na releitura. O [PR #95](https://github.com/GuiTiburcio/Pizza/pull/95) exige confirmação antes de usar bitrate menor. Isso não substitui a matriz manual do candidato de lançamento nem valida todas as combinações de efeitos e conversões com perda; ver [critérios do Brotinho](docs/4-entrega/BROTINHO-LANCAMENTO.md).
+
+</details>
+
+## Duas edições: Brotinho e Jumbo
+
+O Pizza é pensado em duas edições, que compartilham o mesmo código. Por enquanto só existem [prévias de desenvolvimento](https://github.com/GuiTiburcio/Pizza/releases); nenhuma edição tem versão de lançamento.
+
+| Edição | O que reúne | Situação |
+| --- | --- | --- |
+| **Pizza Brotinho** | Imagem, PDF, documentos simples (DOCX → TXT/HTML, XLSX → CSV) e Áudio, tudo com o próprio código e bibliotecas embutidas | Prévia de desenvolvimento; [critérios de lançamento](docs/4-entrega/BROTINHO-LANCAMENTO.md) em aberto |
+| **Pizza Jumbo** | Tudo do Brotinho, mais o motor de documentos embutido, isolado e sem rede, para conversões como DOCX/XLSX/PPTX → PDF | Em validação; vídeo apenas planejado para a v1.x |
+
+A divisão está no [ADR-039](docs/2-decisoes/039-formatos-por-pacote-e-fatias-incompativeis.md) e nas [SPECS](docs/1-produto/SPECS.md).
 
 **Portfólio:** o código, os testes, o [dossiê](docs/3-design/dossie/README.md) e os PRs mostram a evolução do projeto. Recursos planejados não são apresentados como entregues. As versões para [macOS e Linux](docs/1-produto/PORTABILIDADE.md) ainda estão no roteiro, sem data prometida.
 
