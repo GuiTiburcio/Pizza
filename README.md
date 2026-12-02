@@ -1,6 +1,6 @@
 <div align="center">
 
-![Pizza: o menu circular, desenhado pelo próprio app, abre sobre fachada.jpg; a fatia WEBP mostra a faixa de qualidade e a conversão termina com o aviso de fachada.webp](docs/3-design/imagens/pizza-capa.svg)
+![Pizza: ilustração vetorial animada do menu circular sobre fachada.jpg, com ícones das abas e conversão para WEBP](docs/3-design/imagens/pizza-capa.svg)
 
 [![CI](https://github.com/GuiTiburcio/Pizza/actions/workflows/ci.yml/badge.svg)](https://github.com/GuiTiburcio/Pizza/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/GuiTiburcio/Pizza/actions/workflows/codeql.yml/badge.svg)](https://github.com/GuiTiburcio/Pizza/actions/workflows/codeql.yml)
@@ -33,12 +33,25 @@ O projeto está em **prévia de desenvolvimento**. Há conversores de Imagem, op
 
 ## Como funciona
 
-O fluxo completo, do gesto ao resultado, com fachada.jpg virando WEBP:
+<p align="center">
+  <img src="docs/3-design/imagens/fluxo.svg" width="100%" alt="Referência animada do Dossiê: seleção do arquivo, Ctrl e arrastar, menu circular, escolha de PNG, opções, conversão e arquivo novo. Alterna os temas claro e escuro." />
+</p>
+
+**Referência de design:** fluxo completo do arquivo ao arquivo novo, em 14 segundos por tema (28 segundos para os dois). A animação reproduz o Dossiê; não é uma gravação do aplicativo nem uma demonstração interativa. As abas Vídeo e Web apagadas e a disposição das fatias pertencem à referência visual, não ao catálogo desta prévia.
+
+[Ver animação em tamanho original](docs/3-design/imagens/fluxo.svg) · [Consultar o Dossiê](docs/3-design/dossie/README.md)
+
+<details>
+<summary><b>Ver fluxo estático gerado pelo aplicativo — claro e escuro</b></summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/3-design/imagens/fluxo/fluxo-escuro.png">
   <img src="docs/3-design/imagens/fluxo/fluxo-claro.png" alt="Fluxo do Pizza em seis passos. 1: com Ctrl segurado, o menu abre na aba Imagem sobre fachada.jpg, com as fatias PNG, WEBP, AVIF, PDF, TIFF e ICO. 2: com o cursor no WEBP, a fatia cresce e a faixa Qualidade do WEBP mostra Máxima, Alta, Equilibrada (padrão) e Compacta. 3: depois de soltar fora das fatias, o menu continua aberto e pede um clique. 4: o botão direito abre o painel com a qualidade, Manter metadados e os botões Cancelar e Converter. 5: o aviso de progresso mostra 62%, o tempo e os botões de pausa e parar. 6: o aviso de conclusão mostra fachada.webp, com Abrir, Mostrar na pasta e Desfazer.">
 </picture>
+
+Estas imagens são geradas pelo código de desenho do app (`dotnet run --project tools/Pizza.UiPreview -- --readme docs/3-design/imagens`).
+
+</details>
 
 1. Abra o Pizza; ele fica na bandeja do Windows.
 2. Segure **Ctrl** e comece a arrastar um arquivo no Explorer ou na área de trabalho. O menu abre na aba do tipo do arquivo.
@@ -46,7 +59,7 @@ O fluxo completo, do gesto ao resultado, com fachada.jpg virando WEBP:
 4. Solte numa fatia ou num nível para converter, ou solte **onde estiver**: o menu fica aberto para você escolher com um clique. O botão direito na fatia abre todas as opções.
 5. Acompanhe o progresso no aviso, com tempo e pausa. No fim, abra a saída, mostre-a na pasta ou desfaça. **Esc** fecha o menu sem converter.
 
-O menu do ícone da bandeja dá acesso a **Arquivos...**, com o histórico da sessão, e **Sair**. As imagens acima são geradas pelo próprio código de desenho do app (`dotnet run --project tools/Pizza.UiPreview -- --readme docs/3-design/imagens`), por isso acompanham as telas reais.
+O menu do ícone da bandeja dá acesso a **Arquivos...**, com o histórico da sessão, e **Sair**.
 
 ## Visual
 
@@ -163,7 +176,7 @@ Claude e Codex são as ferramentas de IA utilizadas na construção do projeto. 
 
 O [**Pizza — Dossiê do Projeto**, criado no Claude Design](https://claude.ai/artifact/LMrbTPnaY6EbVK1UPjcVDs#page-dcb81aee8d83), reúne a referência visual do projeto. As [pranchas do dossiê](docs/3-design/dossie/README.md) também estão neste repositório, sem precisar de login no Claude. O que foi descartado no caminho, e por quê, está em [ideias descartadas](docs/7-melhoria/ideias-descartadas/README.md).
 
-Uma demonstração prática em vídeo está planejada e será adicionada quando estiver pronta.
+Uma demonstração prática em vídeo está planejada. Uma experiência interativa no navegador também está em planejamento, sem publicação ou data prometida. Consulte o [plano da demonstração](docs/3-design/DEMO-GITHUB-PAGES.md).
 
 ## Contribuição e licença
 
