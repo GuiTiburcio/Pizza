@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="156" viewBox="0 0 1000 156" role="img" aria-label="Paleta Liquid Glass do Dossiê: destaque 2F6BFF, texto 0F1320, texto secundário 1F2638, fatia 1A2140 e miolo FFFFFF.">
-<rect width="1000" height="156" rx="14" fill="#E9EDF5"/>
-<g font-family="Segoe UI,system-ui,sans-serif" font-size="17" font-weight="600">
-<rect x="12" y="12" width="185" height="88" rx="10" fill="#2F6BFF"/><text x="24" y="65" fill="#FFFFFF">#2F6BFF</text><text x="24" y="130" fill="#0F1320">Destaque</text>
-<rect x="209" y="12" width="185" height="88" rx="10" fill="#0F1320"/><text x="221" y="65" fill="#FFFFFF">#0F1320</text><text x="221" y="130" fill="#0F1320">Texto</text>
-<rect x="406" y="12" width="185" height="88" rx="10" fill="#1F2638"/><text x="418" y="65" fill="#FFFFFF">#1F2638</text><text x="418" y="130" fill="#0F1320">Secundário</text>
-<rect x="603" y="12" width="185" height="88" rx="10" fill="#1A2140"/><text x="615" y="65" fill="#FFFFFF">#1A2140</text><text x="615" y="130" fill="#0F1320">Fatia</text>
-<rect x="800" y="12" width="188" height="88" rx="10" fill="#FFFFFF" stroke="#C3CAD9"/><text x="812" y="65" fill="#0F1320">#FFFFFF</text><text x="812" y="130" fill="#0F1320">Miolo</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="168" viewBox="0 0 1000 168" role="img" aria-label="Paleta Liquid Glass do Dossiê: destaque 2F6BFF, texto 0F1320, texto secundário 1F2638, fatia 1A2140 e miolo FFFFFF.">
+<rect width="1000" height="168" rx="14" fill="#E9EDF5"/>
+<g font-family="Segoe UI,system-ui,sans-serif" font-size="17" fill="#0F1320">
+<rect x="12" y="12" width="185" height="84" rx="10" fill="#2F6BFF"/><text x="24" y="121" font-weight="600">#2F6BFF</text><text x="24" y="146">Destaque</text>
+<rect x="209" y="12" width="185" height="84" rx="10" fill="#0F1320"/><text x="221" y="121" font-weight="600">#0F1320</text><text x="221" y="146">Texto</text>
+<rect x="406" y="12" width="185" height="84" rx="10" fill="#1F2638"/><text x="418" y="121" font-weight="600">#1F2638</text><text x="418" y="146">Secundário</text>
+<rect x="603" y="12" width="185" height="84" rx="10" fill="#1A2140"/><text x="615" y="121" font-weight="600">#1A2140</text><text x="615" y="146">Fatia</text>
+<rect x="800" y="12" width="185" height="84" rx="10" fill="#FFFFFF" stroke="#C3CAD9"/><text x="812" y="121" font-weight="600">#FFFFFF</text><text x="812" y="146">Miolo</text>
 </g></svg>
