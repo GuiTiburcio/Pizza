@@ -1,6 +1,6 @@
 <div align="center">
 
-![Pizza: menu de vidro aberto sobre fachada.jpg, com as abas Imagem, PDF, Docs e Áudio, a faixa de qualidade do WEBP e a fatia WEBP em destaque; o arquivo vira fachada.webp](docs/3-design/imagens/pizza-capa.svg)
+![Pizza: o menu circular, desenhado pelo próprio app, abre sobre fachada.jpg; a fatia WEBP mostra a faixa de qualidade e a conversão termina com o aviso de fachada.webp](docs/3-design/imagens/pizza-capa.svg)
 
 [![CI](https://github.com/GuiTiburcio/Pizza/actions/workflows/ci.yml/badge.svg)](https://github.com/GuiTiburcio/Pizza/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/GuiTiburcio/Pizza/actions/workflows/codeql.yml/badge.svg)](https://github.com/GuiTiburcio/Pizza/actions/workflows/codeql.yml)
@@ -33,15 +33,31 @@ O projeto está em **prévia de desenvolvimento**. Há conversores de Imagem, op
 
 ## Como funciona
 
-<p align="center"><img src="docs/3-design/imagens/menu.png" alt="Menu do Pizza aberto sobre um arquivo JPG: abas Imagem, PDF, Documento e Áudio, e seis fatias de formato com o nome e a descrição acompanhando a curva; a fatia AVIF está em destaque" width="440"></p>
+O fluxo completo, do gesto ao resultado, com fachada.jpg virando WEBP:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/3-design/imagens/fluxo/fluxo-escuro.png">
+  <img src="docs/3-design/imagens/fluxo/fluxo-claro.png" alt="Fluxo do Pizza em seis passos. 1: com Ctrl segurado, o menu abre na aba Imagem sobre fachada.jpg, com as fatias PNG, WEBP, AVIF, PDF, TIFF e ICO. 2: com o cursor no WEBP, a fatia cresce e a faixa Qualidade do WEBP mostra Máxima, Alta, Equilibrada (padrão) e Compacta. 3: depois de soltar fora das fatias, o menu continua aberto e pede um clique. 4: o botão direito abre o painel com a qualidade, Manter metadados e os botões Cancelar e Converter. 5: o aviso de progresso mostra 62%, o tempo e os botões de pausa e parar. 6: o aviso de conclusão mostra fachada.webp, com Abrir, Mostrar na pasta e Desfazer.">
+</picture>
 
 1. Abra o Pizza; ele fica na bandeja do Windows.
-2. Segure **Ctrl** e comece a arrastar uma imagem no Explorer ou na área de trabalho.
-3. Solte o mouse **onde estiver**. A Pizza continua aberta para você clicar no formato. Soltar diretamente numa fatia também funciona.
-4. Use a roda para ver mais opções. Os pontos do miolo indicam as voltas quando a aba tem mais de seis formatos.
-5. Escolha as opções, quando houver, e confirme. **Esc** cancela; depois da soltura, clicar em outro aplicativo também fecha o menu.
+2. Segure **Ctrl** e comece a arrastar um arquivo no Explorer ou na área de trabalho. O menu abre na aba do tipo do arquivo.
+3. Passe sobre um formato: a fatia cresce e a faixa acima do disco mostra os níveis, como a qualidade. A roda troca o nível sobre a faixa e troca a aba sobre o disco.
+4. Solte numa fatia ou num nível para converter, ou solte **onde estiver**: o menu fica aberto para você escolher com um clique. O botão direito na fatia abre todas as opções.
+5. Acompanhe o progresso no aviso, com tempo e pausa. No fim, abra a saída, mostre-a na pasta ou desfaça. **Esc** fecha o menu sem converter.
 
-O cartão de resultado permite abrir a saída ou mostrá-la na pasta. O menu do ícone dá acesso a **Arquivos...**, com o histórico da sessão, e **Sair**.
+O menu do ícone da bandeja dá acesso a **Arquivos...**, com o histórico da sessão, e **Sair**. As imagens acima são geradas pelo próprio código de desenho do app (`dotnet run --project tools/Pizza.UiPreview -- --readme docs/3-design/imagens`), por isso acompanham as telas reais.
+
+## Visual
+
+O Pizza segue o [Dossiê do projeto](docs/3-design/dossie/README.md): vidro translúcido ("Liquid Glass" adaptado ao Windows), temas claro e escuro que seguem o sistema, fonte Segoe UI Variable e movimentos curtos (hover em 180 ms, giro de aba e bolha de vidro em mola de 240 ms, sem quique), com a opção de reduzir as animações.
+
+| Token | Cor | Uso |
+| --- | --- | --- |
+| Destaque | ![#2F6BFF](https://img.shields.io/badge/%20-2F6BFF?style=flat-square) `#2F6BFF` | Fatia em hover, botão principal, progresso |
+| Texto | ![#0F1320](https://img.shields.io/badge/%20-0F1320?style=flat-square) `#0F1320` · ![#1F2638](https://img.shields.io/badge/%20-1F2638?style=flat-square) `#1F2638` | Títulos e rótulos das fatias no tema claro |
+| Fatia | ![#1A2140](https://img.shields.io/badge/%20-1A2140?style=flat-square) `#1A2140` | Preenchimento das fatias, de 20% a 8% de opacidade |
+| Miolo | ![#FFFFFF](https://img.shields.io/badge/%20-FFFFFF?style=flat-square) branco a 55% | Centro do disco, com o arquivo |
 
 ## Formatos desta prévia
 
