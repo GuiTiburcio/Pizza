@@ -1,0 +1,13 @@
+# conferir-seguranca.ps1 contra spike/w01-tauri-shell em 95784dd (src-tauri/tauri.conf.json; sem capabilities/ e sem build.rs no ramo)
+R02 csp sem script-src
+R02 csp sem connect-src
+R02 csp sem object-src
+R02 csp sem base-uri
+R02 csp sem frame-ancestors
+R03 csp default-src deve ser 'none' ou 'self'
+R05 csp scripts efetivos permitem 'unsafe-inline'
+R05 csp estilos efetivos permitem 'unsafe-inline'
+R09 freezePrototype precisa ser true (o padrão do Tauri é false)
+R12 janela : dragDropEnabled entrega caminhos ao JavaScript (SEC-15); o drop é do núcleo Rust
+R14 app.security.capabilities vazio: o Tauri liga todos os arquivos de capabilities/
+R19 build.rs sem AppManifest::commands: todo comando registrado fica liberado a todas as janelas
