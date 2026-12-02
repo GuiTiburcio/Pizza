@@ -703,3 +703,43 @@ M-10 e M-11 só bloqueiam a release que trouxer pacotes assinados ou a auditoria
 - registra o parecer no CANAL.
 
 Nada foi implementado. Nenhuma configuração foi alterada. Sem push, sem merge e sem avanço de onda.
+
+### 14.13 Correspondência com a matriz de aceitação SC-01 a SC-10 (01/12/2026)
+
+O proprietário enviou uma matriz de aceitação com os critérios SC-01 a SC-10 e decidiu que ela **não cria uma segunda lista de controles**. Cada SC é um critério de aceitação que aponta para os controles desta seção; os IDs vigentes continuam sendo M-01 a M-20 e A5C-01 a A5C-10. O texto integral da matriz fica em `.coordenacao/PROPOSTA-MATRIZ-SHIELD-V2-SC.md`, fora do Git.
+
+Nenhum controle foi auditado para este mapa. A coluna de situação repete só o que a 14.8 já registra.
+#### 14.13.1 Correspondência
+
+| SC | Tema | Controles da §14 (gate mínimo) | Auditoria 5c | Situação registrada na §14 | O que o SC acrescenta | Lacuna (sem ID na §14) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **SC-01** | Segredos e variáveis de ambiente | M-17 (segredo publicado), M-02 (segredo de assinatura e release), M-08 (dado pessoal no log) | A5C-01 | M-17 comprovada em parte; M-02 não conferida; M-08 não conferida nesta revisão | Teste negativo com `secret_canary` no ambiente e falha forçada; scanner de segredos no histórico | Herança do bloco de ambiente pelos subprocessos (Worker, Docs, LibreOffice). Sugestão: teste extra em M-13 |
+| **SC-02** | `.gitignore` e histórico | M-17, M-16 (perda de trabalho ou chave) | A5C-01 | M-17 comprovada em parte; M-16 ausente (comprovado) | Varredura de `git log --all`, tentativa de `git add` de `.pfx` e `.env.local` | `.claudeignore` e `.gemini/settings.json` não existem no repositório; decidir se entram em M-01 ou M-20 |
+| **SC-03** | NuGet Audit e transitivas | M-18 (vulnerabilidade conhecida), M-09 (dependência adulterada) | A5C-07 (cadeia de suprimentos) | M-18 provável, não comprovada; M-09 comprovada em parte (TST-24) | `NuGetAuditMode=all`, `NuGetAuditLevel=moderate`, `packageSourceMapping`, limiar CRITICAL/HIGH no pré-publicação | Inventário de versão e hash das bibliotecas nativas fora do NuGet: já está no escopo de M-09 e A5C-07; só falta o teste |
+| **SC-04** | GitHub Actions e permissões | M-09 (Actions), M-02 (permissões e release) | A5C-07 (proveniência) | M-09 comprovada em parte; M-02 não conferida | `permissions: contents: read`, `persist-credentials: false`, SHA de 40 caracteres, `actionlint`/`zizmor`, proibição de `pull_request_target` | Nenhuma |
+| **SC-05** | Banco e configuração locais | M-12 (hash como anonimização), M-11 (checkpoint de auditoria forjado), M-08 | A5C-04 | M-12 não conferida; M-11 ausente (Ed25519 não existe no código) | ACL em `%LocalAppData%\Pizza`, desserialização sem polimorfismo inseguro, padrão sem histórico e sem telemetria | ACL e desserialização da configuração não têm controle na §14. SQLite, `conversion_history`, telemetria e `min_days/max_days` **não existem no código atual**: `NOT_APPLICABLE_YET` |
+| **SC-06** | Isolamento de parsers | M-05 (parser fora do isolamento), M-06 (sem sandbox por falha do AppContainer) | A5C-02 (memória em parser), A5C-03 (fuga do sandbox) | M-05 requisito existente, não conferida no AOT; M-06 não conferida | Corpus hostil (XXE, bombas de zip e de imagem, *zip slip*) com aborto em < 2 s | Teto de megapixels e razão de descompressão: conferir contra os SEC- citados em M-05 antes de criar algo novo. A parte Wasm é `NOT_APPLICABLE_YET` |
+| **SC-07** | Subprocessos e IPC | M-13 (injeção de argumento), M-06 | A5C-03 (filhos órfãos e Job Object), A5C-10 (sessões múltiplas no pipe) | M-13 e M-06 não conferidas | Arquivo `-i_teste.png`, `TEMP` exclusivo por tarefa, hash do executável externo, ACL do pipe ao SID do usuário | Nenhuma. A parte Tauri (capabilities, CSP) é `NOT_APPLICABLE_YET` |
+| **SC-08** | Backups e restauração | M-07 (original alterado), M-14 (TOCTOU), M-16 (perda de trabalho) | A5C-04 (reparse em escala), A5C-05 (pacotes) | M-07 não conferida nesta revisão; M-14 não conferida (sem harness de corrida); M-16 ausente | Escrita atômica com `Flush(true)`, restauração imune a `..\` e junction, SHA-256 do original | Exportar e restaurar configuração não existe no app; `policy_epoch` cai em M-10 (proposta, ADR-048) |
+| **SC-09** | Segurança dos agentes | M-01 (prompt injection), M-04 (código não confiável com o token do desenvolvedor), M-20 (agente com o poder do mantenedor) | A5C-08 (prompt injection no processo) | M-01 parcial; M-04 e M-20 ausentes (comprovado) | MCP sem `@latest`, separação entre quem implementa e quem revisa, fixture com injeção indireta | Trilha `docs/reviews/` não existe; decidir o lugar do ledger |
+| **SC-10** | Aprovação humana e branches | M-03 (merge de alto risco sem revisão), M-19 (exceção vira regra), M-20 | A5C-07 | M-03 ausente (comprovado); M-19 ausente | Ruleset sem bypass do administrador, `CODEOWNERS`, checks obrigatórios | `.github/CODEOWNERS` não existe; release local já é proibido pelo invariante 8 do CLAUDE.md (SPECS §11) |
+
+#### 14.13.2 Controles da §14 sem SC correspondente
+
+Continuam valendo e não perdem nada com o mapa:
+
+- **M-10** (chave por finalidade): só aparece de forma indireta em SC-08.
+- **M-15** (igualdade errada em testes de conversão).
+- **A5C-01** (revisão do repositório inteiro), **A5C-06** (tráfego inesperado em 24 h) e **A5C-09** (revisão externa).
+
+#### 14.13.3 Decisões pendentes do Gui
+
+1. Push deste commit e do `aff541e` no #126.
+2. Dar ID às lacunas (ACL e desserialização da configuração; herança de ambiente) ou anexá-las como testes em M-13 e M-08.
+3. Lugar do ledger da auditoria (`docs/reviews/` não existe; a cascata sugere `docs/6-seguranca/`).
+
+#### 14.13.4 Para quem executar (Antigravity, Gemini CLI, Codex)
+
+- Use os IDs da §14 no ledger e cite o SC só como critério, por exemplo: `M-17 (SC-01, SC-02)`.
+- Item marcado `NOT_APPLICABLE_YET` acima não vira `PASS`.
+- Lote 1 (SC-01, SC-02, SC-09 → M-17, M-16, M-02, M-08, M-01, M-04, M-20): apenas leitura, num worktree de revisão próprio, sem push nem merge sem o OK do Gui.
