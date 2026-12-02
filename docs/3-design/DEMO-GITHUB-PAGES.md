@@ -30,13 +30,13 @@ Descrição: Conversor de arquivos para Windows com menu circular, processamento
 
 Topics: file-converter, windows, csharp, dotnet, nativeaot, offline, local-first, privacy-first, radial-menu, desktop-app, image-converter, pdf-tools, audio-converter, open-source, liquid-glass.
 
-Apresentação: fixar Pizza no perfil; usar imagem social estática revisada; manter Website vazio até existir uma URL pública validada. Não publicar dados pessoais ou imagens de arquivos reais.
+Apresentação: fixar Pizza no perfil; usar imagem social estática revisada; manter Website vazio até existir uma URL pública validada. Aplicar manualmente as configurações About, Topics e Social preview após revisão, pois não fazem parte de um PR de arquivos. Não publicar dados pessoais ou imagens de arquivos reais.
 
 ## Checklist da apresentação consolidada
 
 - Conferir README em GitHub desktop/mobile e temas claro/escuro.
 - Conferir ícones vetoriais, ciclo de 28 s, fallback e redução de movimento.
-- Conferir os PNGs gerados pelo aplicativo, links internos e textos alternativos.
+- Conferir a captura estática disponível na main, links internos e textos alternativos. As capturas adicionais geradas pelo aplicativo permanecem nos PRs #135/#137, fora deste polimento.
 - PR #135/#137: capturas geradas e alterações do Pizza.UiPreview continuam propostas separadas. Não importar ou regenerar a capa sem revisão da divergência entre o gerador raster e a capa vetorial publicada.
 - Conferir CI e CodeQL no SHA final; revisão independente e aprovação humana antes de merge.
 - Após merge aprovado, verificar perfil e README principal; #136 já foi integrado. Decidir destino dos PRs #135 e #137 sem fechá-los automaticamente.
