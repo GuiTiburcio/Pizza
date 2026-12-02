@@ -3,6 +3,8 @@
   <!-- IConverter e as implementações por família (Imagem, PDF, Office, Mídia). Não fala com a UI. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <!-- ADR-043: o Worker publica em NativeAOT; os analisadores pegam reflexão incompatível já no build. -->
+    <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
 
   <ItemGroup>
