@@ -10,6 +10,12 @@ internal static partial class DiscRenderer
 {
     public static void Main(string[] args)
     {
+        if (args is ["--readme", var readme])
+        {
+            Readme(readme);
+            return;
+        }
+
         var folder = args.Length == 1 ? args[0] : "artifacts/ui";
         Directory.CreateDirectory(folder);
         Start();
