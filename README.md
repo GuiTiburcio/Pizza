@@ -30,7 +30,7 @@ O projeto está em **prévia de desenvolvimento**. Há conversores de Imagem, op
 
 ## Como funciona
 
-<p align="center"><img src="docs/3-design/imagens/menu.png" alt="Menu do Pizza aberto sobre um arquivo JPG: abas Imagem, PDF, Documento e Áudio, e seis fatias de formato com o nome e a descrição acompanhando a curva; a fatia AVIF está em destaque" width="440"></p>
+<p align="center"><img src="docs/3-design/imagens/fluxo.svg" alt="Fluxo do Pizza em seis passos, alternando tema claro e escuro: seleciona fachada.jpg, segura Ctrl e arrasta, o disco abre na aba Imagem, passa o mouse na fatia PNG, solta e abrem as opções, escolhe e converte, e fachada.png aparece ao lado do original" width="100%"></p>
 
 1. Abra o Pizza; ele fica na bandeja do Windows.
 2. Segure **Ctrl** e comece a arrastar uma imagem no Explorer ou na área de trabalho.
