@@ -15,9 +15,9 @@ Cada aprovação registra SHA, execução de CI, versão do Windows, data e resu
 
 | Aba | Escopo implementado a validar no Brotinho | Evidência e pendências |
 | --- | --- | --- |
-| Imagem | JPG, PNG, WEBP, AVIF, TIFF, ICO, GIF e Imagem → PDF, conforme catálogo | O mantenedor já confirmou uso funcional. Repetir matriz no candidato final, incluindo qualidade, dimensões, orientação, metadados e transparência quando suportados. GIF é estático nesta etapa. |
-| PDF | Juntar, dividir e girar | Conferir ordem, número de páginas, rotações, texto/imagens e remoção de conteúdo ativo. Senhas e demais conversões não são prometidas por esta matriz. |
-| Documento | DOCX → TXT/HTML e XLSX → CSV | Conferir texto, acentos, listas, tabelas, links e imagens conforme cada destino. HTML teve correções de listas e quebras de código no PR #88, aprovado no CI e integrado. Neutralização de fórmulas CSV integrada no PR #90, com regressões aprovadas. Markdown é futuro; renderização Office → PDF pertence ao Jumbo. |
+| Imagem | JPG, PNG, WEBP, AVIF, TIFF, ICO, GIF, JXL e Imagem → PDF, conforme catálogo | O mantenedor já confirmou uso funcional. Repetir matriz no candidato final, incluindo qualidade, dimensões, orientação, metadados e transparência quando suportados. GIF é estático nesta etapa. |
+| PDF | Juntar, dividir, girar, Imagens (JPG ou PNG) e Texto | Conferir ordem, número de páginas, rotações, texto/imagens e remoção de conteúdo ativo. Senhas e demais conversões não são prometidas por esta matriz. |
+| Documento | DOCX → TXT/HTML/Markdown e XLSX → CSV | Conferir texto, acentos, listas, tabelas, links e imagens conforme cada destino. HTML teve correções de listas e quebras de código no PR #88, aprovado no CI e integrado. Neutralização de fórmulas CSV integrada no PR #90, com regressões aprovadas. Markdown foi integrado nos PRs #92 e #94, com as imagens ao lado (ADR-038), e entra na matriz manual; renderização Office → PDF pertence ao Jumbo. |
 | Áudio | MP3, M4A/AAC ou ALAC, FLAC e WAV; opções de canais, taxa, profundidade e volume | Regressões ALAC e WAV mono de 24 bits corrigidas e verificadas no PR #84; confirmação de bitrate no PR #95, com prévias aprovadas pelo mantenedor. Repetir a matriz manual no candidato final, incluindo efeitos, reamostragem e destinos com perda. |
 
 O escopo corresponde aos conversores realmente oferecidos. Formatos futuros não devem aparecer como funcionais. Não reduzir esta matriz nem esconder um formato com defeito para declarar a aba concluída sem decisão do mantenedor.
@@ -25,7 +25,7 @@ O escopo corresponde aos conversores realmente oferecidos. Formatos futuros não
 ## Validação por aba
 
 1. **Imagem:** arquivos sintéticos e amostras públicas em cada entrada/saída suportada; verificar dimensão, orientação, alfa, metadados e abertura independente. Compressão com perda é identificada; não prometer igualdade de pixels em JPG/WEBP/AVIF com perda.
-2. **PDF:** PDFs sintéticos com páginas distintas, texto e imagem; conferir conteúdo e ordem após juntar/dividir, rotação e ausência dos objetos ativos proibidos (TST-22).
+2. **PDF:** PDFs sintéticos com páginas distintas, texto e imagem; conferir conteúdo e ordem após juntar/dividir, rotação, resolução e quantidade de imagens por página, texto extraído, aviso em PDF digitalizado sem texto e ausência dos objetos ativos proibidos (TST-22).
 3. **Documento:** amostras sintéticas com acentos, tabelas e estrutura. CSV com separadores, aspas, tipos alternativos e prefixos de fórmula; HTML com escape, links recusados, imagens internas/externas e listas aninhadas. Comparar o conteúdo com o resultado esperado, não apenas a extensão.
 4. **Áudio:** PCM conhecido de 16/24 bits, canais diferentes, picos e silêncio real no início/fim. Para sem perda, comparar quantidade e valor das amostras. Para destinos com perda, validar duração, canais, taxa e qualidade efetivamente aplicada. Testar recusa de bitrate sem conversão automática com qualidade menor.
 5. **Comum:** hash da origem antes/depois (TST-10), nomes existentes, MotW, limites, cancelamento/pausa, teclado, DPI/temas e ausência de parciais. Usar cópias sintéticas; nunca exigir documentos pessoais para reportar falhas.

@@ -1,6 +1,6 @@
 # ADR-027 — Faixa de níveis da etapa 4b
 
-**Status:** regras da SPECS e retenção de formato aceitas; integração visual pendente.
+**Status:** aceita e integrada em 11/11/2026. Este arquivo guarda as regras da faixa; o desenho, a bolha e a decisão completa estão no [ADR-027 — Faixa de níveis e bolha de vidro](027-faixa-de-niveis-e-bolha-de-vidro.md), que prevalece. A lista de pendências abaixo é histórica.
 **Data:** 11/11/2026.
 
 ## Contexto

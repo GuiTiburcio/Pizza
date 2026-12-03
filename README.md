@@ -44,13 +44,13 @@ O cartão de resultado permite abrir a saída ou mostrá-la na pasta. O menu do 
 
 | Entrada | Saída |
 | --- | --- |
-| JPG/JPEG, PNG, WEBP, AVIF, TIFF/TIF e GIF | JPG, PNG, WEBP, AVIF, PDF, TIFF, ICO e GIF |
-| PDF | Juntar, dividir e girar páginas |
-| DOCX | TXT e HTML |
+| JPG/JPEG, PNG, WEBP, AVIF, TIFF/TIF, GIF e JXL | JPG, PNG, WEBP, AVIF, PDF, TIFF, ICO, GIF e JXL |
+| PDF | Juntar, dividir e girar páginas; páginas em JPG ou PNG; texto em TXT |
+| DOCX | TXT, HTML e Markdown, com as imagens ao lado |
 | XLSX | CSV, um arquivo por planilha |
 | MP3, M4A, AAC, FLAC e WAV | MP3, M4A/AAC ou ALAC, FLAC e WAV |
 
-O catálogo omite conversões para o mesmo formato quando não há operação correspondente. GIFs são tratados como imagem estática nesta etapa. HEIC, BMP e vídeo ficam fora desta prévia. Juntar PDFs aceita várias entradas; isso não representa conversão genérica em lote. DOCX → Markdown continua planejado. DOCX/XLSX/PPTX → PDF depende do motor opcional do Pizza Jumbo, separado do Brotinho.
+O catálogo omite conversões para o mesmo formato quando não há operação correspondente. GIFs são tratados como imagem estática nesta etapa. HEIC, BMP e vídeo ficam fora desta prévia. Juntar PDFs aceita várias entradas; isso não representa conversão genérica em lote. DOCX/XLSX/PPTX → PDF depende do motor opcional do Pizza Jumbo, separado do Brotinho.
 
 **Validação de Áudio:** os [testes do PR #84](https://github.com/GuiTiburcio/Pizza/pull/84) preservam integralmente o PCM ALAC nos casos de pacote completo/parcial, silêncio final, 16/24 bits e mono/estéreo/seis canais. Uma hora de áudio converteu em 94,77 s na CI, com hash do PCM preservado na releitura. O [PR #95](https://github.com/GuiTiburcio/Pizza/pull/95) exige confirmação antes de usar bitrate menor. Isso não substitui a matriz manual do candidato de lançamento nem valida todas as combinações de efeitos e conversões com perda; ver [critérios do Brotinho](docs/4-entrega/BROTINHO-LANCAMENTO.md).
 

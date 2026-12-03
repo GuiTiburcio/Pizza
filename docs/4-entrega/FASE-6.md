@@ -1,6 +1,6 @@
 # Fase 6 — Aba PDF
 
-Biblioteca e regras em [ADR-033](../2-decisoes/033-pdfium-e-qpdf.md); telas nas pranchas 6A-1 a 6A-3 do Dossiê.
+Biblioteca e regras em [ADR-033](../2-decisoes/033-pdfium-e-qpdf.md); telas nas pranchas 6A-1 a 6A-3 e 6B-1 do Dossiê.
 
 | Etapa | O que entra | Estado |
 | --- | --- | --- |
@@ -8,8 +8,9 @@ Biblioteca e regras em [ADR-033](../2-decisoes/033-pdfium-e-qpdf.md); telas nas 
 | 6a-2 — Dividir | Cada página (`nome - pág 01.pdf`…) ou pela metade (`nome - parte 1.pdf`, `parte 2`); o Worker entrega um pacote de partes e o residente confere e grava cada uma, todas ou nenhuma | Concluída no PR #72 |
 | 6a-3 — Juntar | Vários PDFs no mesmo gesto, só para Juntar (emenda ao FR-30); as outras fatias esmaecem e dizem por quê; a faixa mostra a ordem antes de soltar; saída `primeiro - juntado.pdf`; os outros arquivos chegam ao Worker só como handles (`moreSrcHandles`) | Concluída no PR #73 |
 | Senha | Campo de senha (FR-24), AES-256 na saída (SEC-70 a SEC-75) | Pendente; hoje, PDF protegido recebe `PASSWORD` |
-| Imagens e Comprimir | PDFium | Pendente |
-| Word | Motor decidido com a aba Docs | Pendente |
+| 6b — Imagens e Texto | PDFium no Worker; JPG ou PNG por página e texto em TXT (prancha 6B-1) | Concluída no PR #96 |
+| Comprimir | QPDF e PDFium | Pendente |
+| Word | Precisa do motor de documentos; só no Jumbo (ADR-039) | Fora do Brotinho |
 
 ## NFR-05: Juntar, Dividir e Girar abaixo de 1 s até 100 páginas
 
