@@ -89,8 +89,8 @@ public sealed class DocumentTests : IDisposable
     public void Odt_vira_pdf_varias_vezes_sem_deixar_copia()
     {
         // Regressão: encerrar o documento com a thread principal do LibreOffice viva derrubava o motor em parte dos
-        // ODT (WORKER_CRASHED), com ou sem macro. A falha é uma corrida, por isso a repetição. Sem fechar o documento,
-        // a cópia da entrada ainda precisa sumir com a pasta do job.
+        // ODT (WORKER_CRASHED), com ou sem macro. A falha é uma corrida, por isso a repetição. Com o documento ainda
+        // aberto, o motor não apaga a própria pasta: quem apaga a cópia é o residente, quando o processo sai.
         var engine = Engine();
         for (var i = 0; i < 6; i++)
         {

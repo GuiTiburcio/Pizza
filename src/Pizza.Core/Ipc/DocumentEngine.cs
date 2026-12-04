@@ -21,6 +21,9 @@ public sealed unsafe partial class DocumentEngine(string docsPath, string engine
     private const uint NoBroadcastSystem = 0x8;
     private const uint DesktopAll = 0x10000000;
 
+    private const int DeleteAttempts = 40;
+    private const int DeleteRetryMs = 50;
+
     /// <summary>Quanto o motor de reserva espera por um documento antes de sair sozinho.</summary>
     public TimeSpan SpareIdle { get; init; } = TimeSpan.FromSeconds(60);
 
@@ -114,11 +117,13 @@ public sealed unsafe partial class DocumentEngine(string docsPath, string engine
         var desktopName = $"Pizza.Docs.{Guid.NewGuid():N}";
         var desktop = CreateHiddenDesktop(desktopName, sid);
         var drive = MapEngine(engineRoot);
+        var work = ContainerFolder(sid);
+        var job = Guid.NewGuid().ToString("N");
         try
         {
-            var arguments = $"--engine \"{drive}\\program\" --work \"{ContainerFolder(sid)}\" --idle {(int)SpareIdle.TotalSeconds}";
+            var arguments = $"--engine \"{drive}\\program\" --work \"{work}\" --job {job} --idle {(int)SpareIdle.TotalSeconds}";
             var process = SandboxedProcess.Start(docsPath, profile, arguments, @"WinSta0\" + desktopName);
-            return new Spare(process, desktop, drive);
+            return new Spare(process, desktop, drive, Path.Combine(work, job));
         }
         catch
         {
@@ -128,8 +133,8 @@ public sealed unsafe partial class DocumentEngine(string docsPath, string engine
         }
     }
 
-    /// <summary>Um motor e o que é só dele: a área oculta e a letra, liberadas juntas.</summary>
-    private sealed class Spare(SandboxedProcess process, nint desktop, string drive)
+    /// <summary>Um motor e o que é só dele: a área oculta, a letra e a pasta com a cópia do documento, liberadas juntas.</summary>
+    private sealed class Spare(SandboxedProcess process, nint desktop, string drive, string folder)
     {
         private bool _released;
 
@@ -149,6 +154,31 @@ public sealed unsafe partial class DocumentEngine(string docsPath, string engine
             process.Dispose();
             Unmap(drive, engineRoot);
             CloseDesktop(desktop);
+
+            // O motor termina com o documento aberto e não consegue apagar a própria cópia; se ele cair, também não.
+            // Sem a pasta apagada aqui, o conteúdo do documento ficaria no disco até o Pizza abrir de novo.
+            for (var attempt = 0; !TryDelete(folder) && attempt < DeleteAttempts; attempt++)
+            {
+                // Encerrar o processo é assíncrono: os arquivos ficam presos por mais um instante.
+                Thread.Sleep(DeleteRetryMs);
+            }
+        }
+    }
+
+    private static bool TryDelete(string folder)
+    {
+        try
+        {
+            Directory.Delete(folder, recursive: true);
+            return true;
+        }
+        catch (DirectoryNotFoundException)
+        {
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
         }
     }
 
@@ -228,14 +258,8 @@ public sealed unsafe partial class DocumentEngine(string docsPath, string engine
                 continue;
             }
 
-            try
-            {
-                Directory.Delete(folder, recursive: true);
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                // Tenta de novo na próxima vez que o Pizza abrir.
-            }
+            // Se não der, tenta de novo na próxima vez que o Pizza abrir.
+            TryDelete(folder);
         }
     }
 
