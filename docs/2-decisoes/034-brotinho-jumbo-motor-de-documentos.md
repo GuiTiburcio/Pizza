@@ -65,7 +65,7 @@ O Markdown leva a mesma estrutura do HTML, no padrão que o Obsidian lê bem (Co
 ### Adendo de 04/12/2026: o documento não é fechado, e o residente apaga a pasta
 
 - **Sem `destroy`:** depois de salvar, o `Pizza.Docs` não chama `destroy` no documento. No LibreOffice 26.2.7 essa chamada cede a trava global do motor. A thread principal dele aproveita para atender a primeira ativação dos formulários do ODT e lê o documento já liberado (C0000005, `WORKER_CRASHED` intermitente). O processo converte um arquivo e encerra (S-02); o Windows libera a memória.
-- **Cópia do documento:** com o documento aberto, o motor não consegue apagar a própria pasta de trabalho. O residente passa a dar o nome dessa pasta (`--job`) e a apagá-la quando o processo sai, inclusive se o motor cair. A limpeza ao abrir o Pizza continua como segunda proteção.
+- **Cópia do documento:** com o documento aberto, o motor não consegue apagar a própria pasta de trabalho. O residente passa a dar o nome dessa pasta (`--job`) e a apagá-la quando o processo sai, inclusive se o motor cair. O LibreOffice guarda uma segunda cópia na pasta temporária do sistema; `TMP` e `TEMP` do `Pizza.Docs` agora apontam para dentro da pasta de trabalho, e ela some junto. A limpeza ao abrir o Pizza continua como segunda proteção.
 
 ## Consequências
 
