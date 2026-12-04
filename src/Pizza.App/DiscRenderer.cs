@@ -29,7 +29,7 @@ internal readonly record struct DiscFrame(
     double SliceSwell = 0,
     double LevelGlide = 0,
     double LevelSwell = 0,
-    bool[]? Unavailable = null,
+    string?[]? Unavailable = null,
     IReadOnlyList<(string Number, string Name)>? Order = null,
     bool Merging = false,
     int? HintSlot = null,

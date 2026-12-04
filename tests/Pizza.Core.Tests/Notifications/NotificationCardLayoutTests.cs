@@ -52,6 +52,18 @@ public class NotificationCardLayoutTests
     }
 
     [Fact]
+    public void Motivo_do_erro_tem_duas_linhas_entre_o_arquivo_e_os_botoes()
+    {
+        // FR-42: o motivo não divide a linha com o nome do arquivo, que pode ser longo.
+        const int lineHeight = 16; // Segoe UI de 12 px.
+        Assert.True(NotificationCardLayout.ErrorFileTop + NotificationCardLayout.ErrorFileHeight <= NotificationCardLayout.ErrorReasonTop);
+        Assert.True(NotificationCardLayout.ErrorReasonHeight >= 2 * lineHeight);
+        Assert.All(
+            NotificationCardLayout.Buttons(NotificationKind.Error).Where(button => button.Action != NotificationAction.Close),
+            button => Assert.True(NotificationCardLayout.ErrorReasonTop + NotificationCardLayout.ErrorReasonHeight <= button.Bounds.Top));
+    }
+
+    [Fact]
     public void Ponto_encontra_o_botao()
     {
         var open = NotificationCardLayout.Buttons(NotificationKind.Success)[0];

@@ -60,8 +60,14 @@ public sealed record ConverterInfo(
         (Merges ? paths.Count is >= 2 and <= MaxFiles : paths.Count == 1)
         && paths.All(path => InputExtensions.Contains(Path.GetExtension(path), StringComparer.OrdinalIgnoreCase));
 
-    /// <summary>Legenda da fatia quando ela não vale para o que foi arrastado (prancha 6A-1).</summary>
-    public string UnavailableCaption => Merges ? "2 ou mais PDFs" : "um por vez";
+    /// <summary>
+    /// Legenda da fatia apagada, ou null quando ela vale. Só fala da quantidade se o tipo serve (prancha 6A-1);
+    /// para outro tipo de arquivo, fica a descrição de sempre, e a escolha aponta a aba certa (ADR-039).
+    /// </summary>
+    public string? UnavailableCaption(IReadOnlyList<string> paths) =>
+        Accepts(paths) ? null
+        : !InputExtensions.Contains(Path.GetExtension(paths[0]), StringComparer.OrdinalIgnoreCase) ? Caption
+        : Merges ? "2 ou mais PDFs" : "um por vez";
 
     /// <summary>
     /// Com várias saídas, o sufixo de cada parte; null quando há uma saída só. O Dividir escolhe pelo modo; o
