@@ -36,7 +36,12 @@ internal sealed class AudioReader : IDisposable
             return null;
         }
 
-        var stream = HandleStream.Create(source);
+        if (BlankTagStream.Wrap(source) is not { } clean)
+        {
+            return null;
+        }
+
+        var stream = HandleStream.Create(clean);
         nint byteStream = 0, reader = 0;
         try
         {
