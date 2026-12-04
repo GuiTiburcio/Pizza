@@ -90,6 +90,30 @@ public class AudioHostileTests
         Assert.Equal(0, info!.LosslessPercent);
     }
 
+    [MediaTheory]
+    [InlineData("audio.mp3", 2)] // 4 KB que se diziam de 2 Hz viravam 49 MB de MP3 em 48 s
+    [InlineData("audio.mp3", 999)]
+    [InlineData("audio.m4a", 999)]
+    [InlineData("audio.flac", 999)]
+    [InlineData("audio.wav", 999)]
+    public async Task Taxa_abaixo_de_1000_Hz_e_recusada(string id, int rate)
+    {
+        var (error, output) = await Run(id, Wav(rate, 2));
+
+        Assert.Equal("UNSUPPORTED", error);
+        Assert.Empty(output);
+        Assert.Null(AudioConverter.Probe(new MemoryStream(Wav(rate, 2))));
+    }
+
+    [MediaFact]
+    public async Task Taxa_de_1000_Hz_continua_convertendo()
+    {
+        var (error, output) = await Run("audio.mp3", Wav(1000, 2));
+
+        Assert.Null(error);
+        Assert.NotEmpty(output);
+    }
+
     private static byte[] Mp3()
     {
         using var output = new MemoryStream();

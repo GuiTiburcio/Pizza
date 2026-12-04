@@ -197,3 +197,13 @@ A ampliação dos testes encontrou duas falhas adicionais: o plano limitava todo
 ## Resultado verificado em 15/11/2026
 
 O código `c66efb001567c8be1d29f7a4faf323981092768a` passou na [CI #259](https://github.com/GuiTiburcio/Pizza/actions/runs/43786725684) e no [CodeQL #260](https://github.com/GuiTiburcio/Pizza/actions/runs/43786725701): 966 testes, zero falhas e zero ignorados, NativeAOT e Worker publicados. As regressões de pacote completo/parcial, duração exata, silêncio real, mono, estéreo, seis canais e WAV mono de 24 bits passaram. O teste com uma hora de PCM estéreo a 44,1 kHz converteu em 94,77 s; a releitura preservou comprimento e hash do PCM. Ambiente: Windows Server 2025 `10.0.26100`, imagem `windows-2025-vs2026` `20261103.298.1`. Esse resultado fecha as regressões descritas acima; não equivale à matriz manual do candidato final, à validação de toda combinação de efeitos ou à auditoria completa TST-28. A confirmação de bitrate foi integrada separadamente no PR #95, com as prévias aprovadas pelo mantenedor.
+
+## Adendo de 04/12/2026: taxa de amostragem mínima de origem
+
+Aprovado pelo mantenedor em 04/12/2026.
+
+O TST-03 achou um FLAC de 4 KB com o cabeçalho corrompido, que se declarava de 2 Hz. Como MP3 e AAC saem em 44,1 ou 48 kHz, ele virava 49 MB de MP3 em 48 s de CPU. É um arquivo-bomba (T-10), não uma trava.
+
+- **Regra:** origem com taxa abaixo de 1.000 Hz recebe `UNSUPPORTED` em todas as fatias, e o painel não prevê o tamanho. Com 1.000 Hz ou mais, nada muda.
+- **Por que 1.000 Hz:** fica bem abaixo da taxa de telefonia (8.000 Hz). As mesmas 11.025 amostras levam 0,4 s a 1.000 Hz.
+- **O que não muda:** o prazo da SEC-43 e o teto de saída da SEC-40 continuam valendo.
