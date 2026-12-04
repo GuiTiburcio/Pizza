@@ -13,8 +13,8 @@ Esta entrega fecha uma prévia do gesto e da conversão de imagens. Não equival
 | Opções, metadados e histórico da sessão | Implementados |
 | Worker isolado e proteção do original | Implementados; testes de integração |
 | Vidro, temas e movimento reduzido | Implementados no disco; validação manual ampla ainda necessária |
-| PDF | Juntar, dividir e girar implementados; aceite final do Brotinho pendente. Outros formatos seguem planejados |
-| Documento | Em andamento: Pizza Brotinho (conversões simples) e Pizza Jumbo (motor de documentos embutido e isolado), [ADR-034](../2-decisoes/034-brotinho-jumbo-motor-de-documentos.md) |
+| PDF | Juntar, dividir, girar, Imagens e Texto implementados; aceite final do Brotinho pendente. Senha e Comprimir seguem planejados ([Fase 6](../4-entrega/FASE-6.md)) |
+| Documento | Implementado: no Brotinho, DOCX → TXT, HTML e Markdown e XLSX → CSV; no Jumbo, também PDF pelo motor embutido e isolado. Aceite final pendente, [ADR-034](../2-decisoes/034-brotinho-jumbo-motor-de-documentos.md) |
 | Áudio | Antecipado da v1.x: só com o Media Foundation do Windows (MP3, WAV, M4A/AAC, FLAC); OGG/Opus e vídeo seguem na v1.x. Decidido no [ADR-035](../2-decisoes/035-aba-audio-media-foundation.md); vai também no Pizza Brotinho ([ADR-039](../2-decisoes/039-formatos-por-pacote-e-fatias-incompativeis.md)) |
 | Web | Planejada para v1.x (adendo de 20/11/2026 do [ADR-039](../2-decisoes/039-formatos-por-pacote-e-fatias-incompativeis.md)): dados (JSON, XML, CSV), Markdown/HTML, fontes e compressão, em .NET puro e nos dois pacotes. As legendas já estão prontas no ramo da Web |
 | Vídeo, em aba própria (Media Foundation e FFmpeg) | Planejado para v1.x ([ADR-026](../2-decisoes/026-aba-video-e-motores.md)); [estudo da barra compacta](../3-design/propostas/barra-compacta.svg) para a Fase 4d |
@@ -52,8 +52,8 @@ Pedidos do mantenedor, anotados em 10/11/2026. Cada um passa por alinhamento e A
 | Interação por voz | Uso guiado por voz, para incluir pessoas com deficiência visual |
 | Dicas de uso | Um tutorial curto na primeira vez; as dicas continuam enquanto o usuário quiser, e uma opção desliga |
 | Site no GitHub Pages | Layout "cartoonizado", com uma animação simples mostrando como o Pizza funciona. Segue o "efeito halo": primeira impressão premium em poucos segundos, mais visual que texto, poucos cards, caminho claro de por onde começar. Consentimento de cookies (LGPD) só se o site usar cookie ou rastreio não essencial; se a pessoa negar, nada é gravado. Pedido em 11/11/2026 |
-| Melhorar imagens | Uma opção que melhora uma imagem borrada ou de baixa qualidade: nitidez, menos ruído e mais resolução. Tudo no próprio PC, dentro do Worker isolado e sem rede (SEC-20, SEC-50); exige estudo de motor e de licença antes. Pedido em 11/11/2026 |
+| Melhorar imagens | Uma opção que melhora uma imagem borrada ou de baixa qualidade: nitidez, menos ruído e mais resolução. Tudo no próprio PC, dentro do Worker isolado e sem rede (SEC-20, SEC-50); exige estudo de motor e de licença antes. Proposta na prancha Fluxo-Imagem do Dossiê. Pedido em 11/11/2026 |
 | Bolha com borda distorcida | Nas extremidades, a bolha de vidro (ADR-027) distorce levemente o que está atrás, como uma lente de verdade. Pedido em 11/11/2026 |
-| Paletas e cores do sistema | Opção "Usar cores do sistema" (segue as paletas personalizadas do Windows) e paletas claras Papel Sépia, Pêssego e Bordô, Chá Verde e Oliva, Areia Solar; prancha 5B-3; código com as Configurações (Fase 8). Pedido em 12/11/2026 |
+| Paletas e cores do sistema | Opção "Usar cores do sistema" (segue as paletas personalizadas do Windows) e paletas claras Papel Sépia, Pêssego e Bordô, Chá Verde e Oliva, Areia Solar; prancha 5B-2 do Dossiê, que reúne a antiga 5B-3; código com as Configurações (Fase 8). Pedido em 12/11/2026 |
 
 Decisões com fase marcada (faixa de níveis na 4b, barra de abas mais fina na 4d, temas do vidro e frase no Sobre na Fase 8) estão na SPECS §2.1.

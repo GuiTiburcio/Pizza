@@ -92,7 +92,7 @@ Decisões das rodadas de alinhamento de 08/11/2026. **Onde houver conflito, esta
 
 | Requisito | Emenda | ADR |
 | --- | --- | --- |
-| Licença e repositório | Gratuito e GPL-3.0. O repositório fica privado até corrigir os desvios da auditoria | 014 |
+| Licença e repositório | Gratuito e GPL-3.0. O repositório é público desde 09/11/2026 | 014 |
 | NFR-06 | Opção Animações: Sempre (padrão) / Seguir o Windows / Nunca. Em Seguir o Windows com animações desligadas, a transição só troca a opacidade | 015 |
 | FR-04 | Um entalhe inteiro = uma aba; frações de touchpad se acumulam. Ao trocar de aba, as fatias giram em volta do miolo enquanto os formatos trocam: 24° numa mola de 240 ms, que faz metade do caminho em cerca de 64 ms (pedido do mantenedor em 10/11/2026; era 12° em 180 ms). Durante o giro, o texto mantém o lado da posição de repouso | 015 |
 | SEC-01, SEC-02, SEC-03, FR-07 | Sem hook de teclado, para todos. O Ctrl é lido só no início do arraste. O menu orienta "Solte o Ctrl e aperte Esc para cancelar"; Ctrl + Esc abre o Menu Iniciar | 016 |
@@ -102,7 +102,7 @@ Decisões das rodadas de alinhamento de 08/11/2026. **Onde houver conflito, esta
 | FR-32 (novo, v1.x) | O painel de opções abre uma vez e vale para todos os compatíveis; cada saída fica ao lado do seu original | 017 |
 | SEC-46 | Sem teto de arquivos; fila com no máximo 2 conversões por núcleo | 017 |
 | FR-23 | "Manter metadados" funciona em JPG, PNG e WEBP. Em PDF e ICO, a caixa aparece desativada, com o aviso de que o formato não guarda metadados | — |
-| Imagem → PDF | Gerador próprio, sem PDFsharp (AGPL desde a 6.5.0). Folha A4 acompanhando a orientação da imagem, margem de 10 mm. A biblioteca das demais operações de PDF será decidida na Fase 6 | 022 |
+| Imagem → PDF | Gerador próprio, sem PDFsharp (AGPL desde a 6.5.0). Folha A4 acompanhando a orientação da imagem, margem de 10 mm. As demais operações de PDF usam QPDF e PDFium, no Worker (ADR-033) | 022, 033 |
 | Aba Imagem e FR-04 | AVIF entra depois do WEBP. Com mais de 6 formatos, as fatias se dividem em voltas; a roda percorre as voltas da aba antes da próxima aba, e pontos no miolo mostram a volta. Aba sem conversão mostra "Em breve" com o que vem nela | 024 |
 | Áudio/Vídeo (v1.x) | Duas abas, Áudio e Vídeo; "extrair áudio" fica em Vídeo. Motores: Media Foundation do Windows e FFmpeg (este após análise de licença e patentes), só no Worker isolado (ADR-026). Áudio: MP3, WAV, FLAC, M4A/AAC e OGG/Opus. Vídeo: MP4, WebM e AV1; GIF para vídeo; extrair áudio de vídeo; MOV e MKV para MP4; opções de resolução, taxa de quadros e meta de tamanho. HEVC só depois de análise de patentes e licença. Em estudo para fotógrafos e videomakers: fotos RAW (CR2, NEF, ARW, DNG), que exigem biblioteca nova, e ProRes para MP4 | — |
 | Áudio (antecipado da v1.x) | Só com o Media Foundation do Windows, no Worker isolado. Fatias MP3, M4A (AAC ou ALAC sem perda), FLAC e WAV; entradas `.mp3`, `.m4a`, `.aac`, `.flac`, `.wav`, conferidas pelo conteúdo (sem vídeo). MP3 de 96 a 320 kbps e M4A de 64 a 320 kbps em régua de degraus; FLAC e WAV com 16 ou 24 bits; Canais (Original, Estéreo, Mono), Taxa de amostragem e Volume (Amplificar, Comprimir, Normalizar, Limitar) em todos, com o tamanho previsto no painel. O Worker de áudio só carrega binários assinados pela Microsoft (SEC-26). OGG/Opus seguem na v1.x com o FFmpeg | 035 |
@@ -191,7 +191,7 @@ O Pizza é uma **ferramenta** que roda no computador do cliente. Quem decide con
 
 | ID | Categoria | Ameaça | Mitigação | Requisitos |
 | --- | --- | --- | --- | --- |
-| T-01 | Elevação | PDF/imagem malicioso explora falha em libvips, PDFium ou PDFsharp | Worker em AppContainer sem rede e sem acesso a arquivos; limites de recursos; dependências atualizadas | SEC-20–28, SEC-40–44, §11 |
+| T-01 | Elevação | PDF/imagem malicioso explora falha em libvips, libjxl, QPDF ou PDFium | Worker em AppContainer sem rede e sem acesso a arquivos; limites de recursos; dependências atualizadas | SEC-20–28, SEC-40–44, §11 |
 | T-02 | Adulteração | Atualização falsa (MITM, conta do GitHub invadida) | HTTPS + assinatura Ed25519 do manifesto + Authenticode do publicador + anti-rollback | SEC-50–55 |
 | T-03 | Adulteração | Instalador adulterado distribuído por terceiros | Só builds do CI, assinados; SHA-256 publicado; proveniência atestada | §11 |
 | T-04 | Divulgação | Log ou mapa de IDs vaza nomes de clientes | IDs no log; mapa criptografado com DPAPI; ACL só do usuário; 30 dias | PRIV-10–17 |
@@ -330,7 +330,7 @@ Os níveis de qualidade de cada conversão estão na Parte 7 do `PIZZA-PROJETO.m
 | SEC-25 | O Worker DEVE fechar após 30–60 s sem trabalho | Medição |
 | SEC-26 | O Worker DEVE carregar só as bibliotecas da sua família de conversão | Lista de módulos carregados |
 | SEC-27 | O Worker NÃO DEVE gravar log com conteúdo nem nome de arquivo; só `jobId`, código e tempo | Revisão de código |
-| SEC-28 | Conversões do Office DEVEM rodar num processo separado (OfficeWorker), nunca no residente (§6.6) | — |
+| SEC-28 | Conversões do Office DEVEM rodar num processo separado (`Pizza.Docs.exe`, no Jumbo), nunca no residente (§6.6) | — |
 | SEC-29 | Arquivo com `ZoneId ≥ 3` DEVE rodar num Worker de uso único, encerrado ao fim do arquivo. Arquivos locais podem usar o Worker aquecido. O residente só finaliza (rename) depois que o Worker fechou o handle de destino; se não conseguir confirmar, encerra o Worker antes | Worker que escreve após `done` não altera a saída final (TST-19) |
 
 ### 6.4 Sistema de arquivos
@@ -513,8 +513,6 @@ Chaves em `HKLM\SOFTWARE\Policies\Pizza` (máquina) ou `HKCU\SOFTWARE\Policies\P
   "gestureKey": "Ctrl",
   "startWithWindows": true,
   "theme": "system",
-  "accentColor": "#2F6BFF",
-  "showHint": true,
   "output": { "mode": "besideOriginal", "fixedFolder": null },
   "keepMetadataDefault": false,
   "workerIdleSeconds": 45,
