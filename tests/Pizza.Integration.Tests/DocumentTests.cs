@@ -63,7 +63,7 @@ public sealed class DocumentTests : IDisposable
         if (Environment.GetEnvironmentVariable("DIAG_OUT") is { Length: > 0 } diagOut)
         {
             Directory.CreateDirectory(diagOut);
-            foreach (var diag in Directory.GetFiles(DocumentEngine.WorkFolder(Profile), "diag-*.txt"))
+            foreach (var diag in Directory.GetFiles(DocumentEngine.WorkFolder(Profile), "diag-*.*").Where(f => !f.EndsWith(".on")))
             {
                 File.Copy(diag, Path.Combine(diagOut, DateTime.UtcNow.Ticks + "-" + Path.GetFileName(diag)), overwrite: true);
             }

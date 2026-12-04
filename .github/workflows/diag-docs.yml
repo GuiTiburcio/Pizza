@@ -1,14 +1,8 @@
 name: diag-docs
-# TEMPORÁRIO: diagnóstico do WORKER_CRASHED do Pizza.Docs. Não entra no PR.
+# TEMPORÁRIO: pilha da violação de acesso ao abrir ODT. Não entra no PR.
 on:
-  workflow_dispatch:
-    inputs:
-      shards:
-        default: '10'
-      rounds:
-        default: '10'
   push:
-    branches: [diag/docs-crash-macro]
+    branches: [diag/odt-pilha]
 
 permissions:
   contents: read
@@ -18,13 +12,13 @@ env:
   DOTNET_CLI_TELEMETRY_OPTOUT: true
 
 jobs:
-  loop:
+  pilha:
     runs-on: windows-2025
-    timeout-minutes: 120
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        shard: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
@@ -38,36 +32,24 @@ jobs:
           $motor = Join-Path $env:RUNNER_TEMP 'motor'
           ./tools/baixar-motor.ps1 -Destino $motor
           "PIZZA_MOTOR=$motor" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
-      - name: Laço da classe DocumentTests
+      - name: Laço até a primeira queda
         shell: pwsh
         run: |
-          $rounds = 10
-          $fails = 0
-          $out = Join-Path $env:RUNNER_TEMP 'diag-out'
-          $env:DIAG_OUT = $out
-          # Experimento 2: shards 1-3 controle, 4-7 ODT sem nenhum script, 8-10 DOCX na mesma posição.
-          $shard = ${{ matrix.shard }}
-          $env:DIAG_MACRO_VARIANT = if ($shard -le 3) { 'original' } elseif ($shard -le 7) { 'sem-ambos' } else { 'docx' }
+          $out = Join-Path $env:RUNNER_TEMP 'diag-out'; $env:DIAG_OUT = $out
+          $env:DIAG_MACRO_VARIANT = if (${{ matrix.shard }} -le 3) { 'original' } else { 'sem-ambos' }
           Write-Host "variante=$env:DIAG_MACRO_VARIANT"
-          for ($i = 1; $i -le $rounds; $i++) {
+          for ($i = 1; $i -le 15; $i++) {
             if (Test-Path $out) { Remove-Item $out -Recurse -Force }
-            $log = Join-Path $env:RUNNER_TEMP "round-$i.txt"
-            dotnet test tests/Pizza.Integration.Tests -c Release --no-build --filter "FullyQualifiedName~Pizza.Integration.Tests.DocumentTests" --logger "console;verbosity=normal" 2>&1 | Tee-Object -FilePath $log | Out-Null
-            $code = $LASTEXITCODE
-            $summary = (Select-String -Path $log -Pattern 'Total tests|Passed:|Failed:|Skipped:' | ForEach-Object { $_.Line.Trim() }) -join ' | '
-            Write-Host "rodada $i exit=$code $summary"
-            if ($code -ne 0) {
-              $fails++
-              Write-Host "::group::FALHA rodada $i - saida do teste"
-              Get-Content $log | Select-String -Pattern 'Failed |Assert|Actual|Expected|Error|WORKER' | Write-Host
-              Write-Host '::endgroup::'
-              Write-Host "::group::FALHA rodada $i - diag"
-              if (Test-Path $out) {
-                Get-ChildItem $out -Recurse -File | Sort-Object Name | ForEach-Object { Write-Host "--- $($_.Name)"; Get-Content $_.FullName | Write-Host }
-              } else { Write-Host 'sem diag-out' }
-              Write-Host '::endgroup::'
-            }
+            dotnet test tests/Pizza.Integration.Tests -c Release --no-build --filter "FullyQualifiedName~Pizza.Integration.Tests.DocumentTests" 2>&1 | Out-Null
+            $dump = Get-ChildItem $out -Filter *.dmp -ErrorAction SilentlyContinue | Select-Object -First 1
+            Write-Host "rodada $i exit=$LASTEXITCODE dump=$($dump.Length)"
+            if ($dump) { break }
           }
-          Write-Host "RESULTADO shard=${{ matrix.shard }} variante=$env:DIAG_MACRO_VARIANT falhas=$fails de $rounds"
-          "falhas=$fails de $rounds" | Out-File -Append $env:GITHUB_STEP_SUMMARY
-          if ($fails -gt 0) { exit 1 }
+          if (-not $dump) { Write-Host 'sem queda'; exit 0 }
+          Get-Content ($dump.FullName -replace 'dmp$', 'txt') | Write-Host
+          $cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+          if (-not (Test-Path $cdb)) { $cdb = (Get-ChildItem 'C:\Program Files (x86)\Windows Kits' -Recurse -Filter cdb.exe -ErrorAction SilentlyContinue | Where-Object FullName -match 'x64' | Select-Object -First 1).FullName }
+          Write-Host "cdb=$cdb"
+          $sym = "srv*$env:RUNNER_TEMP\sym*https://dev-downloads.libreoffice.org/symstore/symbols;srv*$env:RUNNER_TEMP\sym*https://msdl.microsoft.com/download/symbols"
+          & $cdb -z $dump.FullName -y $sym -i "$env:PIZZA_MOTOR\program" -c '.symopt+0x40; .reload /f mergedlo.dll; lmvm mergedlo; .ecxr; r; u @rip-30 @rip+10; .echo ==PILHA; kn 60; .echo ==THREADS; ~*kn 45; q' 2>&1 | Write-Host
+          exit 1

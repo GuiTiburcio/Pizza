@@ -90,6 +90,10 @@ internal static unsafe class Diag
             }
 
             Mark($"exc:{code:X8} {name}+{offset:X}");
+            if (code == 0xC0000005 && _dumped++ == 0)
+            {
+                Dump((nint)pointers);
+            }
         }
         finally
         {
@@ -98,6 +102,31 @@ internal static unsafe class Diag
 
         return 0;
     }
+
+    private static int _dumped;
+
+    [StructLayout(LayoutKind.Sequential, Pack = 4)]
+    private struct DumpException
+    {
+        public uint Thread;
+        public nint Pointers;
+        public int Client;
+    }
+
+    // Só no CI, com documento sintético: pilhas de todas as threads no instante da falha.
+    private static void Dump(nint pointers)
+    {
+        var info = new DumpException { Thread = GetCurrentThreadId(), Pointers = pointers, Client = 0 };
+        using var file = new FileStream(Path.ChangeExtension(_file!, ".dmp"), FileMode.Create, FileAccess.Write);
+        var ok = MiniDumpWriteDump(-1, (uint)Environment.ProcessId, file.SafeFileHandle.DangerousGetHandle(), 0x1 | 0x40 | 0x1000, &info, 0, 0);
+        Mark("dump:" + ok + " tid=" + info.Thread.ToString("x"));
+    }
+
+    [DllImport("kernel32.dll")]
+    private static extern uint GetCurrentThreadId();
+
+    [DllImport("dbghelp.dll")]
+    private static extern int MiniDumpWriteDump(nint process, uint id, nint file, uint type, DumpException* exception, nint user, nint callback);
 
     [DllImport("kernel32.dll")]
     private static extern nint AddVectoredExceptionHandler(uint first, delegate* unmanaged<nint*, int> handler);
