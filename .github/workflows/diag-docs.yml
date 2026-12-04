@@ -1,0 +1,48 @@
+name: diag-docs
+# TEMPORÁRIO: prova da correção do ODT, com grupo de controle. Não entra no PR.
+on:
+  push:
+    branches: [diag/odt-corrigido]
+permissions:
+  contents: read
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+jobs:
+  prova:
+    runs-on: windows-2025
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        lote: [corrigido-1, corrigido-2, corrigido-3, corrigido-4, corrigido-5, corrigido-6, controle-1, controle-2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Controle volta ao código da main
+        if: startsWith(matrix.lote, 'controle')
+        run: git checkout origin/main -- src/Pizza.Docs/LibreOfficeKit.cs
+      - run: dotnet restore Pizza.slnx
+      - run: dotnet build Pizza.slnx -c Release --no-restore
+      - shell: pwsh
+        run: |
+          $motor = Join-Path $env:RUNNER_TEMP 'motor'
+          ./tools/baixar-motor.ps1 -Destino $motor
+          "PIZZA_MOTOR=$motor" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+      - name: Repetir
+        shell: pwsh
+        run: |
+          $ruins = 0
+          for ($i = 1; $i -le 12; $i++) {
+            $s = dotnet test tests/Pizza.Integration.Tests -c Release --no-build --filter "FullyQualifiedName~Pizza.Integration.Tests.DocumentTests" 2>&1
+            if ($LASTEXITCODE -ne 0) { $ruins++ }
+            Write-Host "RODADA $i exit=$LASTEXITCODE $($s | Select-String 'Failed!|Passed!')"
+            $s | Select-String '\[FAIL\]|Actual:|Expected:|levou' | ForEach-Object { Write-Host "  $_" }
+          }
+          Write-Host "TOTAL ${{ matrix.lote }} ruins=$ruins de 12"
+          exit 0
