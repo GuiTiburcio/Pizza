@@ -100,7 +100,15 @@ internal static unsafe partial class DiscRenderer
 
         var textWidth = kind == NotificationKind.Progress ? NotificationCardLayout.Buttons(kind)[0].Bounds.Left - 56 : width - 96;
         Text(g, frame.Title, _semibold, 14, StyleBold, _palette.Ink, 50, 12, textWidth, 24, AlignNear);
-        Text(g, frame.Detail, _regular, 12, StyleRegular, _palette.SliceInk, 50, 38, kind == NotificationKind.Progress ? textWidth : width - 66, kind == NotificationKind.Confirmation ? 40 : 20, AlignNear);
+        if (kind == NotificationKind.Error && frame.Detail.Split('\n') is [var file, var reason])
+        {
+            Text(g, file, _regular, 12, StyleRegular, _palette.SliceInk, 50, NotificationCardLayout.ErrorFileTop, width - 66, NotificationCardLayout.ErrorFileHeight, AlignNear);
+            Text(g, reason, _regular, 12, StyleRegular, _palette.Ink, 50, NotificationCardLayout.ErrorReasonTop, width - 66, NotificationCardLayout.ErrorReasonHeight, AlignNear, wrap: true);
+        }
+        else
+        {
+            Text(g, frame.Detail, _regular, 12, StyleRegular, _palette.SliceInk, 50, 38, kind == NotificationKind.Progress ? textWidth : width - 66, kind == NotificationKind.Confirmation ? 40 : 20, AlignNear);
+        }
 
         if (kind == NotificationKind.Progress)
         {

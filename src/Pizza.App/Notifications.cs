@@ -116,7 +116,7 @@ internal static unsafe class Notifications
             // FR-42 e PRIV-17: o motivo em português e só o nome do arquivo, nunca o caminho.
             var message = ConversionMessages.For(code);
             History.Fail(finished.Id, message);
-            Stack.Set(finished.Id, NotificationKind.Error, "Não foi possível converter", $"{Path.GetFileName(entry.SourcePath)} → {entry.Converter.Label} · {message}");
+            Stack.Set(finished.Id, NotificationKind.Error, "Não foi possível converter", $"{Path.GetFileName(entry.SourcePath)} → {entry.Converter.Label}\n{message}");
             Play("erro.wav");
         }
         else
@@ -256,7 +256,7 @@ internal static unsafe class Notifications
     {
         if (item is not null && (item.Kind != NotificationKind.Progress || card.Text.Length == 0))
         {
-            SetWindowTextW(card.Hwnd, $"{item.Title}. {item.Detail}");
+            SetWindowTextW(card.Hwnd, $"{item.Title}. {item.Detail.Replace("\n", ". ")}");
             NotifyWinEvent(EVENT_SYSTEM_ALERT, card.Hwnd, OBJID_ALERT, 0);
         }
     }

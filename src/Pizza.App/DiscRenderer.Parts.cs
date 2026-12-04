@@ -81,9 +81,9 @@ internal static unsafe partial class DiscRenderer
         var ink = pulse ? Argb(255, 255, 255, 255) : Mix(_palette.SliceInk, _palette.HoverInk, hover);
 
         // FR-30 com a emenda da ADR-033 (prancha 6A-1): a fatia que não vale fica esmaecida e diz o porquê.
-        var unavailable = frame.Unavailable is { } dimmed && dimmed[slot];
-        var caption = unavailable ? slice.UnavailableCaption : slice.Caption;
-        if (unavailable)
+        var unavailable = frame.Unavailable?[slot];
+        var caption = unavailable ?? slice.Caption;
+        if (unavailable is not null)
         {
             ink = WithAlpha(ink, 0.38);
         }

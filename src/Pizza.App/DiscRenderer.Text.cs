@@ -57,12 +57,12 @@ internal static unsafe partial class DiscRenderer
         GdipDeleteFont(font);
     }
 
-    private static void Text(nint g, string text, nint family, float size, int style, uint color, float x, float y, float width, float height, int align = AlignCenter)
+    private static void Text(nint g, string text, nint family, float size, int style, uint color, float x, float y, float width, float height, int align = AlignCenter, bool wrap = false)
     {
         GdipCreateFont(family, size, style, UnitPixel, out var font);
-        GdipCreateStringFormat(NoWrap, 0, out var format);
+        GdipCreateStringFormat(wrap ? 0 : NoWrap, 0, out var format);
         GdipSetStringFormatAlign(format, align);
-        GdipSetStringFormatLineAlign(format, AlignCenter);
+        GdipSetStringFormatLineAlign(format, wrap ? AlignNear : AlignCenter);
         GdipSetStringFormatTrimming(format, TrimmingEllipsis);
         GdipCreateSolidFill(color, out var brush);
         var layout = new RectF { X = x, Y = y, Width = width, Height = height };
