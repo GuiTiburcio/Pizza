@@ -86,6 +86,24 @@ public sealed class DocumentTests : IDisposable
     }
 
     [JumboFact]
+    public void Odt_vira_pdf_varias_vezes_sem_deixar_copia()
+    {
+        // Regressão: encerrar o documento com a thread principal do LibreOffice viva derrubava o motor em parte dos
+        // ODT (WORKER_CRASHED), com ou sem macro. A falha é uma corrida, por isso a repetição. Com o documento ainda
+        // aberto, o motor não apaga a própria pasta: quem apaga a cópia é o residente, quando o processo sai.
+        var engine = Engine();
+        for (var i = 0; i < 6; i++)
+        {
+            var result = engine.Run(Write($"ata{i}.odt", Odt("Documento de texto.")), "document.pdf", "pdf");
+
+            Assert.Null(result.ErrorCode);
+            Assert.Equal("%PDF-", Encoding.ASCII.GetString(File.ReadAllBytes(Path.Combine(_folder, $"ata{i}.pdf")).AsSpan(0, 5)));
+        }
+
+        Assert.Empty(Directory.GetFiles(DocumentEngine.WorkFolder(Profile), "entrada", SearchOption.AllDirectories));
+    }
+
+    [JumboFact]
     public void Imagem_remota_nao_gera_conexao()
     {
         // TST-16 e SEC-63: uma imagem vinculada a um endereço de rede não é buscada.
@@ -241,6 +259,12 @@ public sealed class DocumentTests : IDisposable
             ("word/_rels/document.xml.rels", $"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">{relationships}</Relationships>""", false),
             ("word/document.xml", $"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body><w:p><w:r><w:t>{text}</w:t></w:r></w:p>{image}</w:body></w:document>""", false));
     }
+
+    private static byte[] Odt(string text) =>
+        Zip(
+            ("mimetype", "application/vnd.oasis.opendocument.text", true),
+            ("META-INF/manifest.xml", """<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/></manifest:manifest>""", false),
+            ("content.xml", $"""<?xml version="1.0" encoding="UTF-8"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.3"><office:body><office:text><text:p>{text}</text:p></office:text></office:body></office:document-content>""", false));
 
     /// <summary>ODT com uma macro Basic ligada ao evento de abertura, que grava <paramref name="marker"/>.</summary>
     private static byte[] OdtWithOpenMacro(string marker) =>
