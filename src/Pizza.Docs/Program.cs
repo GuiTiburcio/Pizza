@@ -111,8 +111,9 @@ internal static class Program
                 CopyFolder(profile, pending);
                 Directory.Move(pending, template);
             }
-            catch (IOException)
+            catch (Exception ex)
             {
+                File.WriteAllText(Path.Combine(work, "diag-" + Guid.NewGuid().ToString("N") + ".txt"), ex + "\nHRESULT " + ex.HResult.ToString("x") + "\nPERFIL\n" + string.Join("\n", Directory.GetFiles(profile, "*", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(profile, f))) + "\nPENDENTE " + Directory.Exists(pending));
                 // Outro motor criou o modelo ao mesmo tempo, ou o disco recusou: segue sem modelo.
                 Delete(pending);
             }

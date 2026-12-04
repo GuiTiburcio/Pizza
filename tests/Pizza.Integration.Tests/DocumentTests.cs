@@ -171,6 +171,37 @@ public sealed class DocumentTests : IDisposable
     }
 
     [JumboFact]
+    public void Diag_modelo_repetido()
+    {
+        var bad = 0;
+        var log = new StringBuilder();
+        var total = int.Parse(Environment.GetEnvironmentVariable("DIAG_N") ?? "3");
+        for (var i = 0; i < total; i++)
+        {
+            var engine = Engine();
+            var result = engine.Run(Write($"d{i}.docx", Docx("Perfil-modelo.")), "document.pdf", "pdf");
+            var work = DocumentEngine.WorkFolder(Profile);
+            var models = Directory.GetDirectories(work, "modelo-*").Select(Path.GetFileName).ToArray();
+            var ok = models.Any(m => !m!.Contains((char)46));
+            foreach (var d in Directory.GetFiles(work, "diag-*.txt"))
+            {
+                log.AppendLine($"DIAG {i} " + File.ReadAllText(d).Replace("\n", "\nDIAG   "));
+            }
+
+            if (!ok)
+            {
+                bad++;
+                log.AppendLine($"DIAG {i} SEM MODELO code={result.ErrorCode} achou=[{string.Join(", ", models)}]");
+            }
+
+            engine.Dispose();
+            SandboxedProcess.DeleteProfile(Profile);
+        }
+
+        File.WriteAllText(Environment.GetEnvironmentVariable("DIAG_OUT")!, log + $"DIAG TOTAL sem-modelo={bad} de {total}\n");
+    }
+
+    [JumboFact]
     public void Perfil_modelo_e_criado_para_a_versao_do_motor()
     {
         // O modelo nasce logo depois de o motor iniciar, antes de qualquer documento.

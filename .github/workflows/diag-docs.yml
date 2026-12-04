@@ -1,0 +1,42 @@
+name: diag-docs
+# TEMPORÁRIO: causa da falta do perfil-modelo. Não entra no PR.
+on:
+  push:
+    branches: [diag/perfil-modelo]
+permissions:
+  contents: read
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+jobs:
+  prova:
+    runs-on: windows-2025
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        lote: [a, b, c, d, e, f, g, h]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - run: dotnet restore Pizza.slnx
+      - run: dotnet build Pizza.slnx -c Release --no-restore
+      - shell: pwsh
+        run: |
+          $motor = Join-Path $env:RUNNER_TEMP 'motor'
+          ./tools/baixar-motor.ps1 -Destino $motor
+          "PIZZA_MOTOR=$motor" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+      - name: Repetir
+        shell: pwsh
+        env:
+          DIAG_N: 200
+        run: |
+          $env:DIAG_OUT = Join-Path $env:RUNNER_TEMP 'diag.txt'
+          dotnet test tests/Pizza.Integration.Tests -c Release --no-build --filter "FullyQualifiedName~Diag_modelo_repetido" 2>&1 | Select-Object -Last 25
+          Get-Content $env:DIAG_OUT
+          exit 0
