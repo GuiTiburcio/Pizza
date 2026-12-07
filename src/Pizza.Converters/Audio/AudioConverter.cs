@@ -81,6 +81,11 @@ public sealed class AudioConverter(string id) : IConverter
 
             var flac = new AudioConverter("audio.flac");
             var target = Core.Conversions.AudioPlan.Target("flac", OriginalLossless, reader.Info.SampleRate, reader.Info.Channels, reader.Info.Bits);
+            if (!FlacStores((uint)target.Rate, (uint)target.Channels))
+            {
+                return 0;
+            }
+
             pcm = MediaFoundation.CreateMediaType();
             SetPcm(pcm, (uint)target.Rate, (uint)target.Channels, (uint)target.Bits);
             PrepareAlacReader(reader, pcm);
@@ -132,6 +137,7 @@ public sealed class AudioConverter(string id) : IConverter
         var appleAlac = Format == "m4a" && options["bitrate"] == "lossless";
         // FLAC tem layouts próprios; o sink Windows não oferece um canal discreto com máscara customizada.
         if (Format == "flac" && reader.Info.IsAlac && channels is 4 or 7 or 8) return "UNSUPPORTED";
+        if (Format == "flac" && !FlacStores(rate, channels)) return "UNSUPPORTED";
         // Limites do encoder nativo (native/Pizza.Alac): fora deles o pedido é inviável, não o arquivo corrompido.
         if (appleAlac && (rate is < 8000 or > 384000 || bits is not (16 or 24))) return "UNSUPPORTED";
         var wave = Format == "wav" ? new WaveHeaderStream(destination) : null;
@@ -240,6 +246,13 @@ public sealed class AudioConverter(string id) : IConverter
             MediaFoundation.Release(pcm);
         }
     }
+
+    /// <summary>
+    /// O que o quadro FLAC consegue guardar: até 8 canais e 655.350 Hz e, acima de 65.535 Hz, só múltiplos de 10. Fora
+    /// disso, o codificador do Windows recusa ou, pior, aceita o formato e nunca termina a gravação (TST-03).
+    /// </summary>
+    private static bool FlacStores(uint rate, uint channels) =>
+        channels is >= 1 and <= 8 && (rate is >= 1 and <= 65_535 || (rate is > 65_535 and <= 655_350 && rate % 10 == 0));
 
     private Guid Container() => Format switch
     {

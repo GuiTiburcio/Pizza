@@ -6,6 +6,9 @@ namespace Pizza.Converters.Audio;
 /// </summary>
 internal sealed class AudioReader : IDisposable
 {
+    // Adendo de 04/12/2026 ao ADR-035: abaixo disto, poucos KB declaram horas de áudio e viram dezenas de MB na saída.
+    private const int MinSampleRate = 1000;
+
     private readonly nint _stream;
     private readonly nint _byteStream;
     private AlacChannelLayout? _decodedLayout;
@@ -36,7 +39,12 @@ internal sealed class AudioReader : IDisposable
             return null;
         }
 
-        var stream = HandleStream.Create(source);
+        if (BlankTagStream.Wrap(source) is not { } clean)
+        {
+            return null;
+        }
+
+        var stream = HandleStream.Create(clean);
         nint byteStream = 0, reader = 0;
         try
         {
@@ -135,6 +143,7 @@ internal sealed class AudioReader : IDisposable
                     var isAlac = subtype == MediaFoundation.Alac || subtype == MediaFoundation.Mpeg4Alac;
                     var duration = MediaFoundation.DurationOf(reader);
                     info = new AudioInfo(duration / 10_000, (int)UInt(type, MediaFoundation.SampleRate), (int)UInt(type, MediaFoundation.Channels), (int)UInt(type, MediaFoundation.BitsPerSample), UInt(type, MediaFoundation.ChannelMask), isAlac, isAlac ? MediaFoundation.AlacLayoutTag(type) : 0);
+                    if (info.Value.SampleRate < MinSampleRate) return null;
                     if (isAlac && info.Value.Channels > 2 && AlacChannelLayout.FromTag(info.Value.Channels, info.Value.AlacLayoutTag) is null) return null;
                 }
             }
