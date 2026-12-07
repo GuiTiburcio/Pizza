@@ -92,15 +92,25 @@ public sealed class DocumentTests : IDisposable
         // ODT (WORKER_CRASHED), com ou sem macro. A falha é uma corrida, por isso a repetição. Com o documento ainda
         // aberto, o motor não apaga a própria pasta: quem apaga a cópia é o residente, quando o processo sai.
         var engine = Engine();
+        var document = Odt("Documento de texto.");
         for (var i = 0; i < 6; i++)
         {
-            var result = engine.Run(Write($"ata{i}.odt", Odt("Documento de texto.")), "document.pdf", "pdf");
+            var result = engine.Run(Write($"ata{i}.odt", document), "document.pdf", "pdf");
 
             Assert.Null(result.ErrorCode);
             Assert.Equal("%PDF-", Encoding.ASCII.GetString(File.ReadAllBytes(Path.Combine(_folder, $"ata{i}.pdf")).AsSpan(0, 5)));
+            AssertNoCopy(document);
         }
+    }
 
-        Assert.Empty(Directory.GetFiles(DocumentEngine.WorkFolder(Profile), "entrada", SearchOption.AllDirectories));
+    /// <summary>Nenhum arquivo na pasta do AppContainer tem o conteúdo do documento, seja qual for o nome ou a pasta.</summary>
+    private static void AssertNoCopy(byte[] document)
+    {
+        var work = DocumentEngine.WorkFolder(Profile);
+        var copies = new DirectoryInfo(work).EnumerateFiles("*", new EnumerationOptions { RecurseSubdirectories = true, AttributesToSkip = 0, IgnoreInaccessible = true })
+            .Where(file => file.Exists && file.Length == document.Length && File.ReadAllBytes(file.FullName).AsSpan().SequenceEqual(document))
+            .Select(file => Path.GetRelativePath(work, file.FullName));
+        Assert.Empty(copies);
     }
 
     [JumboFact]

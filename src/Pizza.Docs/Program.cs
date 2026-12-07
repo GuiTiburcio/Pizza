@@ -97,6 +97,14 @@ internal static class Program
 
         Directory.CreateDirectory(Path.Combine(profile, "user"));
         File.WriteAllText(Path.Combine(profile, "user", "registrymodifications.xcu"), LockedProfile);
+
+        // O LibreOffice guarda outra cópia do documento na pasta temporária e só a apaga ao fechá-lo, o que aqui não
+        // acontece. Dentro da pasta do job, ela some junto quando o residente a apaga.
+        var temporary = Path.Combine(folder, "temp");
+        Directory.CreateDirectory(temporary);
+        Environment.SetEnvironmentVariable("TMP", temporary);
+        Environment.SetEnvironmentVariable("TEMP", temporary);
+
         if (!LibreOfficeKit.Start(engine, new Uri(profile).AbsoluteUri))
         {
             return false;
