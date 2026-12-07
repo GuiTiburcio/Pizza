@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "radial",
+  "description": "Disco radial do Pizza: só recebe estado do núcleo, escolhe uma conversão por ID e move a própria janela. Nenhum acesso a arquivo, shell, rede, área de transferência ou atalho global.",
+  "windows": ["radial"],
+  "platforms": ["windows"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-start-dragging",
+    "allow-estado-do-menu",
+    "allow-escolher",
+    "allow-cancelar"
+  ]
+}
