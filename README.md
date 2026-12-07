@@ -1,24 +1,23 @@
 <div align="center">
 
-![Pizza: menu de vidro aberto sobre fachada.jpg, com as abas Imagem, PDF, Docs e Áudio, a faixa de qualidade do WEBP e a fatia WEBP em destaque; o arquivo vira fachada.webp](docs/3-design/imagens/pizza-capa.svg)
+# Pizza
 
-[![CI](https://github.com/GuiTiburcio/Pizza/actions/workflows/ci.yml/badge.svg)](https://github.com/GuiTiburcio/Pizza/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/GuiTiburcio/Pizza/actions/workflows/codeql.yml/badge.svg)](https://github.com/GuiTiburcio/Pizza/actions/workflows/codeql.yml)
-![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
-![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
-[![GPL-3.0](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue)](LICENSE)
+![Pizza: menu circular animado, com abas Imagem, PDF, Docs e Áudio, escolha de qualidade e conversão de fachada.jpg para WEBP](docs/3-design/imagens/pizza-capa.svg)
 
-**Ctrl + arrastar. Solte onde estiver. Clique no formato.**
+**Converta arquivos num gesto.**
+
+Ctrl + arrastar. Solte onde estiver. Clique no formato.
+
+**Prévia de desenvolvimento** · Windows 10 e 11 · .NET 10 · [GPL-3.0](LICENSE)
+
+[![CI da main](https://github.com/GuiTiburcio/Pizza/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GuiTiburcio/Pizza/actions/workflows/ci.yml)
+[![CodeQL da main](https://github.com/GuiTiburcio/Pizza/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/GuiTiburcio/Pizza/actions/workflows/codeql.yml)
+
+**[Baixar prévia](https://github.com/GuiTiburcio/Pizza/releases)** · [Instalação](docs/5-operacao/INSTALACAO.md) · [Como usar](docs/5-operacao/USO.md) · [Dossiê](docs/3-design/dossie/README.md)
+
+[Como funciona](#como-funciona) · [Formatos](#formatos-desta-prévia) · [Edições](#duas-edições-brotinho-e-jumbo) · [Privacidade](#processamento-local) · [Desenvolvimento](#experimentar-e-desenvolver)
 
 *Afinal, tudo acaba em pizza.*
-
-*"A perfeição não é alcançada quando não há mais nada a ser incluído. A perfeição é alcançada quando não há mais nada a ser retirado."* — Antoine de Saint-Exupéry
-
-Conversor de arquivos para Windows com menu circular, processamento local e arquivo original preservado.
-
-[![Baixar a prévia](https://img.shields.io/github/v/release/GuiTiburcio/Pizza?include_prereleases&label=baixar%20pr%C3%A9via&color=2F6BFF&style=for-the-badge)](https://github.com/GuiTiburcio/Pizza/releases)
-
-[Baixar](https://github.com/GuiTiburcio/Pizza/releases) · [Instalar](docs/5-operacao/INSTALACAO.md) · [Guia de TI](docs/5-operacao/TI-GPO.md) · [Como usar](docs/5-operacao/USO.md) · [Dossiê e design](docs/3-design/dossie/README.md) · [Documentação](docs/README.md) · [Próximas etapas](docs/1-produto/ROADMAP.md)
 
 </div>
 
@@ -32,6 +31,17 @@ O projeto está em **prévia de desenvolvimento**. Há conversores de Imagem, op
 
 <p align="center"><img src="docs/3-design/imagens/fluxo.svg" alt="Fluxo do Pizza em seis passos, alternando tema claro e escuro: seleciona fachada.jpg, segura Ctrl e arrasta, o disco abre na aba Imagem, passa o mouse na fatia PNG, solta e abrem as opções, escolhe e converte, e fachada.png aparece ao lado do original" width="100%"></p>
 
+**Referência do Dossiê:** a animação ilustra o fluxo completo em 14 segundos por tema (28 segundos para o ciclo claro e escuro). É uma referência de design, não uma gravação da prévia. As fatias e abas desativadas da referência não representam o catálogo atual.
+
+[Ver fluxo em tamanho original](docs/3-design/imagens/fluxo.svg) · [Ver Dossiê](docs/3-design/dossie/README.md)
+
+<details>
+<summary>Ver captura estática do menu</summary>
+
+![Menu do Pizza em uma captura estática](docs/3-design/imagens/menu.png)
+
+</details>
+
 1. Abra o Pizza; ele fica na bandeja do Windows.
 2. Segure **Ctrl** e comece a arrastar uma imagem no Explorer ou na área de trabalho.
 3. Solte o mouse **onde estiver**. A Pizza continua aberta para você clicar no formato. Soltar diretamente numa fatia também funciona.
@@ -39,6 +49,12 @@ O projeto está em **prévia de desenvolvimento**. Há conversores de Imagem, op
 5. Escolha as opções, quando houver, e confirme. **Esc** cancela; depois da soltura, clicar em outro aplicativo também fecha o menu.
 
 O cartão de resultado permite abrir a saída ou mostrá-la na pasta. O menu do ícone dá acesso a **Arquivos...**, com o histórico da sessão, e **Sair**.
+
+## Identidade visual
+
+![Paleta do Dossiê: destaque azul, texto, texto secundário, fatia e miolo](docs/3-design/imagens/paleta-readme.svg)
+
+Liquid Glass adaptado ao Windows: vidro translúcido, temas claro e escuro, Segoe UI Variable e movimentos curtos com opção de reduzir animações. Os tokens da paleta são os mesmos da referência de design; as opacidades e interações estão documentadas no [Dossiê](docs/3-design/dossie/README.md).
 
 ## Formatos desta prévia
 
@@ -52,7 +68,23 @@ O cartão de resultado permite abrir a saída ou mostrá-la na pasta. O menu do 
 
 O catálogo omite conversões para o mesmo formato quando não há operação correspondente. GIFs são tratados como imagem estática nesta etapa. HEIC, BMP e vídeo ficam fora desta prévia. Juntar PDFs aceita várias entradas; isso não representa conversão genérica em lote. DOCX → Markdown continua planejado. DOCX/XLSX/PPTX → PDF depende do motor opcional do Pizza Jumbo, separado do Brotinho.
 
-**Validação de Áudio:** os [testes do PR #84](https://github.com/GuiTiburcio/Pizza/pull/84) preservam integralmente o PCM ALAC nos casos de pacote completo/parcial, silêncio final, 16/24 bits e mono/estéreo/seis canais. Uma hora de áudio converteu em 94,77 s na CI, com hash do PCM preservado na releitura. O [PR #95](https://github.com/GuiTiburcio/Pizza/pull/95) exige confirmação antes de usar bitrate menor. Isso não substitui a matriz manual do candidato de lançamento nem valida todas as combinações de efeitos e conversões com perda; ver [critérios do Brotinho](docs/4-entrega/BROTINHO-LANCAMENTO.md).
+<details>
+<summary>Validação técnica de Áudio</summary>
+
+os [testes do PR #84](https://github.com/GuiTiburcio/Pizza/pull/84) preservam integralmente o PCM ALAC nos casos de pacote completo/parcial, silêncio final, 16/24 bits e mono/estéreo/seis canais. Uma hora de áudio converteu em 94,77 s na CI, com hash do PCM preservado na releitura. O [PR #95](https://github.com/GuiTiburcio/Pizza/pull/95) exige confirmação antes de usar bitrate menor. Isso não substitui a matriz manual do candidato de lançamento nem valida todas as combinações de efeitos e conversões com perda; ver [critérios do Brotinho](docs/4-entrega/BROTINHO-LANCAMENTO.md).
+
+</details>
+
+## Duas edições: Brotinho e Jumbo
+
+O Pizza é pensado em duas edições, que compartilham o mesmo código. Por enquanto só existem [prévias de desenvolvimento](https://github.com/GuiTiburcio/Pizza/releases); nenhuma edição tem versão de lançamento.
+
+| Edição | O que reúne | Situação |
+| --- | --- | --- |
+| **Pizza Brotinho** | Imagem, PDF, documentos simples (DOCX → TXT/HTML, XLSX → CSV) e Áudio, tudo com o próprio código e bibliotecas embutidas | Prévia de desenvolvimento; [critérios de lançamento](docs/4-entrega/BROTINHO-LANCAMENTO.md) em aberto |
+| **Pizza Jumbo** | Tudo do Brotinho, mais o motor de documentos embutido, isolado e sem rede, para conversões como DOCX/XLSX/PPTX → PDF | Em validação; vídeo apenas planejado para a v1.x |
+
+A divisão está no [ADR-039](docs/2-decisoes/039-formatos-por-pacote-e-fatias-incompativeis.md) e nas [SPECS](docs/1-produto/SPECS.md).
 
 **Portfólio:** o código, os testes, o [dossiê](docs/3-design/dossie/README.md) e os PRs mostram a evolução do projeto. Recursos planejados não são apresentados como entregues. As versões para [macOS e Linux](docs/1-produto/PORTABILIDADE.md) ainda estão no roteiro, sem data prometida.
 
@@ -67,6 +99,8 @@ O catálogo omite conversões para o mesmo formato quando não há operação co
 Requisitos e limites estão nas [SPECS](docs/1-produto/SPECS.md). Recursos futuros descritos ali não representam funcionalidades já entregues; veja o [roteiro](docs/1-produto/ROADMAP.md).
 
 ## Experimentar e desenvolver
+
+[Documentação](docs/README.md) · [Guia de TI e GPO](docs/5-operacao/TI-GPO.md) · [Roadmap](docs/1-produto/ROADMAP.md)
 
 Os builds de desenvolvimento são produzidos pelo [GitHub Actions](https://github.com/GuiTiburcio/Pizza/actions/workflows/ci.yml). Abra uma execução bem-sucedida e baixe o artefato **pizza-win-x64**. Consulte os [requisitos e o preparo do Worker](docs/5-operacao/USO.md).
 
@@ -120,13 +154,13 @@ O link e o autor do vídeo ainda não foram identificados. Quando eu localizar a
 | Apoio ao planejamento, design e desenvolvimento | [Claude / Claude Design](https://claude.ai/) |
 | Apoio ao desenvolvimento, testes, revisão de código e organização do repositório | [Codex / OpenAI](https://github.com/openai/codex) |
 
-Claude e Codex são as ferramentas de IA utilizadas na construção do projeto. As contribuições assistidas pelo Codex também recebem crédito de coautoria nos commits correspondentes.
+As contribuições assistidas por Claude e Codex recebem os créditos correspondentes quando registrados nos commits. As decisões de produto e a aprovação de integração permanecem com o mantenedor.
 
 ## Dossiê e demonstração
 
 O [**Pizza — Dossiê do Projeto**, criado no Claude Design](https://claude.ai/artifact/LMrbTPnaY6EbVK1UPjcVDs#page-dcb81aee8d83), reúne a referência visual do projeto. As [pranchas do dossiê](docs/3-design/dossie/README.md) também estão neste repositório, sem precisar de login no Claude. O que foi descartado no caminho, e por quê, está em [ideias descartadas](docs/7-melhoria/ideias-descartadas/README.md).
 
-Uma demonstração prática em vídeo está planejada e será adicionada quando estiver pronta.
+Uma demonstração prática em vídeo e uma simulação interativa no navegador estão planejadas, sem data prometida. Consulte o [plano GitHub Pages](docs/3-design/DEMO-GITHUB-PAGES.md).
 
 ## Contribuição e licença
 
