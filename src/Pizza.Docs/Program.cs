@@ -41,14 +41,14 @@ internal static class Program
     {
         // PRIV-05 (ADR-032): sem dump nem relatório do Windows.
         CrashReporting.Suppress();
-        if (args is not ["--in", var input, "--out", var output, "--engine", var engine, "--work", var work, "--idle", var idle])
+        if (args is not ["--in", var input, "--out", var output, "--engine", var engine, "--work", var work, "--job", var job, "--idle", var idle])
         {
             return InvalidArguments;
         }
 
         using var reader = OpenHandle(long.Parse(input, CultureInfo.InvariantCulture), FileAccess.Read);
         using var writer = OpenHandle(long.Parse(output, CultureInfo.InvariantCulture), FileAccess.Write);
-        var folder = Path.Combine(work, Guid.NewGuid().ToString("N"));
+        var folder = Path.Combine(work, job);
         try
         {
             if (!StartEngine(engine, work, folder))
@@ -205,7 +205,7 @@ internal static class Program
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            // O residente limpa as pastas que sobrarem ao abrir.
+            // O LibreOffice ainda segura o documento: o residente apaga a pasta assim que este processo sai.
         }
     }
 
