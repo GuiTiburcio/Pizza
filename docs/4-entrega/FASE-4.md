@@ -23,7 +23,7 @@ A 4b (faixa de níveis e vidro no painel) mexe nesses dois arquivos. Separá-los
 
 ## Etapa 4b — base do painel
 
-Continuidade após a etapa 2 do Dossiê (PR #43): [ADR-027 — faixa de níveis](../2-decisoes/027-faixa-de-niveis.md). A retenção do último formato foi escolhida pelo mantenedor em 11/11/2026. O estado da faixa pode ser testado separadamente; sua presença na interface, navegação e confirmação de conversão ainda dependem da integração visual.
+Continuidade após a etapa 2 do Dossiê (PR #43): [ADR-027 — faixa de níveis](../2-decisoes/027-faixa-de-niveis.md). A retenção do último formato foi escolhida pelo mantenedor em 11/11/2026. A integração visual foi concluída em 11/11/2026 ([ADR-027 — faixa e bolha](../2-decisoes/027-faixa-de-niveis-e-bolha-de-vidro.md), PRs #46, #47 e #49).
 
 - O painel lê o tema dos aplicativos do Windows a cada abertura; se a leitura falhar, usa o tema claro.
 - Cantos: 28 px no painel e 12 px nas opções e botões, escalados com o DPI do monitor.

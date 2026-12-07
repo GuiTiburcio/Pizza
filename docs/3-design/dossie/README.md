@@ -1,6 +1,35 @@
 # Dossiê do projeto
 
-**[Abrir o artefato original no Claude Design](https://claude.ai/artifact/LMrbTPnaY6EbVK1UPjcVDs#page-dcb81aee8d83)** (exige login no Claude). As imagens abaixo são as mesmas pranchas, exportadas para quem não usa o Claude. O texto consolidado do planejamento está em [PIZZA-PROJETO.md](../../1-produto/PIZZA-PROJETO.md).
+**[Abrir o artefato original no Claude Design](https://claude.ai/artifact/LMrbTPnaY6EbVK1UPjcVDs#page-dcb81aee8d83)** (exige login no Claude). As imagens abaixo são exportações antigas das pranchas, para quem não usa o Claude. O texto consolidado do planejamento está em [PIZZA-PROJETO.md](../../1-produto/PIZZA-PROJETO.md).
+
+## O Dossiê hoje (04/12/2026)
+
+O artefato tem 42 pranchas, unidas por assunto e conferidas com a `main` (`d30d899`). **As imagens desta página são de 10 e 11/11/2026** e ainda não foram exportadas de novo: use-as como histórico e o artefato como referência atual.
+
+| Seção | Pranchas |
+| --- | --- |
+| 0 · Capa | Main |
+| 1 · Produto, escopo e sistema visual | MKT-1, MKT-2, ESC-1, PKG-1, DES-1, Ref-Imagem, MOT-1, BRD-1 |
+| 2 · Arquitetura, segurança e LGPD | ARQ-1, SEG-1, LGPD-1 |
+| 3 · TI, engenharia e decisões | TI-1, ENG-0, DEC-1, ENG-1 a ENG-4 |
+| 4 · Fluxos, um após o outro | 4.1 Fluxo-1, 4.2 Fluxo-Menu, 4.3 Fluxo-Painel, 4.4 Fluxo-Avisos, 4.5 Fluxo-Imagem (proposta), 4.6 Fluxo-PDF, 4.7 Fluxo-Audio, 4.8 WF-6 Configurações (proposta), 4.9 DOC-1 |
+| 5 · Aparência e tema (proposta) | 5B-2, NEO-1 |
+| 6 · Medidas para o código | WF-1, WF-2 |
+| 7 · Conceitos novos e catálogo (proposta) | 7.1 SHD-1, 7.2 CRY-1, 7.3 PQ-1, 7.4 SEN-1, 7.5 RE-1, 7.6 AGI-1, 7.7 CMP-1, 7.8 BRJ-1, 7.9 EVO-1, 7.10 CAT-1 |
+
+Códigos antigos, citados em ADRs e documentos:
+
+| Código antigo | Onde está hoje |
+| --- | --- |
+| 4B-1, 4B-2, 4B-4, MOV-1, Ref-Barra-Abas, Ref-Texto-Fatias | Fluxo-Menu |
+| 4B-3, 4B-5, 4D-1, WF-3 | Fluxo-Painel |
+| 4C-1 a 4C-3, 4D-2, WF-4, WF-5 | Fluxo-Avisos |
+| 5B-1, 5B-3, 6A-2, APR-1 | 5B-2 |
+| 6A-1, 6A-3, 6B-1 | Fluxo-PDF |
+| AU-1 a AU-5 | Fluxo-Audio |
+| CAT-1 a CAT-10 | CAT-1 |
+
+## Histórico: as pranchas do planejamento
 
 Pranchas do planejamento do Pizza, feitas antes do código, em 08/11/2026 e 09/11/2026. Elas mostram:
 

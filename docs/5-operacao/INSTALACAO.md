@@ -27,7 +27,7 @@ A tela de Configuração chega na Fase 8. Por enquanto:
 | --- | --- |
 | Tema claro ou escuro | O Pizza segue o tema dos aplicativos do Windows (Configurações › Personalização › Cores). |
 | Vidro transparente | Segue "Efeitos de transparência" do Windows. Desligado, o menu fica sólido. |
-| Animações | Seguem "Efeitos de animação" do Windows (Configurações › Acessibilidade › Efeitos visuais). Para forçar, crie a variável de ambiente do usuário `PIZZA_ANIMATIONS` com `always`, `windows` (padrão) ou `never`, e reabra o Pizza. |
+| Animações | Ligadas por padrão, mesmo com os efeitos de animação do Windows desligados ([ADR-015](../2-decisoes/015-opcao-de-animacoes.md)). Para mudar, crie a variável de ambiente do usuário `PIZZA_ANIMATIONS` com `always` (padrão), `windows` (segue Configurações › Acessibilidade › Efeitos visuais) ou `never`, e reabra o Pizza. |
 | Abrir com o Windows | Ainda não é automático. Crie um atalho para o `Pizza.exe` na pasta que abre com **Win + R** › `shell:startup`. |
 
 Em `%LOCALAPPDATA%\Pizza`, o Pizza mantém registros técnicos em `logs`, sem nome nem conteúdo de arquivo, guardados por até 30 dias, e o diário protegido dos temporários usados para limpeza segura. O histórico de conversões existe apenas durante a sessão. O motor opcional do Pizza Jumbo também usa seu diretório de AppContainer para arquivos de trabalho, perfis e um perfil-modelo; esse estado não deve ser confundido com os logs do Brotinho.
