@@ -1,5 +1,7 @@
 # Documentação do Pizza
 
+Para uma visão única do projeto, com o que está verificado, proposto ou bloqueado, comece pelo [Dossiê do Projeto](DOSSIE.md). Ele fica fora das pastas numeradas por ser a porta de entrada da cascata; os handoffs das ondas ficam em [`handoffs/`](handoffs/W00-CLAUDE-DOSSIE.md).
+
 Este é o mapa da documentação. As pastas são numeradas na ordem em que o projeto é pensado: primeiro **o que** se constrói, depois **por que** cada escolha foi feita, **como** parece, **quando** entrega, **como se usa**, **como se protege** e **como melhora**.
 
 ```text
