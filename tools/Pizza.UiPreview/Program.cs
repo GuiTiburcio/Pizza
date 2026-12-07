@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Pizza.Core.Conversions;
+using Pizza.Core.Ipc;
 using Pizza.Core.Notifications;
 using static Pizza.App.Interop.GdiPlus;
 
@@ -25,6 +26,12 @@ internal static partial class DiscRenderer
                 var theme = dark ? "escuro" : "claro";
                 Render(Path.Combine(folder, $"bitrate-{theme}-{dpi}.png"), 380, 148, dpi,
                     g => DrawCard(g, new CardFrame(NotificationKind.Confirmation, "Confirmar qualidade", history.Find(1)!.Message!, 0, 0, "", false), 380, 148));
+                foreach (var code in new[] { "LOCKED", "PASSWORD", "LIMIT_EXCEEDED" })
+                {
+                    Render(Path.Combine(folder, $"erro-{code}-{theme}-{dpi}.png"), 380, 148, dpi,
+                        g => DrawCard(g, new CardFrame(NotificationKind.Error, "Não foi possível converter", $"Contrato de prestação de serviços 2026 assinado.pdf → Texto\n{ConversionMessages.For(code)}", 0, 0, "", false), 380, 148));
+                }
+
                 Render(Path.Combine(folder, $"arquivos-{theme}-{dpi}.png"), FilesPanelState.Width, files.Height, dpi,
                     g => DrawFiles(g, files, history.Items, FilesPanelState.Width, files.Height));
             }

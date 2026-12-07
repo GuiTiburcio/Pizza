@@ -29,6 +29,12 @@ public static class NotificationCardLayout
     public const int ProgressTextTop = 76;
     public const int ProgressBarTop = 100;
 
+    /// <summary>Erro: o arquivo numa linha e, embaixo, até duas linhas só para o motivo (FR-42).</summary>
+    public const int ErrorFileTop = 33;
+    public const int ErrorFileHeight = 17;
+    public const int ErrorReasonTop = 50;
+    public const int ErrorReasonHeight = 34;
+
     /// <summary>ADR-029: continuar, pausar e parar, ao lado do título; o desenho tem 32 px dentro do alvo de 44 px.</summary>
     public const int ControlSize = 44;
 

@@ -35,6 +35,20 @@ public class ConverterCatalogTests
         Assert.Equal(accepted, ConverterCatalog.Find(id)!.Accepts(paths));
     }
 
+    [Theory]
+    [InlineData("pdf.merge", new[] { "a.pdf", "b.pdf" }, null)]
+    [InlineData("pdf.merge", new[] { "a.pdf" }, "2 ou mais PDFs")]
+    [InlineData("pdf.rotate", new[] { "a.pdf", "b.pdf" }, "um por vez")]
+    [InlineData("image.png", new[] { "a.jpg", "b.jpg" }, "um por vez")]
+    [InlineData("pdf.merge", new[] { "a.jpg" }, "Vários em 1")]
+    [InlineData("pdf.rotate", new[] { "a.jpg" }, "Todas as páginas")]
+    [InlineData("document.txt", new[] { "a.pdf", "b.pdf" }, "Só o texto")]
+    public void Fatia_apagada_so_fala_da_quantidade_quando_o_tipo_serve(string id, string[] paths, string? caption)
+    {
+        // FR-30 com a emenda da ADR-033; para outro tipo de arquivo, a descrição não muda até a escolha (ADR-039).
+        Assert.Equal(caption, ConverterCatalog.Find(id)!.UnavailableCaption(paths));
+    }
+
     [Fact]
     public void Csv_numera_as_planilhas_so_quando_ha_mais_de_uma()
     {

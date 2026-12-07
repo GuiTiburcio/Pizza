@@ -250,7 +250,7 @@ internal static unsafe partial class Overlay
 
         // FR-30 com a emenda da ADR-033: fatias que não valem para o que foi arrastado ficam esmaecidas; com vários
         // PDFs e o Juntar na faixa, ela mostra a ordem em que vão ficar (prancha 6A-1).
-        var unavailable = _files is { } dragged ? slices.Select(slice => !slice.Accepts(dragged.Paths)).ToArray() : null;
+        var unavailable = _files is { } dragged ? slices.Select(slice => slice.UnavailableCaption(dragged.Paths)).ToArray() : null;
         var merging = _files is { Count: > 1 } many && Usable(many);
         var order = merging && Strip.Converter is { Merges: true } ? MergeOrder.Chips(_files!.Value.Paths) : null;
         var frame = new DiscFrame(
