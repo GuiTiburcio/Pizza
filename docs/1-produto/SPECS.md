@@ -138,6 +138,7 @@ Decisões das rodadas de alinhamento de 08/11/2026. **Onde houver conflito, esta
 | FR-20 (Fase 4d) | Na Resolução em porcentagem, o painel usa uma régua de 20% a 100% (100% é o original), com qualquer valor inteiro e uma caixa editável ao lado do título; o pino é a bolha de vidro. O esquema aceita "original" ou de "20" a "99", validado também no Worker. A faixa de níveis mantém Original, 75% e 50% | 030 |
 | FR-03, FR-30 (menu por arquivo) | Numa aba com alguma conversão para o arquivo, aparecem só as fatias que servem a ele, em voltas de seis; a aba Docs é única. As demais abas seguem no scroll com as fatias apagadas; escolher uma delas não converte e a descrição da fatia vira "Experimente a aba Y", com a primeira aba que converte o arquivo, e o menu continua aberto. No Pizza Brotinho, fatias do motor de documentos não aparecem. Substitui o pedido de 13/11/2026 de mostrar tudo desabilitado | 039 |
 | Personalizar a pizza (Fase 8) | Em Configurações, nos dois pacotes: ligar e desligar abas e fatias e mudar a ordem. Padrão: tudo ligado | 039 |
+| FR-33, SEC-77 e SEC-78 (novos) | "Proteger arquivo de saída": pôr senha numa saída em PDF cujo original não tinha. Vem desligada, com uma senha só e sem recuperação. Em Juntar e Word para PDF, que não têm opções, o botão direito passa a abrir um painel só com essa linha (ajusta o FR-21 e o ADR-025). Contêiner criptografado para os outros formatos fica para depois. Sem código em 04/12/2026 | 050 |
 | NFR-01 | A meta de 20 MB vale para a **memória privada** do residente, a coluna Memória do Gerenciador de Tarefas. O conjunto de trabalho total também conta DLLs do Windows compartilhadas com o Explorer (shell32, windows.storage, combase), exigidas pelo arrastar e soltar em qualquer linguagem. Medição de 10/11/2026, em repouso: 7,8 MB privados e 24 MB de conjunto de trabalho. A Fase 5 mede também com o menu aberto | — |
 
 ---
@@ -246,7 +247,7 @@ O Pizza é uma **ferramenta** que roda no computador do cliente. Quem decide con
 | ID | Requisito | Critério de aceite |
 | --- | --- | --- |
 | FR-20 | Soltar numa fatia com opções DEVE converter com o nível marcado na faixa, que é o padrão se a roda não o mudou (ADR-027). O botão direito na fatia abre o painel (WF-3) já com o padrão marcado | No painel, Enter converte sem nenhuma outra escolha |
-| FR-21 | Conversões sem opções DEVEM começar ao soltar | TIFF, GIF, Juntar e Word não abrem painel |
+| FR-21 | Conversões sem opções DEVEM começar ao soltar | TIFF, GIF, Juntar e Word não abrem painel ao soltar. Exceção do FR-33: em Juntar e Word para PDF, o botão direito abre um painel só com "Proteger arquivo de saída" |
 | FR-22 | "Usar sempre estas opções" DEVE pular o painel nas próximas vezes | Desfazível em Configurações › Qualidade |
 | FR-23 | O painel DEVE ter a opção "Manter metadados", desmarcada por padrão | Ver PRIV-30 |
 | FR-24 | PDF com senha DEVE mostrar um campo de senha no painel | Ver SEC-70 |
@@ -255,6 +256,7 @@ O Pizza é uma **ferramenta** que roda no computador do cliente. Quem decide con
 | FR-27 | Se o nome existir, DEVE usar `a (1).png`, `a (2).png`…; NUNCA sobrescrever | Teste com 3 conflitos seguidos |
 | FR-28 | Vários arquivos arrastados juntos DEVEM ser convertidos em lote, com as mesmas opções | 10 JPG → 10 PNG, um toast só |
 | FR-29 | Cancelar no toast de progresso DEVE parar o job e apagar o temporário | Nenhum resto na pasta |
+| FR-33 | O painel DEVE oferecer "Proteger arquivo de saída", desligado por padrão, nas saídas em PDF. Nos formatos que não guardam senha, a linha DEVE aparecer desligada, com o motivo e, se houver, a conversão em PDF | Ver SEC-77, SEC-78 e ADR-050 |
 
 ### 5.3 Conversões do MVP e das versões seguintes
 
@@ -391,6 +393,8 @@ O teto de saída é conferido também pelo residente, inclusive após o encerram
 | SEC-74 | Comprimir, Girar, Dividir e Juntar DEVEM manter a proteção na saída (mesma senha, AES-256; nunca RC4) | A saída pede a mesma senha |
 | SEC-75 | Se o destino não suporta senha (JPG, PNG, DOCX), o painel DEVE avisar "a saída ficará sem proteção" e exigir confirmação explícita | Sem confirmação, nada é convertido |
 | SEC-76 | PDFs de saída DEVEM ser reescritos por inteiro (sem salvamento incremental) e sem JavaScript, `OpenAction`, `AA`, `Launch`, `SubmitForm`, `EmbeddedFiles` e `RichMedia`. Se a origem tinha algo disso, o painel avisa. "Manter conteúdo ativo" é opcional e bloqueável (POL-14) | PDF com JS e anexo gera saída sem esses objetos (TST-22) |
+| SEC-77 | A senha nova DEVE ser digitada duas vezes e não pode ser vazia; com menos de 12 caracteres, o painel avisa sem impedir. O painel DEVE dizer, antes de converter, que não há recuperação | Senhas diferentes ou vazias mantêm "Converter e proteger" desativado |
+| SEC-78 | O PDF protegido pelo Pizza DEVE usar AES-256, com a senha de dono igual à de abrir e nunca vazia | A saída não abre sem a senha em dois leitores de PDF e passa no `qpdf --check` com ela |
 
 ### 6.8 Atualização
 
@@ -686,7 +690,7 @@ O Provimento nº 134/2022 (LGPD nas serventias) continua como base das obrigaç�
 | FR-20–29, FR-40–42, PRIV-10–18, PRIV-30–32, SEC-40–46 | F3 · Motor de conversores | TST-02, TST-03, TST-08, TST-09, TST-14, TST-21, TST-25 |
 | NFR-06, NFR-08 | F4 · Visual | Checklist manual |
 | NFR-01–05, PRIV-02–05 | F5 · Medir e endurecer | Benchmarks, TST-13, TST-20, **TST-28** |
-| SEC-70–76 | F6 · Aba PDF | TST-02, TST-03, TST-22 |
+| FR-33, SEC-70–78 | F6 · Aba PDF | TST-02, TST-03, TST-22 |
 | SEC-28, SEC-58, SEC-60–66 | F7 · Aba Documento | TST-12, TST-16, TST-18 |
 | FR-50–73, SEC-50–57, SEC-80–84, PRIV-20–24, POL-*, §11, §13 | F8 · Produto | TST-07, TST-15, TST-17, TST-23, TST-24, TST-28 |
 
