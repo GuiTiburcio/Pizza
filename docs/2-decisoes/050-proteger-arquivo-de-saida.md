@@ -1,6 +1,6 @@
 # ADR-050 — Proteger o arquivo de saída com senha
 
-- **Status:** Aceita pelo mantenedor em 04/12/2026. Sem código. Complementa o ADR-033 (PDF com QPDF e PDFium) e a §6.7 da SPECS.
+- **Status:** Aceita pelo mantenedor em 04/12/2026. Sem código. Complementa o ADR-033 (PDF com QPDF e PDFium) e a §6.7 da SPECS. Ajusta o ADR-025 em um ponto: o botão direito em Juntar e Word para PDF.
 - **Data:** 2026-12-04
 
 ## Contexto
@@ -9,11 +9,12 @@ A SPECS já trata o PDF que **chega** com senha (FR-24, FR-25 e SEC-70 a SEC-75)
 
 Hoje o app não tem nenhuma das duas partes. Um PDF protegido recebe o erro `PASSWORD`.
 
-O desenho está no Dossiê: Fluxo-Protecao (ao vivo), SEN-1 (doze estados) e SEN-2 (formatos e critérios de aceite).
+O desenho está no Dossiê: Fluxo-Protecao (ao vivo), SEN-1 (estados da tela) e SEN-2 (formatos e critérios de aceite).
 
 ## Decisão
 
 - **Opção "Proteger arquivo de saída":** última linha do painel de opções, com a descrição "Adicionar criptografia e senha". Vem desligada. Soltar direto na fatia continua convertendo sem senha (FR-20, FR-21).
+- **Juntar e Word para PDF:** não têm opções e hoje não abrem painel (FR-21). Neles, o botão direito passa a abrir um painel só com a linha da proteção. Soltar ou clicar na fatia continua convertendo direto, sem senha. As outras conversões sem opções, como TIFF e GIF, não mudam.
 - **Só PDF, por enquanto:** vale para toda saída em PDF, com a senha do próprio formato em AES-256, pela QPDF que já vem no app. A pessoa não escolhe algoritmo, e RC4 nunca é usado (SEC-74).
 - **Formato que não guarda senha:** a linha aparece desligada, com o motivo. Se o arquivo também pode virar PDF, o painel oferece essa conversão.
 - **Uma senha só, para abrir:** sem senha separada de permissões. Bloquear impressão ou cópia depende da boa vontade do leitor de PDF e não protege o conteúdo. No arquivo, a senha de dono é igual à de abrir e nunca fica vazia: com a de dono vazia, um PDF em AES-256 pode ser aberto sem senha.
