@@ -11,7 +11,6 @@ internal static unsafe class LibreOfficeKit
 {
     // Posições nas tabelas de funções de LibreOfficeKit.h (estáveis desde a versão 4.4).
     private const int OfficeDocumentLoad = 2;
-    private const int DocumentDestroy = 1;
     private const int DocumentSaveAs = 2;
 
     private static nint* _office;
@@ -58,7 +57,10 @@ internal static unsafe class LibreOfficeKit
             saved = ((delegate* unmanaged<nint*, byte*, byte*, byte*, int>)documentClass[DocumentSaveAs])(document, url, filter, null);
         }
 
-        ((delegate* unmanaged<nint*, void>)documentClass[DocumentDestroy])(document);
+        // O documento não é destruído: o processo converte um arquivo e encerra (S-02), e o Windows libera tudo.
+        // Destruir aqui derruba o motor. Ao abrir um ODT, o LibreOffice agenda para a thread principal dele a primeira
+        // ativação dos formulários; destroy fecha a janela cedendo a trava global, essa thread atende o evento e lê o
+        // documento já liberado (C0000005 em FmXFormShell::LinkStubOnFirstTimeActivation_Lock, LibreOffice 26.2.7).
         return saved != 0 && File.Exists(target) ? null : "CORRUPTED";
     }
 
