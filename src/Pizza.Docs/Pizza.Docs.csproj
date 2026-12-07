@@ -8,6 +8,8 @@
     <AssemblyName>Pizza.Docs</AssemblyName>
     <RootNamespace>Pizza.Docs</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- ADR-043: publica em NativeAOT, sem exigir o .NET instalado na estação. -->
+    <PublishAot>true</PublishAot>
   </PropertyGroup>
 
   <ItemGroup>

@@ -69,10 +69,15 @@ jobs:
       - name: Testar
         run: dotnet test Pizza.slnx -c Release --no-build
 
-      - name: Publicar residente (NativeAOT) e Worker
+      - name: Publicar residente e Worker (NativeAOT)
         run: |
           dotnet publish src/Pizza.App -c Release -o artifacts/previa/Pizza
           dotnet publish src/Pizza.Worker -c Release -o artifacts/previa/Pizza
+
+      # ADR-043: a estação não precisa do .NET instalado.
+      - name: Conferir Worker sem runtime
+        shell: pwsh
+        run: ./tools/conferir-nativeaot.ps1 -Pasta artifacts/previa/Pizza
 
       - name: Empacotar
         id: pacote

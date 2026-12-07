@@ -7,6 +7,8 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <AssemblyName>Pizza.Worker</AssemblyName>
     <RootNamespace>Pizza.Worker</RootNamespace>
+    <!-- ADR-043: publica em NativeAOT, sem exigir o .NET instalado na estação. -->
+    <PublishAot>true</PublishAot>
   </PropertyGroup>
 
   <ItemGroup>

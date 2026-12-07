@@ -7,7 +7,7 @@ Passo a passo para quem vai usar o Pizza no próprio PC. Para implantar em vári
 ## Requisitos
 
 - Windows 10 21H2 ou mais novo, ou Windows 11, em 64 bits (x64).
-- [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (só nesta prévia, para o Worker que converte os arquivos).
+- Nada mais para instalar: o `Pizza.exe` e o Worker são NativeAOT e não precisam do .NET na máquina (ADR-043). Artefatos anteriores a essa mudança ainda pedem o [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
 - Uma conta comum do Windows. O Pizza nunca pede administrador.
 
 ## Instalar a prévia

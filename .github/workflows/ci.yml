@@ -81,8 +81,19 @@ jobs:
       - name: Publicar residente (NativeAOT)
         run: dotnet publish src/Pizza.App -c Release -o artifacts/publish/app
 
-      - name: Publicar Worker
+      - name: Publicar Worker (NativeAOT)
         run: dotnet publish src/Pizza.Worker -c Release -o artifacts/publish/app
+
+      # ADR-043: a estação não precisa do .NET instalado.
+      - name: Conferir Worker sem runtime
+        shell: pwsh
+        run: ./tools/conferir-nativeaot.ps1 -Pasta artifacts/publish/app
+
+      # ADR-043: repete a integração do Worker com o binário publicado, não com o do build.
+      - name: Testar integração com o Worker publicado
+        env:
+          PIZZA_WORKER_DIR: ${{ github.workspace }}/artifacts/publish/app
+        run: dotnet test tests/Pizza.Integration.Tests -c Release --no-build --filter "FullyQualifiedName!~DocumentTests" --logger "trx;LogFileName=worker-publicado.trx" --results-directory TestResults
 
       - name: Tamanho do Pizza.exe
         shell: pwsh
