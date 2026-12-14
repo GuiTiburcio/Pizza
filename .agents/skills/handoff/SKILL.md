@@ -1,23 +1,22 @@
 ---
 name: handoff
-description: "Transferência manual controlada entre agentes Pizza: contexto verificável, escopo, evidências, bloqueios, dono e autorização; não transfere ownership automaticamente."
+description: Compact the current conversation into a handoff document for another agent to pick up.
+argument-hint: "What will the next session be used for?"
+disable-model-invocation: true
 ---
-# Handoff — Pizza
-Adaptada de Matt Pocock, `skills/productivity/handoff`, versão dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf (MIT).
 
-## Preparo
-- Identificar quem entrega, quem recebe, PO, tarefa, worktree/branch e estado na data da coleta.
-- Apontar para arquivos/commits/ADRs/relatórios existentes, não duplicar conteúdo privado.
-- Anotar hashes relevantes, evidências PASS/FAIL/NV, bloqueadores, conflitos de writer, trabalho proibido e próximos critérios de aceite.
-- Se referências não estiverem acessíveis ao destinatário, marcar **NV** e fornecer material sanitizado autorizado; não instruir busca indiscriminada em sessões privadas.
+## Pizza precedence (read first)
 
-## Contrato de transferência
-1. Estado de origem verificado, não presumido; a transferência não libera gate.
-2. Escopo autorizado e permissões explícitas; P0 BLOCKED, Shield V2.0 e decisão do PO prevalecem.
-3. Identificar responsável atual e destinatário proposto; **aceite explícito do sucessor** é necessário para assumir autoria/escrita.
-4. Não inferir posse de lock/lease, concluir merge, editar CANAL, apagar arquivos ou encerrar agente a partir do handoff.
-5. Entregar resumo curto + pointers com instante de validade, hash/ID, evidências, NV e ação que depende do PO.
+Matt Pocock — MIT; see [LICENSE](LICENSE) and [ORIGIN.md](ORIGIN.md). **Security Shield V2.0 prevails in every conflict.** Read the repository-root `AGENTS.md`, `CLAUDE.md`, `.agents/rules/seguranca-pizza.md`, `.agents/rules/build-offline.md` and applicable PO authorization/gates before acting, even if rules are not loaded automatically. Use only local inputs and tools: no network, downloads or external services. P0 BLOCKED remains binding; a skill is not authorization. If rules, evidence or permission are missing, stop the affected action and report NV. No autonomous delegation. Use Portuguese in chat.
 
-Formato: contexto; objetivo; estado verificado; mudanças feitas; invariantes; riscos; tarefas remanescentes; evidências; autorizações; destinatário e aceite.
+On explicit PO invocation only (even if the client ignores `disable-model-invocation`), prepare a handoff for a fresh agent. Default destination: sanitized chat only. Write a file only to an explicitly PO-authorized protected location and under the existing `tarefa-worktree` contract when applicable. No generic temporary directory, private session scraping, automatic CANAL/RESULTADO.md writes or publication. A handoff does not transfer ownership: identify sender, proposed recipient, current scope, gates and evidence; require the successor's explicit acceptance and PO authorization before assuming ownership or transferring a lock.
 
-Origem: `skills/productivity/handoff/SKILL.md`; licença em `../MATT-POCOCK-LICENSE.md`.
+Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
+
+Include a "suggested skills" section in the document, naming locally available skills the next agent may consult under its own authorization; do not invoke them or launch the next agent.
+
+Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by authorized repository-relative path, immutable commit/hash or supplied local artifact ID instead. Mark missing references NV; never assume a URL is accessible offline. Record PASS/FAIL/NV, outstanding blockers and next allowed action.
+
+Use only allowlisted, sanitized information; omit secrets, personal data, private paths and user content. Never copy raw sessions or credentials.
+
+If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.

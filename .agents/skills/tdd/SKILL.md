@@ -1,27 +1,43 @@
 ---
 name: tdd
-description: "TDD para mudanças autorizadas no Pizza: testes de comportamento, falha antes da implementação, fatias verticais e evidências independentes. Não usar para iniciar trabalho bloqueado pelo P0."
+description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
 ---
-# TDD — Pizza
-Adaptada de Matt Pocock, `skills/engineering/tdd`, versão dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf (MIT).
 
-## Entrada e gate
-1. Verificar a autorização do PO e as regras `.agents/rules/`, Security Shield V2.0, ADRs e gates ativos. **Se P0 BLOCKED impedir a mudança, produzir somente proposta de testes; não escrever nem executar código.**
-2. Identificar requisito verificável, interface pública de observação (*seam*) e critério de falha. A escolha do seam pertence à especificação aprovada; não inventar interfaces nem expandir escopo.
-3. Distinguir testes de comportamento do Pizza dos testes do verificador P0, cujos gates H1–H4 e exigência de autoria/revisão independente prevalecem.
+## Pizza precedence (read first)
 
-## Ciclo por fatia vertical
-1. Registrar **RED**: teste que efetivamente falha para o comportamento ausente ou bug reproduzido, com resultado esperado independente da implementação.
-2. Registrar **GREEN**: a menor alteração autorizada que satisfaz esse único teste.
-3. Repetir para o próximo comportamento. Refatoração substantiva somente em etapa de revisão autorizada, com testes verdes.
-4. Executar testes isolados, integração e regressão relevantes; verificar preservação de arquivos originais, privacidade, limites de recursos e operação offline.
-5. Entregar evidências: comando/ambiente, resultado RED/GREEN, teste regressivo, lacunas NV, impacto, rollback e arquivos alterados. Não declarar PASS a partir de mocks.
+Matt Pocock — MIT; see [LICENSE](LICENSE) and [ORIGIN.md](ORIGIN.md). **Security Shield V2.0 prevails in every conflict.** Read the repository-root `AGENTS.md`, `CLAUDE.md`, `.agents/rules/seguranca-pizza.md`, `.agents/rules/build-offline.md` and applicable PO authorization/gates before acting, even if rules are not loaded automatically. Use only local inputs and tools: no network, downloads or external services. P0 BLOCKED remains binding; a skill is not authorization. If rules, evidence or permission are missing, stop the affected action and report NV. No autonomous delegation. Use Portuguese in chat.
 
-## Qualidade
-- Preferir interfaces públicas, efeitos observáveis e fixtures sintéticas.
-- Evitar testes tautológicos, mocks de colaboradores internos, snapshots criados pelo mesmo algoritmo e testes acoplados à implementação.
-- Cobrir caminho feliz, falhas seguras, cancelamento, entradas hostis, intermitência e limites proporcionais ao risco.
-- Em recuperação/cripto/Git, usar vetores independentes e testes negativos; nunca tratar TDD como substituto da revisão independente.
-- Não executar comandos destrutivos, mutações Git, backup real, downloads ou exposição de segredos sem autorização específica.
+# Test-Driven Development
 
-Referências originais: `tdd/SKILL.md`, `tdd/tests.md`, `tdd/mocking.md` no repositório Matt Pocock. Licença em `../MATT-POCOCK-LICENSE.md`.
+TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
+
+When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
+
+## What a good test is
+
+Tests verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't. A good test reads like a specification: "user can checkout with valid cart" tells you exactly what capability exists, and it survives refactors because it doesn't care about internal structure.
+
+See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
+
+## Seams: where tests go
+
+A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
+
+**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the PO (explicit prior approval of the same seams is sufficient). No test is written at an unconfirmed seam. Use the approved TST-* requirement and synthetic fixtures. If P0 or another gate blocks execution, deliver only proposed tests. Follow the local offline build rule; if dependencies are missing, report NV rather than restore from the network. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
+
+Ask: "What's the public interface, and which seams should we test?" Give each proposed seam a one-line note on what it catches and what it misses.
+
+When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), read the local sibling `codebase-design/SKILL.md` for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
+
+## Anti-patterns
+
+- **Implementation-coupled**: mocks internal collaborators, tests private methods, or verifies through a side channel (querying the database instead of using the interface). The tell: the test breaks when you refactor but behavior hasn't changed.
+- **Tautological**: the assertion recomputes the expected value the way the code does (`expect(add(a, b)).toBe(a + b)`, a snapshot derived by hand the same way, a constant asserted equal to itself), so it passes by construction and can never disagree with the code. Expected values must come from an independent source of truth: a known-good literal, a worked example, the spec.
+- **Mock drift**: a boundary mock returns, raises or writes something the real dependency never would, so the test passes against behaviour that doesn't exist. Take the mock's behaviour from an independent source of truth too: a recorded response, the dependency's docs or types, a contract test.
+- **Horizontal slicing**: writing all tests first, then all implementation. Bulk tests verify _imagined_ behavior: you test the _shape_ of things rather than user-facing behavior, the tests go insensitive to real changes, and you commit to test structure before understanding the implementation. Work in **vertical slices** instead: one test → one implementation → repeat, each test a **tracer bullet** that responds to what the last cycle taught you.
+
+## Rules of the loop
+
+- **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
+- **One slice at a time.** One seam, one test, one minimal implementation per cycle.
+- **Refactoring is not part of the loop. Preserve original files and validate failure-safe behavior, cancellation, resource limits and privacy as applicable. A mock or TDD result alone cannot establish P0 homologation; independent evidence and H1–H4 gates remain separate.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.

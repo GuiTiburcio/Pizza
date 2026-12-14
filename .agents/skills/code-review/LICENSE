@@ -1,11 +1,3 @@
-# Origem e licença — skills adaptadas de Matt Pocock
-
-Repositório de origem: https://github.com/mattpocock/skills
-
-Revisão de referência: `dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf`.
-
-As sete skills `tdd`, `code-review`, `diagnosing-bugs`, `codebase-design`, `handoff`, `prototype` e `writing-for-agents` foram **adaptadas e resumidas** para o Pizza, não são cópias integrais. Consultar as skills e referências originais quando o contexto exigir.
-
 MIT License
 
 Copyright (c) 2026 Matt Pocock
