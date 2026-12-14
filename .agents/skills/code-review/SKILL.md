@@ -22,7 +22,7 @@ Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main
 
 In an authorized local repository, use read-only inspection: `git diff --no-ext-diff --no-textconv --merge-base <fixed-point>` plus the inventory of untracked files (`git ls-files --others --exclude-standard`). Inspect untracked contents only when explicitly in scope. List commits with `git log <fixed-point>..HEAD --oneline`. Pin resolved base and HEAD, distinguish committed from working-tree changes, and report drift. For a PR, use the supplied immutable diff and base/head IDs. No `git fetch`, pull, checkout, reset, rebase, maintenance, external diff or text conversion; no network or writes during review. Do not execute untrusted repository content.
 
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
+Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not mid-review.
 
 ### 2. Identify the spec source
 

@@ -212,3 +212,29 @@ Include both [SKILL.md](SKILL.md) vocabulary and local GLOSSARY.md vocabulary if
 
 Each pass outputs:
 ~~~
+
+## R2.1 — correção pontual (registro histórico, não operacional)
+
+Base R2: `ca5d3217996ea61d8881a509890162a0c04df592`. Referência: Antigravity, Relatório de Revalidação Independente R2 — PR #146, N4; autorização PO D1–D7. Histórico R2 acima intacto. Não executar trechos históricos.
+
+### N4 — DESIGN-IT-TWICE.md
+
+Motivo: Alinhar rótulos às passagens de design, preservando as quatro restrições e a proibição de subagentes. PO D1–D2 e autorização R2 sem delegação.
+
+R2 (antes):
+
+~~~text
+- Agent 1:
+- Agent 2:
+- Agent 3:
+- Agent 4 (if applicable):
+~~~
+
+R2.1 (depois):
+
+~~~text
+- Pass 1:
+- Pass 2:
+- Pass 3:
+- Pass 4 (if applicable):
+~~~

@@ -20,10 +20,10 @@ Show this to the PO; proceed with documentary alternatives only within the autho
 
 Produce 3+ **radically different** interfaces in separate design passes, each with its own brief (file paths, coupling details, dependency category from [DEEPENING.md](DEEPENING.md), what sits behind the seam). Keep each brief independent of the user-facing explanation in Step 1. Do not launch sub-agents; same-agent alternatives are not independent reviews. Use a different design constraint for each pass:
 
-- Agent 1: "Minimize the interface: aim for 1–3 entry points max. Maximise leverage per entry point."
-- Agent 2: "Maximise flexibility: support many use cases and extension."
-- Agent 3: "Optimise for the most common caller: make the default case trivial."
-- Agent 4 (if applicable): "Design around ports & adapters for cross-seam dependencies."
+- Pass 1: "Minimize the interface: aim for 1–3 entry points max. Maximise leverage per entry point."
+- Pass 2: "Maximise flexibility: support many use cases and extension."
+- Pass 3: "Optimise for the most common caller: make the default case trivial."
+- Pass 4 (if applicable): "Design around ports & adapters for cross-seam dependencies."
 
 Include both [SKILL.md](SKILL.md) vocabulary and local GLOSSARY.md vocabulary if it exists, so each pass names things consistently.
 

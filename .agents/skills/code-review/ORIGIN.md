@@ -182,3 +182,23 @@ Adaptado:
 ~~~text
 If the spec is missing, mark Spec NV and note this in the final report. Cite applicable SEC-/PRIV-/TST-* rules, evidence, severity and minimal correction per finding. Do not publish comments, fix files or approve a merge under a read-only review.
 ~~~
+
+## R2.1 — correção pontual (registro histórico, não operacional)
+
+Base R2: `ca5d3217996ea61d8881a509890162a0c04df592`. Referência: Antigravity, Relatório de Revalidação Independente R2 — PR #146, N3; autorização PO D1–D7. Histórico R2 acima intacto. Não executar trechos históricos.
+
+### N3 — SKILL.md
+
+Motivo: Eliminar resíduo de terminologia de subagentes, preservando preflight e dois eixos. PO D1–D2 e autorização R2 sem delegação.
+
+R2 (antes):
+
+~~~text
+not inside two parallel sub-agents.
+~~~
+
+R2.1 (depois):
+
+~~~text
+not mid-review.
+~~~

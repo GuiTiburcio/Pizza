@@ -67,3 +67,40 @@ Adaptado:
 ~~~text
 Refactoring is not part of the loop. Preserve original files and validate failure-safe behavior, cancellation, resource limits and privacy as applicable. A mock or TDD result alone cannot establish P0 homologation; independent evidence and H1–H4 gates remain separate.
 ~~~
+
+## R2.1 — correções pontuais (registro histórico, não operacional)
+
+Base R2: `ca5d3217996ea61d8881a509890162a0c04df592`. Referência: Antigravity, Relatório de Revalidação Independente R2 — PR #146, N1–N4; autorização PO D1–D7. Histórico R2 acima intacto. Não executar trechos históricos.
+
+### N1 — SKILL.md
+
+Motivo: Restaurar frase e negrito upstream; separar orientação Pizza sem alterar conteúdo normativo. PO D1–D2; AGENTS.md, Bloco de Precedência; Security Shield V2.0.
+
+R2 (antes):
+
+~~~text
+- **Refactoring is not part of the loop. Preserve original files and validate failure-safe behavior, cancellation, resource limits and privacy as applicable. A mock or TDD result alone cannot establish P0 homologation; independent evidence and H1–H4 gates remain separate.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+~~~
+
+R2.1 (depois):
+
+~~~text
+- **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+- Preserve original files and validate failure-safe behavior, cancellation, resource limits and privacy as applicable. A mock or TDD result alone cannot establish P0 homologation; independent evidence and H1–H4 gates remain separate.
+~~~
+
+### N2 — SKILL.md
+
+Motivo: Resolver referência relativa a partir de tdd, sem rede. PO D1–D2; .agents/rules/build-offline.md.
+
+R2 (antes):
+
+~~~text
+read the local sibling `codebase-design/SKILL.md` for the vocabulary
+~~~
+
+R2.1 (depois):
+
+~~~text
+read the local sibling [codebase-design/SKILL.md](../codebase-design/SKILL.md) for the vocabulary
+~~~

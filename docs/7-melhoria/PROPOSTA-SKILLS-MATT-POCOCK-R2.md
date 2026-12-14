@@ -48,3 +48,20 @@ O texto técnico upstream foi preservado em inglês onde compatível. Cada skill
 Após P0 PASS e autorização específica: descoberta, frontmatter, links offline, precedência e cenários sintéticos de não escrita/não rede; avaliar .claude/skills sem duplicação descontrolada; inventariar skills locais e conciliar base. Fonte proposta em .agents/skills. Nenhuma aprovação de merge. A revisão documental não prova comportamento de agentes ou segurança de execução. A regra de precedência não é mecanismo de contenção técnica. Se o agente não dispõe de entradas/ferramentas offline, o resultado é NV; não baixar dependências.
 
 A R2 não modifica AGENTS.md, CLAUDE.md, regras, P0, CANAL, MASTERPLAN, código ou skills preexistentes. Nenhum recurso remoto é requisito de execução; a referência upstream é apenas proveniência.
+
+## R2.1 — deliberação PO D1–D7 e correções N1–N4
+
+Base imutável R2: `ca5d3217996ea61d8881a509890162a0c04df592`. Relatório de referência: Antigravity, “Relatório de Revalidação Independente R2 — PR #146 (Skills de Matt Pocock)”, veredito ACCEPT WITH CONDITIONS. O registro e a matriz R2 acima são históricos; a atualização abaixo não constitui aceite independente da R2.1.
+
+| Achado | Severidade | Correção R2.1 | Evidência na R2.1 | Estado |
+|---|---|---|---|---|
+| N1 | Baixa | Restaurar negrito/frase upstream; separar orientação Pizza | tdd/SKILL.md L43–44 | Corrigido pelo autor; revalidação pendente |
+| N2 | Baixa | Link relativo para a skill irmã | tdd/SKILL.md L30 | Corrigido pelo autor; revalidação pendente |
+| N3 | Baixa | Substituir resíduo de subagentes por not mid-review | code-review/SKILL.md L25 | Corrigido pelo autor; revalidação pendente |
+| N4 | Baixa | Rótulos Pass 1–4; restrições preservadas | codebase-design/DESIGN-IT-TWICE.md L23–26 | Corrigido pelo autor; revalidação pendente |
+
+Rastreabilidade exata antes → depois → motivo: apêndices R2.1 dos ORIGIN.md de tdd, code-review e codebase-design.
+
+A1: correção de N1/N2 proposta para encerrar a ressalva; A4: correção de N3/N4 proposta para encerrar as ressalvas. A6: PO D3 aprovou manter o bloco Pizza precedence individual, inalterado nas seis skills, como exceção justificada de guardrail multicliente. A autoridade normativa continua centralizada no Security Shield V2.0 e regras locais; a declaração de precedência repetida evita depender de carregamento automático não homologado. Custo real de contexto e comportamento dos clientes continuam NV; reavaliar durante homologação. A6 não é homologação nem aceite independente. A3 permanece parcial e A8 não resolvido; A2, A5 e A7 mantêm o estado documental da R2.
+
+D1–D7: relatório acolhido; escopo N1–N4 e rastreabilidade; guardrails preservados; A3/A8 pendentes; seis skills sem ampliação; revalidação pontual independente; PR Draft sem merge ou integração local. P0 BLOCKED. Nenhuma alteração em main, worktrees locais, regras, licenças, código, P0, CANAL ou MASTERPLAN. Homologação operacional depende de P0 PASS e autorização específica do PO.
